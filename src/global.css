@@ -34207,3 +34207,43 @@ html:has(.site-header--gift) .site-footer .site-footer__brand.site-footer__brand
   .checkout-page:not(.checkout-page--gift) .cart-drawer__footer,
   .checkout-page:not(.checkout-page--gift) .cart-drawer__error:not(.cart-drawer__kit-note) { padding-left: calc(50% + 4px + 16px) !important; }
 }
+
+/* Service / HVAC / Electrical checkout follow-ups:
+   - fields a touch more off-white (#f8f8f6 -> #f3f3f1, border #d9d9d3);
+   - no per-field "Required" text (see below);
+   - Electrical: kit lines with photos (fixed quantity, no -/+ or remove), and a
+     narrower summary column so Order Details sits closer to the middle. */
+.checkout-page:not(.checkout-page--gift) .checkout-modal__field input,
+.checkout-page:not(.checkout-page--gift) .checkout-modal__field select { background-color: #f3f3f1 !important; border-color: #d9d9d3 !important; }
+/* No per-field "Required" text on these portals (it stacked in the page's top
+   corner); the red fields + "Please enter required fields" say it. Milestone
+   Awards keeps its notes. */
+.checkout-page:not(.checkout-page--gift) .checkout-modal__field-msg { display: none !important; }
+.checkout-page:not(.checkout-page--gift) .cart-drawer__summary-item.gift-line--fixed { grid-template-columns: 56px minmax(0, 1fr) auto !important; grid-template-areas: none !important; }
+.checkout-page:not(.checkout-page--gift) .gift-line--fixed .gift-line__img { grid-area: auto; }
+.gift-line__fixed-qty { font-weight: 600; color: #1a1a18; white-space: nowrap; }
+@media (max-width: 600px) {
+  .checkout-page:not(.checkout-page--gift) .cart-drawer__summary-item.gift-line--fixed { grid-template-columns: 48px minmax(0, 1fr) auto !important; }
+  .checkout-page:not(.checkout-page--gift) .gift-line--fixed .gift-line__img { width: 48px; height: 48px; }
+}
+@media (min-width: 1025px) {
+  .checkout-page--electrical .cart-drawer__details-step { grid-template-columns: minmax(0, 460px) minmax(0, 1fr) !important; }
+  .checkout-page--electrical .cart-drawer__footer,
+  .checkout-page--electrical .cart-drawer__error:not(.cart-drawer__kit-note) { padding-left: calc(460px + 4px + 16px + 20px) !important; }
+}
+
+/* Electrical: its own field fill (#f0f0ee, very specific) -> the same off-white
+   as Service; and the narrower summary column (needs to beat the 50/50 rule). */
+html body:has(.mn-brand-panel) .checkout-page.checkout-page--electrical:not(.checkout-page--gift) .checkout-modal__field input,
+html body:has(.mn-brand-panel) .checkout-page.checkout-page--electrical:not(.checkout-page--gift) .checkout-modal__field select { background-color: #f3f3f1 !important; border-color: #d9d9d3 !important; }
+html body:has(.mn-brand-panel) .checkout-page.checkout-page--electrical:not(.checkout-page--gift) .checkout-modal__field.checkout-modal__field--error input { background-color: #fdf4f3 !important; border-color: #d64545 !important; }
+@media (min-width: 1025px) {
+  .checkout-page.checkout-page--electrical:not(.checkout-page--gift) .cart-drawer__details-step { grid-template-columns: minmax(0, 460px) minmax(0, 1fr) !important; }
+}
+@media (min-width: 1025px) {
+  .checkout-page.checkout-page--electrical:not(.checkout-page--gift) .cart-drawer__footer,
+  .checkout-page.checkout-page--electrical:not(.checkout-page--gift) .cart-drawer__error:not(.cart-drawer__kit-note) { padding-left: 484px !important; }
+}
+/* Red fields win over the off-white fill above. */
+.checkout-page:not(.checkout-page--gift) .checkout-modal__field.checkout-modal__field--error input,
+.checkout-page:not(.checkout-page--gift) .checkout-modal__field.checkout-modal__field--error select { background-color: #fdf4f3 !important; border-color: #d64545 !important; }

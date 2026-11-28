@@ -501,13 +501,18 @@ export default component$(() => {
                         <button type="button" class="gift-line__remove" aria-label={`Remove ${item.name}`} title={locale.value === "fr" ? "Retirer" : "Remove"} onClick$={() => updateQty(i, -item.quantity)}>×</button>
                       </div>
                     ) : (
-                      <div key={`${item.name}-${item.size}`} class="cart-drawer__summary-item">
-                        <span>
-                          {item.color && item.color.startsWith("#") && <span class="cart-drawer__summary-swatch" style={{ background: item.color }} aria-hidden="true" />}
-                          {item.quantity}x {stripColorSuffix(item.name)}{(item.color || item.size) ? ` — ${item.color ? (item.color.startsWith("#") ? colorName(item.color, loginType.value === "electrical" ? "en" : locale.value) : item.color) : ""}${item.color && item.size ? " / " : ""}${item.size || ""}` : ""}
-                          {(item as any).logoPosition ? <span class="cart-drawer__summary-logo"> · Logo: {(item as any).logoPosition}{(item as any).logoStyle ? ` (${(item as any).logoStyle})` : ""}</span> : null}
-                        </span>
-                        {!hidesPrices(loginType.value) && <span>${(((Number(item.price) || 0) * item.quantity)).toFixed(2)}</span>}
+                      /* Electrical: the fixed kit — photo, name, colour / size and the
+                         set quantity (not editable, no remove, no prices). */
+                      <div key={`${item.name}-${item.size}`} class="cart-drawer__summary-item gift-line gift-line--fixed">
+                        <span class="gift-line__img"><img src={item.img} alt="" width="56" height="56" /></span>
+                        <div class="gift-line__main">
+                          <span class="gift-line__name">{stripColorSuffix(item.name)}</span>
+                          <div class="gift-line__meta">
+                            {item.color && item.color.startsWith("#") && <span class="cart-drawer__summary-swatch" style={{ background: item.color }} aria-hidden="true" />}
+                            {[item.color ? (item.color.startsWith("#") ? colorName(item.color, "en") : item.color) : "", item.size || ""].filter(Boolean).join(" / ")}
+                          </div>
+                        </div>
+                        <span class="gift-line__fixed-qty">× {item.quantity}</span>
                       </div>
                     ))}
                     {!hidesPrices(loginType.value) && (
