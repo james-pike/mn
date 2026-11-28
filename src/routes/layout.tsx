@@ -655,7 +655,7 @@ export default component$(() => {
   // during the cart → checkout nav — no flash of the PDP underneath.
   const isCheckout = useComputed$(() => {
     const p = loc.url.pathname;
-    return p === "/checkout" || p === "/checkout/";
+    return p === "/cart" || p === "/cart/";
   });
   const loginAction = useLogin();
   const orderAction = useSubmitOrder();
@@ -708,7 +708,7 @@ export default component$(() => {
   // the header the whole time.
   const showSearch = useComputed$(
     () =>
-      (loc.url.pathname === "/" || (!loc.url.pathname.startsWith("/privacy") && !loc.url.pathname.startsWith("/checkout"))) &&
+      (loc.url.pathname === "/" || (!loc.url.pathname.startsWith("/privacy") && !/^\/(checkout|cart)\b/.test(loc.url.pathname))) &&
       // Electrical has only a handful of products — no need for search.
       auth.value.loginType !== "electrical",
   );
@@ -1022,7 +1022,8 @@ export default component$(() => {
   useVisibleTask$(({ cleanup }) => {
     const handler = () => {
       // Gift portal: cart + checkout are one page.
-      if (loginType.value === "gift") { nav("/checkout/"); return; }
+      // The cart and checkout are one page (/cart), so "open the cart" goes there.
+      nav("/cart/"); return;
       cartOpen.value = true;
       checkoutStep.value = "details";
       checkoutOpen.value = true;
@@ -1058,7 +1059,7 @@ export default component$(() => {
     const path = track(() => loc.url.pathname);
     // The catalog strip is sticky from the top of the apparel route, so its
     // tabs are pinned there from the first frame.
-    tabsStuck.value = !path.startsWith("/privacy") && !path.startsWith("/checkout");
+    tabsStuck.value = !path.startsWith("/privacy") && !/^\/(checkout|cart)\b/.test(path);
     headerScrolled.value = false;
     if (isBrowser) document.documentElement.classList.remove("scrolled");
   });
@@ -1084,7 +1085,7 @@ export default component$(() => {
       document.documentElement.classList.toggle("scrolled", window.scrollY > 60);
       // Search icon appears only once the catalog tab strip is stuck; always
       // available on the apparel route (tabs sticky from the top).
-      if ((!loc.url.pathname.startsWith("/privacy") && !loc.url.pathname.startsWith("/checkout"))) {
+      if ((!loc.url.pathname.startsWith("/privacy") && !/^\/(checkout|cart)\b/.test(loc.url.pathname))) {
         tabsStuck.value = true;
       } else {
         const strip = document.querySelector(".home-catalog__header");
@@ -1592,7 +1593,7 @@ export default component$(() => {
           </Link>
           <nav class="site-header__categories">
             <Link href="/" class={loc.url.pathname === "/" ? "active" : ""}>{t("nav.home", locale.value)}</Link>
-            <Link href="/" class={(!loc.url.pathname.startsWith("/privacy") && !loc.url.pathname.startsWith("/checkout")) ? "active" : ""}>{loginType.value === "tech" ? t("cat.Work Wear", locale.value) : t(loginType.value === "gift" ? "nav.milestone" : "nav.apparel", locale.value)}</Link>
+            <Link href="/" class={(!loc.url.pathname.startsWith("/privacy") && !/^\/(checkout|cart)\b/.test(loc.url.pathname)) ? "active" : ""}>{loginType.value === "tech" ? t("cat.Work Wear", locale.value) : t(loginType.value === "gift" ? "nav.milestone" : "nav.apparel", locale.value)}</Link>
           </nav>
           <nav class="site-header__nav">
             {showSearch.value && (
@@ -1711,7 +1712,7 @@ export default component$(() => {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
               </button>
             )}
-            <button class={`cart-btn ${cart.items.length > 0 ? "cart-btn--active" : ""}`} onClick$={() => { if (loginType.value === "gift") { nav(isCheckout.value ? "/" : "/checkout/"); return; } if (isCheckout.value) { try { sessionStorage.setItem("reopen-cart", "1"); } catch { /* ignore */ } nav("/"); return; } cartOpen.value = !cartOpen.value; if (cartOpen.value) menuOpen.value = false; if (!cartOpen.value) checkoutStep.value = "cart"; }}>
+            <button class={`cart-btn ${cart.items.length > 0 ? "cart-btn--active" : ""}`} onClick$={() => { menuOpen.value = false; nav(isCheckout.value ? "/" : "/cart/"); }}>
               <span class="cart-btn__label cart-btn__label-full">{loginType.value === "electrical" ? (locale.value === "fr" ? "Panier" : "Cart") : t("cart.mycart", locale.value)}</span>
               <span class="cart-btn__label-short">{t("cart.short", locale.value)}</span>
               {cartOpen.value && !isCheckout.value ? (
@@ -1830,7 +1831,7 @@ export default component$(() => {
             </div>
             <div class="nav-drawer__links">
               {loginType.value === "tech" && (
-                <Link href="/" class={`nav-drawer__link ${(!loc.url.pathname.startsWith("/privacy") && !loc.url.pathname.startsWith("/checkout")) ? "active" : ""}`} onClick$={() => { menuOpen.value = false; window.dispatchEvent(new CustomEvent("select-category", { detail: "Work Wear" })); }}>
+                <Link href="/" class={`nav-drawer__link ${(!loc.url.pathname.startsWith("/privacy") && !/^\/(checkout|cart)\b/.test(loc.url.pathname)) ? "active" : ""}`} onClick$={() => { menuOpen.value = false; window.dispatchEvent(new CustomEvent("select-category", { detail: "Work Wear" })); }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M4 6h16v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"/><path d="M4 6l-2 4v2h4V8"/><path d="M20 6l2 4v2h-4V8"/></svg>
                   {t("cat.Work Wear", locale.value)}
                 </Link>
@@ -2171,7 +2172,7 @@ export default component$(() => {
                   </span>
                   <button
                     class="btn btn--primary cart-drawer__order-btn"
-                    onClick$={() => { nav("/checkout/"); }}
+                    onClick$={() => { nav("/cart/"); }}
                   >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
                     {t("cart.checkout", locale.value)}

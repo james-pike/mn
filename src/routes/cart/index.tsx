@@ -155,9 +155,16 @@ export default component$(() => {
     const pct = +(taxRate.value * 100).toFixed(3);
     return `${t("cart.invoice.tax", locale.value)} (${empProvince.value} ${pct}%)`;
   });
-  // Every required field filled + a PO number — drives the greyed-out button.
-  // Detailed email/phone/postal FORMAT checks stay on submit.
+  // Every required field filled IN CORRECTLY (email / phone / postal format too)
+  // — drives the grey Place Order button; it turns green once this is true.
+  const emailBad = useComputed$(() => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(empEmail.value.trim()));
+  const phoneBad = useComputed$(() => {
+    const pd = empPhone.value.replace(/[^\d]/g, "");
+    return pd.length < 10 || pd.length > 15 || !/^[\d\s+()\-.]+$/.test(empPhone.value.trim());
+  });
+  const postalBad = useComputed$(() => !fixedShip && !/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/.test(empPostal.value.trim()));
   const canPlaceOrder = useComputed$(() => {
+    if (emailBad.value || phoneBad.value || postalBad.value) return false;
     if (!empFirstName.value.trim() || !empLastName.value.trim() || !empEmail.value.trim()
         || !empPhone.value.trim() || !empProvince.value) return false;
     if (!empAddress1.value.trim() || !empCity.value.trim() || (!empPostal.value.trim() && !fixedShip)) return false;
@@ -193,18 +200,14 @@ export default component$(() => {
       cartHydrated.value = true;
     };
     loadCart();
-    // On phones the order summary starts collapsed — it's long and otherwise
-    // pushes the form (and Place Order) well down the page. Wider screens keep
-    // it open.
-    if (typeof window !== "undefined" && window.innerWidth <= 600) {
-      summaryOpen.value = false;
-    }
+    // The order summary is the cart, so it starts open on every screen size.
     window.addEventListener("cart-updated", loadCart);
     cleanup(() => window.removeEventListener("cart-updated", loadCart));
   });
 
-  // Gift portal: the cart and checkout are one page — the order summary is the
-  // cart (change quantity / remove), so there's no separate cart drawer step.
+  // The cart and checkout are one page — the order summary is the cart (change
+  // quantity / remove), so there's no separate cart drawer step. (Electrical's
+  // fixed kit isn't editable.)
   // Writes the same localStorage cart the layout reads, then tells it to reload.
   const updateQty = $((index: number, delta: number) => {
     const items = cart.items.slice();
@@ -233,23 +236,10 @@ export default component$(() => {
   });
 
   const submitOrder = $(async () => {
-    if (!(isGift ? canTryOrder.value : canPlaceOrder.value) || submitting.value) return;
+    if (!canTryOrder.value || submitting.value) return;
     formTouched.value = true;
-    if (!isGift) {
-      // Other portals: unchanged — one message under the form.
-      if (!empFirstName.value || !empLastName.value || !empAddress1.value || !empCity.value
-          || (!empPostal.value && !fixedShip) || !empEmail.value || !empPhone.value || !empProvince.value || (payMethod.value === "po" && !empPO.value && !poOptional(loginType.value))) {
-        formError.value = t("cart.error.required", locale.value);
-        return;
-      }
-      const fmtErrors: string[] = [];
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(empEmail.value.trim())) fmtErrors.push(t("cart.error.email", locale.value));
-      const pd = empPhone.value.replace(/[^\d]/g, "");
-      if (pd.length < 10 || pd.length > 15 || !/^[\d\s+()\-.]+$/.test(empPhone.value.trim())) fmtErrors.push(t("cart.error.phone", locale.value));
-      if (!fixedShip && !/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/.test(empPostal.value.trim())) fmtErrors.push(t("cart.error.postal", locale.value));
-      if (fmtErrors.length) { formError.value = fmtErrors.join("\n"); return; }
-    }
-    // Gift portal: check every field and report each problem ON that field.
+    // Check every field and report each problem ON that field (red, with a short
+    // note), plus "Please enter required fields" by the button.
     const fr = locale.value === "fr";
     const req = fr ? "Obligatoire" : "Required";
     const errs: Record<string, string> = {};
@@ -269,9 +259,9 @@ export default component$(() => {
     else if (phoneDigits.length < 10 || phoneDigits.length > 15 || !/^[\d\s+()\-.]+$/.test(empPhone.value.trim())) errs.phone = fr ? "Numéro invalide" : "Enter a valid phone number";
     if (payMethod.value === "po" && !empPO.value && !poOptional(loginType.value)) errs.po = req;
     for (const k of Object.keys(fe)) delete fe[k];
-    if (isGift) Object.assign(fe, errs);
-    if (isGift && Object.keys(errs).length) {
-      formError.value = "";
+    Object.assign(fe, errs);
+    if (Object.keys(errs).length) {
+      formError.value = t("cart.error.required", locale.value);
       // Bring the first problem into view.
       requestAnimationFrame(() => document.querySelector(".checkout-modal__field--error")?.scrollIntoView({ behavior: "smooth", block: "center" }));
       return;
@@ -443,7 +433,7 @@ export default component$(() => {
             <img src="/logo.png" alt="Modern Niagara" class="site-header__logo-img" width="200" height="200" loading="eager" decoding="sync" />
           </Link>
           <nav class="site-header__nav">
-            <button class="cart-btn" onClick$={() => { if (!isGift) { try { sessionStorage.setItem("reopen-cart", "1"); } catch { /* ignore */ } } nav("/"); }}>
+            <button class="cart-btn" onClick$={() => nav("/")}>
               <span class="cart-btn__label">{t("cart.mycart", locale.value)}</span>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
             </button>
@@ -479,10 +469,10 @@ export default component$(() => {
                 </Link>
               )}
               {loginType.value !== "electrical" && !isGift && (
-              <button class="cart-drawer__back-btn" onClick$={() => { try { sessionStorage.setItem("reopen-cart", "1"); } catch { /* ignore */ } nav("/"); }}>
+              <Link href="/" class="cart-drawer__back-btn">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-                {t("cart.backtocart", locale.value)}
-              </button>
+                {locale.value === "fr" ? "Retour" : "Back"}
+              </Link>
               )}
               <Collapsible.Root class="cart-drawer__summary" bind:open={summaryOpen}>
                 <Collapsible.Trigger class="cart-drawer__checkout-title">
@@ -492,7 +482,7 @@ export default component$(() => {
                   <div class="cart-drawer__summary-list">
                     {(loginType.value === "electrical"
                       ? [...cart.items].sort((a: any, b: any) => ELECTRICAL_SUMMARY_ORDER.indexOf(a.sku) - ELECTRICAL_SUMMARY_ORDER.indexOf(b.sku))
-                      : cart.items).map((item, i) => isGift ? (
+                      : cart.items).map((item, i) => loginType.value !== "electrical" ? (
                       <div key={`${item.name}-${item.size}-${item.color}`} class="cart-drawer__summary-item gift-line">
                         <Link href={item.sku ? `/${item.sku}/` : "/"} class="gift-line__img"><img src={item.img} alt="" width="56" height="56" /></Link>
                         <div class="gift-line__main">
@@ -507,7 +497,7 @@ export default component$(() => {
                           <span>{`${item.quantity}`}</span>
                           <button type="button" class="cart-table__qty-btn" aria-label={`Increase quantity of ${item.name}`} onClick$={() => updateQty(i, 1)}>+</button>
                         </div>
-                        <span class="gift-line__price">${(((Number(item.price) || 0) * item.quantity)).toFixed(2)}</span>
+                        <span class="gift-line__price">{hidesPrices(loginType.value) ? "" : `$${(((Number(item.price) || 0) * item.quantity)).toFixed(2)}`}</span>
                         <button type="button" class="gift-line__remove" aria-label={`Remove ${item.name}`} title={locale.value === "fr" ? "Retirer" : "Remove"} onClick$={() => updateQty(i, -item.quantity)}>×</button>
                       </div>
                     ) : (
@@ -583,12 +573,12 @@ export default component$(() => {
                     order always uses the card holder's name (server side). */}
                 {(!isGift || giftBalance.value != null) && (
                 <div class="checkout-modal__row">
-                  <div class={`checkout-modal__field ${(isGift ? fe.firstName : formTouched.value && !empFirstName.value) ? "checkout-modal__field--error" : ""}`}>
+                  <div class={`checkout-modal__field ${fe.firstName ? "checkout-modal__field--error" : ""}`}>
                     <label>{t("cart.firstname", locale.value)}</label>
                     {fe.firstName && <span class="checkout-modal__field-msg" role="alert">{fe.firstName}</span>}
                     <input type="text" value={empFirstName.value} readOnly={isGift && giftHolder.value} class={isGift && giftHolder.value ? "checkout-modal__input--locked" : ""} onInput$={(_, el) => { empFirstName.value = el.value; formError.value = ""; delete fe.firstName; }} />
                   </div>
-                  <div class={`checkout-modal__field ${(isGift ? fe.lastName : formTouched.value && !empLastName.value) ? "checkout-modal__field--error" : ""}`}>
+                  <div class={`checkout-modal__field ${fe.lastName ? "checkout-modal__field--error" : ""}`}>
                     <label>{t("cart.lastname", locale.value)}</label>
                     {fe.lastName && <span class="checkout-modal__field-msg" role="alert">{fe.lastName}</span>}
                     <input type="text" value={empLastName.value} readOnly={isGift && giftHolder.value} class={isGift && giftHolder.value ? "checkout-modal__input--locked" : ""} onInput$={(_, el) => { empLastName.value = el.value; formError.value = ""; delete fe.lastName; }} />
@@ -601,12 +591,12 @@ export default component$(() => {
                   <>
                 {/* Email + Phone share a row. */}
                 <div class="checkout-modal__row">
-                <div class={`checkout-modal__field ${(isGift ? fe.email : formTouched.value && !empEmail.value) ? "checkout-modal__field--error" : ""}`}>
+                <div class={`checkout-modal__field ${fe.email ? "checkout-modal__field--error" : ""}`}>
                   <label>{t("cart.email", locale.value)}</label>
                     {fe.email && <span class="checkout-modal__field-msg" role="alert">{fe.email}</span>}
                   <input type="email" value={empEmail.value} onInput$={(_, el) => { empEmail.value = el.value; formError.value = ""; delete fe.email; }} />
                 </div>
-                <div class={`checkout-modal__field ${(isGift ? fe.phone : formTouched.value && !empPhone.value) ? "checkout-modal__field--error" : ""}`}>
+                <div class={`checkout-modal__field ${fe.phone ? "checkout-modal__field--error" : ""}`}>
                   <label>{t("cart.phone", locale.value)}</label>
                     {fe.phone && <span class="checkout-modal__field-msg" role="alert">{fe.phone}</span>}
                   <input type="tel" value={empPhone.value} onInput$={(_, el) => { empPhone.value = el.value; formError.value = ""; delete fe.phone; }} />
@@ -625,12 +615,12 @@ export default component$(() => {
                 ) : (
                 <>
                 {/* Full shipping address — all required. */}
-                <div class={`checkout-modal__field ${(isGift ? fe.address : formTouched.value && !empAddress1.value) ? "checkout-modal__field--error" : ""}`}>
+                <div class={`checkout-modal__field ${fe.address ? "checkout-modal__field--error" : ""}`}>
                   <label>{t("cart.address", locale.value)}</label>
                     {fe.address && <span class="checkout-modal__field-msg" role="alert">{fe.address}</span>}
                   <input type="text" autoComplete="street-address" value={empAddress1.value} onInput$={(_, el) => { empAddress1.value = el.value; formError.value = ""; delete fe.address; }} />
                 </div>
-                <div class={`checkout-modal__field ${(isGift ? fe.city : formTouched.value && !empCity.value) ? "checkout-modal__field--error" : ""}`}>
+                <div class={`checkout-modal__field ${fe.city ? "checkout-modal__field--error" : ""}`}>
                   <label>{t("cart.city", locale.value)}</label>
                     {fe.city && <span class="checkout-modal__field-msg" role="alert">{fe.city}</span>}
                   <input type="text" autoComplete="address-level2" value={empCity.value} onInput$={(_, el) => { empCity.value = el.value; formError.value = ""; delete fe.city; }} />
@@ -639,13 +629,13 @@ export default component$(() => {
                     Province sits high so the tax line in the summary updates as
                     soon as possible. */}
                 <div class="checkout-modal__row">
-                <div class={`checkout-modal__field ${(isGift ? fe.province : formTouched.value && !empProvince.value) ? "checkout-modal__field--error" : ""}`}>
+                <div class={`checkout-modal__field ${fe.province ? "checkout-modal__field--error" : ""}`}>
                   <label>{t("cart.province", locale.value)}</label>
                     {fe.province && <span class="checkout-modal__field-msg" role="alert">{fe.province}</span>}
                   <select required value={empProvince.value} onChange$={(_, el) => { empProvince.value = el.value; formError.value = ""; delete fe.province; }}>
                     {/* Shown (selected) while no province is picked — a hidden placeholder
                         made the browser display Alberta though nothing was chosen. */}
-                    <option value="" disabled hidden={!isGift} selected={isGift && !empProvince.value}>{locale.value === "fr" ? "Sélectionner…" : "Select…"}</option>
+                    <option value="" disabled selected={!empProvince.value}>{locale.value === "fr" ? "Sélectionner…" : "Select…"}</option>
                     <option value="AB">{t("prov.AB", locale.value)}</option>
                     <option value="BC">{t("prov.BC", locale.value)}</option>
                     <option value="MB">{t("prov.MB", locale.value)}</option>
@@ -658,7 +648,7 @@ export default component$(() => {
                     <option value="SK">{t("prov.SK", locale.value)}</option>
                   </select>
                 </div>
-                <div class={`checkout-modal__field ${(isGift ? fe.postal : formTouched.value && !empPostal.value) ? "checkout-modal__field--error" : ""}`}>
+                <div class={`checkout-modal__field ${fe.postal ? "checkout-modal__field--error" : ""}`}>
                   <label>{t("cart.postal", locale.value)}</label>
                     {fe.postal && <span class="checkout-modal__field-msg" role="alert">{fe.postal}</span>}
                   <input type="text" autoComplete="postal-code" value={empPostal.value} onInput$={(_, el) => { empPostal.value = el.value; formError.value = ""; delete fe.postal; }} />
@@ -670,12 +660,12 @@ export default component$(() => {
                 <>
                 {/* Email + Phone share a row. */}
                 <div class="checkout-modal__row">
-                <div class={`checkout-modal__field ${(isGift ? fe.email : formTouched.value && !empEmail.value) ? "checkout-modal__field--error" : ""}`}>
+                <div class={`checkout-modal__field ${fe.email ? "checkout-modal__field--error" : ""}`}>
                   <label>{t("cart.email", locale.value)}</label>
                     {fe.email && <span class="checkout-modal__field-msg" role="alert">{fe.email}</span>}
                   <input type="email" value={empEmail.value} onInput$={(_, el) => { empEmail.value = el.value; formError.value = ""; delete fe.email; }} />
                 </div>
-                <div class={`checkout-modal__field ${(isGift ? fe.phone : formTouched.value && !empPhone.value) ? "checkout-modal__field--error" : ""}`}>
+                <div class={`checkout-modal__field ${fe.phone ? "checkout-modal__field--error" : ""}`}>
                   <label>{t("cart.phone", locale.value)}</label>
                     {fe.phone && <span class="checkout-modal__field-msg" role="alert">{fe.phone}</span>}
                   <input type="tel" value={empPhone.value} onInput$={(_, el) => { empPhone.value = el.value; formError.value = ""; delete fe.phone; }} />
@@ -748,7 +738,7 @@ export default component$(() => {
                 <h3 class="checkout-modal__form-title">{t("pay.title", locale.value)}</h3>
                 {/* MN accepts purchase-order checkout only — no gift card or
                     credit-card options. */}
-                <div class={`checkout-modal__field ${(isGift ? fe.po : formTouched.value && !empPO.value) ? "checkout-modal__field--error" : ""}`}>
+                <div class={`checkout-modal__field ${fe.po ? "checkout-modal__field--error" : ""}`}>
                   <label>{t("cart.po", locale.value)}</label>
                     {fe.po && <span class="checkout-modal__field-msg" role="alert">{fe.po}</span>}
                   <input type="text" value={empPO.value} onInput$={(_, el) => { empPO.value = el.value; delete fe.po; }} />
@@ -774,7 +764,8 @@ export default component$(() => {
               )}
               <button
                 class={`btn btn--primary cart-drawer__order-btn ${!canPlaceOrder.value ? "cart-drawer__order-btn--disabled" : ""}`}
-                disabled={!(isGift ? canTryOrder.value : canPlaceOrder.value) || submitting.value}
+                disabled={!canTryOrder.value || submitting.value}
+                aria-disabled={!canPlaceOrder.value}
                 onClick$={submitOrder}
               >
                 {submitting.value ? (

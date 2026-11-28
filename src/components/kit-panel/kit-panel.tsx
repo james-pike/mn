@@ -329,7 +329,7 @@ export const KitBuilder = component$(() => {
                 }).join(" · ")}
               </span>
             </div>
-            <button type="button" class="btn btn--primary kit-bar__add kit-bar__checkout" onClick$={() => nav("/checkout/")}>
+            <button type="button" class="btn btn--primary kit-bar__add kit-bar__checkout" onClick$={() => nav("/cart/")}>
               {L(loc, "Order FR Kit", "Commander")}
             </button>
           </>
@@ -355,7 +355,7 @@ export const KitBuilder = component$(() => {
             {/* Always "Order FR Kit": enabled once every size is picked; it saves the
                 kit to the cart (replacing any earlier kit) and goes to checkout. */}
             <button type="button" class="btn btn--primary kit-bar__add kit-bar__checkout" disabled={!allReady}
-              onClick$={async () => { await addKit(); nav("/checkout/"); }}>
+              onClick$={async () => { await addKit(); nav("/cart/"); }}>
               {L(loc, "Order FR Kit", "Commander")}
             </button>
           </>
