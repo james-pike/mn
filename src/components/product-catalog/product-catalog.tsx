@@ -154,6 +154,25 @@ function sizesOf(p: Product): string[] {
   return p.sizes === "One Size" ? ["One Size"] : [];
 }
 // Shorter titles shown on the catalog card only (product page = full DB name).
+// Fuller card titles (real product names / features), shown on desktop only
+// when they fit on one line at full size — otherwise the normal card title.
+// Brand words are left out (the brand chip shows it).
+const CARD_TITLE_LONG: Record<string, string> = {
+  "MN-3": "Ultra Cotton Short Sleeve T-Shirt",
+  "MN-31": "Ultra Cotton Long Sleeve T-Shirt",
+  "MN-15": "UA Tech Moisture-Wicking Polo",
+  "MN-16": "UA Tech Moisture-Wicking Polo",
+  "MN-41": "Gilliam Water Resistant Jacket",
+  "MN-20": "Everyday Soft Shell Jacket",
+  "MN-19": "Everyday Soft Shell Jacket",
+  "MN-2": "Heavyweight Long Sleeve Pocket Tee",
+  "MN-6": "Knit Cuffed Flip Toque",
+  "MN-32": "Heater Performance Polo",
+  "MN-11": "ProDry Speckle Print Polo",
+  "MN-12": "ProDry Speckle Print Polo",
+  "MN-14": "Tundra Hard Cooler",
+  "MN-28": "Air Stand Golf Bag",
+};
 export const CARD_TITLE: Record<string, string> = {
   "MN-49": "Nike Club Fleece Sleeve Swoosh Hoodie", // Nike Club Fleece … Pullover Hoodie
 };
@@ -345,6 +364,13 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
       if (over()) {
         parts.forEach((p) => { p.style.fontSize = ""; });
         row.classList.add("product-card__color-size-row--wrap");
+        // Even on its own line, a very long range (e.g. "Women's XS - 4XL /
+        // LT - 2XLT" on a 160px card) shrinks a little more until it fits.
+        let px2 = base; let g2 = 0;
+        while (over() && px2 > base * 0.72 && g2++ < 40) {
+          px2 -= 0.25;
+          parts.forEach((p) => { p.style.fontSize = `${px2}px`; });
+        }
       }
     };
     fitRow();
@@ -394,6 +420,7 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
       // until it fits two — 82% at most on mobile wide, 88% on tablet narrow.
       // Mobile narrow keeps every title at full size: an overlong one ends in "…".
       if (window.matchMedia("(max-width: 999px)").matches) {
+        el.classList.remove("product-card__name--long");
         el.style.fontSize = ""; el.style.letterSpacing = ""; el.style.whiteSpace = ""; el.style.overflow = "";
         const textEl = (el.querySelector(".product-card__name-text") as HTMLElement) || el;
         const base = parseFloat(getComputedStyle(el).fontSize);
@@ -415,6 +442,13 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
       el.style.letterSpacing = "";
       el.style.whiteSpace = "nowrap";
       el.style.overflow = "hidden";
+      // Desktop: a longer card title (fuller product name) where one exists — used
+      // only if it fits on one line at full size; otherwise the shorter title.
+      el.classList.remove("product-card__name--long");
+      if (el.querySelector(".product-card__name-long")) {
+        el.classList.add("product-card__name--long");
+        if (el.scrollWidth > el.clientWidth + 0.5) el.classList.remove("product-card__name--long");
+      }
       // Gift portal: a title that doesn't fit at the normal width gets a slightly
       // wider row (into the card's side padding, evenly) before shrinking.
       const row = el.parentElement;
@@ -498,6 +532,9 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
   if (CARD_TITLE[item.sku]) displayName = CARD_TITLE[item.sku];
   const cardBrand = brandOf(item); // every portal: brand tab above the title
   if (cardBrand) displayName = stripBrand(displayName, cardBrand);
+  // Fuller desktop title (when there's one and it isn't the same text).
+  let cardLong: string | null = loginType.value !== "gift" && loginType.value !== "electrical" ? (CARD_TITLE_LONG[item.sku] ?? null) : null;
+  if (cardLong === displayName) cardLong = null;
   // A very short last word (e.g. "Jac") never sits alone on a title's second
   // line: it's kept with the word before it ("Active Jac" wraps together).
   displayName = displayName.replace(/\s+(\S{1,4})$/, "\u00a0$1");
@@ -567,7 +604,7 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
               ) : null;
             })()}
             <span class="product-card__name-text">
-              {/* Phones: "Quarter-Zip" reads as "1/4 Zip" in the card title (CSS swaps
+              {cardLong ? (<><span class="product-card__name-short">{/* Phones: "Quarter-Zip" reads as "1/4 Zip" in the card title (CSS swaps
                   the two; the product page keeps the full name). */}
               {(() => {
                 // Desktop only: a word left out of one card title (MN-48 "Club
@@ -594,7 +631,34 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
                     {displayName.slice(m.index + m[0].length)}
                   </>
                 );
-              })()}
+              })()}</span><span class="product-card__name-long">{cardLong}</span></>) : (<>{/* Phones: "Quarter-Zip" reads as "1/4 Zip" in the card title (CSS swaps
+                  the two; the product page keeps the full name). */}
+              {(() => {
+                // Desktop only: a word left out of one card title (MN-48 "Club
+                // Fleece Sleeve Swoosh Full Zip Hoodie" -> without "Fleece"); CSS
+                // hides the word at >=1025px. Phones/tablets and the product page
+                // keep the full name.
+                if (sku === "MN-48") {
+                  const w = displayName.match(/\s+Fleece(?=\s)/);
+                  if (w && w.index != null) return (
+                    <>
+                      {displayName.slice(0, w.index)}
+                      <span class="product-card__word--mobile-only">{w[0]}</span>
+                      {displayName.slice(w.index + w[0].length)}
+                    </>
+                  );
+                }
+                const m = displayName.match(/quarter[-\s]zip/i);
+                if (!m || m.index == null) return displayName;
+                return (
+                  <>
+                    {displayName.slice(0, m.index)}
+                    <span class="product-card__qz-full">{m[0]}</span>
+                    <span class="product-card__qz-short">1/4 Zip</span>
+                    {displayName.slice(m.index + m[0].length)}
+                  </>
+                );
+              })()}</>)}
             </span>
             <span class="product-card__name-code">{(item.name.match(/#\S+/) || [''])[0]}</span>
           </div>
@@ -1139,8 +1203,8 @@ export const ProductCatalog = component$<{ class?: string }>(({ "class": cls }) 
     // Fit facet is suppressed for those categories.
     const NO_FIT_CATS = new Set(["Hats", "New Hire Kit"]);
     return {
-      // Gift portal: no "Unisex" option under Fit (Men / Women only).
-      genders: NO_FIT_CATS.has(activeCat.value) ? [] : GENDER_ORDER.filter((g) => genders.has(g) && !(g === "Unisex" && loginType.value === "gift")),
+      // Gift and Service portals: no "Unisex" option under Fit (Men / Women only).
+      genders: NO_FIT_CATS.has(activeCat.value) ? [] : GENDER_ORDER.filter((g) => genders.has(g) && !(g === "Unisex" && (loginType.value === "gift" || loginType.value === "service"))),
       sizes: [...SIZE_ORDER.filter((s) => sizes.has(s)), ...shoeSizes],
       // Gift portal: brands listed alphabetically (others keep BRAND_LIST order).
       brands: loginType.value === "gift"
@@ -1403,8 +1467,8 @@ export const ProductCatalog = component$<{ class?: string }>(({ "class": cls }) 
               with a SKU count pill. The tab strip stays for mobile/tablet. */}
           {!isSingleCat.value && (
             <nav class="home-catalog__catnav" aria-label="Collections">
-              <div class="home-catalog__catnav-head">
-                <div class="home-catalog__catnav-title">{isElectrical.value ? t("login.portal.electrical", locale.value) : loginType.value === "gift" ? (locale.value === "fr" ? "Récompenses d’étape" : "Milestone Awards") : isSafety.value ? `${t("filter.collections", locale.value)} - HVAC` : t("filter.collections", locale.value)}</div>
+              <div class={`home-catalog__catnav-head${loginType.value === "service" ? " home-catalog__catnav-head--service" : ""}`}>
+                <div class="home-catalog__catnav-title">{isElectrical.value ? t("login.portal.electrical", locale.value) : loginType.value === "gift" ? (locale.value === "fr" ? "Récompenses d’étape" : "Milestone Awards") : loginType.value === "service" ? "Service" : isSafety.value ? `${t("filter.collections", locale.value)} - HVAC` : t("filter.collections", locale.value)}</div>
                 {loginType.value === "gift" && (
                   <svg class="gift-side__trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />

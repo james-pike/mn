@@ -35907,3 +35907,42 @@ html body .product-card .product-card__brand { letter-spacing: 0.04em !important
     html body .product-card .product-card__name-row .product-card__price-group { flex: none !important; grid-column: auto !important; }
   }
 }
+
+/* Service portal sidebar heading: "SERVICE" on a lightly textured band — the
+   Milestone Awards treatment (MN-logo colour wash + fine grain + soft top
+   light), toned down about half so it's less vibrant. */
+@media (min-width: 1000px) {
+  .home-catalog__filters .home-catalog__catnav-head.home-catalog__catnav-head--service {
+    position: relative;
+    background-color: #e6e8ea;
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 55%),
+      repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.20) 0 1px, rgba(255, 255, 255, 0) 1px 5px),
+      repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.022) 0 1px, rgba(0, 0, 0, 0) 1px 7px),
+      linear-gradient(100deg,
+        rgba(49, 117, 156, 0.13) 0%,
+        rgba(70, 137, 179, 0.11) 16%,
+        rgba(127, 162, 68, 0.11) 34%,
+        rgba(158, 192, 105, 0.10) 48%,
+        rgba(230, 190, 90, 0.12) 62%,
+        rgba(240, 205, 140, 0.11) 74%,
+        rgba(190, 70, 85, 0.09) 88%,
+        rgba(174, 31, 42, 0.10) 100%);
+  }
+}
+
+/* Product cards: a fuller title (.product-card__name-long) shown instead of the
+   short one when the card marks it as fitting (desktop, one line, full size). */
+.product-card__name-long { display: none; }
+.product-card__name.product-card__name--long .product-card__name-long { display: inline; }
+.product-card__name.product-card__name--long .product-card__name-short { display: none; }
+
+/* Product cards: a touch more side padding around the title / price / swatch
+   lines (7.1–7.6 -> 9.5px, desktop 10px) — it was trimmed tight when the
+   brand sat in the title row. The brand chip's text stays aligned with it. */
+html body .product-card .product-card__info { padding-left: 9.5px !important; padding-right: 9.5px !important; }
+html body .product-card .product-card__brand { padding-left: 9.5px !important; }
+@media (min-width: 1025px) {
+  html body .product-card .product-card__info { padding-left: 10px !important; padding-right: 10px !important; }
+  html body .product-card .product-card__brand { padding-left: 10px !important; }
+}
