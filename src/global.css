@@ -35974,3 +35974,38 @@ html body .product-card .product-card__brand { padding-left: 9.5px !important; }
 html body .product-card:not(:has(.product-card__price)) .product-card__name-text::before { content: none !important; display: none !important; }
 html body .product-card:not(:has(.product-card__price)) .product-card__name-row { column-gap: 0 !important; }
 html body .product-card:not(:has(.product-card__price)) .product-card__price-group { display: none !important; }
+/* Milestone Awards banner flash, gentler: a thinner, fainter silver line with
+   no glow filters (they made every frame repaint heavily, so it stuttered),
+   travelling a little slower and starting just after the page settles. */
+@media (min-width: 1000px) {
+  html:has(.site-header--gift) .home-catalog__filters .home-catalog__catnav-head::before {
+    padding: 1px !important;
+    filter: none !important;
+    background: conic-gradient(from var(--sheen-angle),
+      rgba(255, 255, 255, 0.85) 0deg, rgba(196, 203, 211, 0.55) 26deg, transparent 80deg,
+      transparent 280deg, rgba(196, 203, 211, 0.55) 334deg, rgba(255, 255, 255, 0.85) 360deg) !important;
+    will-change: opacity;
+  }
+  html:has(.site-header--gift) .home-catalog__filters .home-catalog__catnav-head.gift-sheen::before {
+    animation: sheen-travel 2.8s cubic-bezier(0.37, 0, 0.63, 1) 0.35s 1 both, gift-sheen-fade-soft 2.8s ease-in-out 0.35s 1 both !important;
+  }
+}
+@keyframes gift-sheen-fade-soft {
+  0% { opacity: 0; }
+  22% { opacity: 0.7; }
+  70% { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+/* Service portal: the SERVICE bar at the top of the sidebar sits on a plain,
+   slightly darker grey than the sidebar (#f2f2f2) so it reads as a heading
+   band, same geometry as the Milestone Awards band. No texture or colour. */
+@media (min-width: 1000px) {
+  html body .home-catalog__filters:has(.home-catalog__catnav-head--service) { box-shadow: none; border-top-left-radius: 0; border-top-right-radius: 0; }
+  html body .home-catalog__filters .home-catalog__catnav-head.home-catalog__catnav-head--service {
+    background: #e6e7e9;
+    margin-top: -0.5rem;
+    padding-top: calc(0.5rem + 0.2px);
+    padding-bottom: 2px;
+    margin-bottom: -2px;
+  }
+}

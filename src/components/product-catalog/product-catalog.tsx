@@ -1253,7 +1253,7 @@ export const ProductCatalog = component$<{ class?: string }>(({ "class": cls }) 
       head.classList.remove("gift-sheen");
       void head.offsetWidth; // restart the animation
       head.classList.add("gift-sheen");
-      tid = setTimeout(() => head.classList.remove("gift-sheen"), 2600);
+      tid = setTimeout(() => head.classList.remove("gift-sheen"), 3400); // 0.35s delay + 2.8s run
     };
     if (!document.querySelector(".login-modal__form")) tid = setTimeout(play, 350);
     window.addEventListener("gift-sheen", play);
