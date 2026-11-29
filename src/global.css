@@ -35908,28 +35908,6 @@ html body .product-card .product-card__brand { letter-spacing: 0.04em !important
   }
 }
 
-/* Service portal sidebar heading: "SERVICE" on a lightly textured band — the
-   Milestone Awards treatment (MN-logo colour wash + fine grain + soft top
-   light), toned down about half so it's less vibrant. */
-@media (min-width: 1000px) {
-  .home-catalog__filters .home-catalog__catnav-head.home-catalog__catnav-head--service {
-    position: relative;
-    background-color: #e6e8ea;
-    background-image:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 55%),
-      repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.20) 0 1px, rgba(255, 255, 255, 0) 1px 5px),
-      repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.022) 0 1px, rgba(0, 0, 0, 0) 1px 7px),
-      linear-gradient(100deg,
-        rgba(49, 117, 156, 0.13) 0%,
-        rgba(70, 137, 179, 0.11) 16%,
-        rgba(127, 162, 68, 0.11) 34%,
-        rgba(158, 192, 105, 0.10) 48%,
-        rgba(230, 190, 90, 0.12) 62%,
-        rgba(240, 205, 140, 0.11) 74%,
-        rgba(190, 70, 85, 0.09) 88%,
-        rgba(174, 31, 42, 0.10) 100%);
-  }
-}
 
 /* Product cards: a fuller title (.product-card__name-long) shown instead of the
    short one when the card marks it as fitting (desktop, one line, full size). */
@@ -35946,3 +35924,53 @@ html body .product-card .product-card__brand { padding-left: 9.5px !important; }
   html body .product-card .product-card__info { padding-left: 10px !important; padding-right: 10px !important; }
   html body .product-card .product-card__brand { padding-left: 10px !important; }
 }
+
+/* Mobile narrow: an open search box gets more room — the wordmark text steps
+   aside while it's open (the logo mark stays), and the box fills from there. */
+@media (max-width: 400px) {
+  html body .site-header.site-header--search-open .site-header__logo .brand-cluster__words { display: none !important; }
+  html body .site-header.site-header--search-open .site-header__search { flex: 1 1 auto !important; margin-left: 8px !important; }
+}
+/* Product card prices a touch smaller on phones: mobile wide 16.1 -> 15.3px,
+   mobile narrow 12.75 -> 12.2px (still level with the title's first line). */
+@media (min-width: 401px) and (max-width: 600px) {
+  html:has(.site-header) body .product-card .product-card__price { font-size: 0.9rem !important; }
+}
+@media (max-width: 400px) {
+  html:has(.site-header) body .product-card .product-card__price { font-size: 0.72rem !important; }
+}
+
+/* Tablet narrow: at most 4 swatches, then "+" — a 5th dot pushed the
+   "Women's S - 3XL" line onto two lines. */
+.product-card__color-more--tab { display: none; }
+@media (min-width: 601px) and (max-width: 999px) {
+  html body .product-card .product-card__colors .product-card__color-dot:nth-of-type(n+5) { display: none !important; }
+  html body .product-card .product-card__color-more.product-card__color-more--tab { display: inline-flex !important; }
+}
+/* Tablet wide (1000–1024px): Men's / Women's always shows in the sizes line
+   (an older tablet rule hid it); room is made by capping the swatches at 4
+   (then "+") instead of shrinking the text. */
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html body .product-card .product-card__color-size-row .product-card__gender { display: inline !important; }
+  html body .product-card .product-card__name-gender { display: none !important; }
+  html body .product-card .product-card__colors .product-card__color-dot:nth-of-type(n+5) { display: none !important; }
+  html body .product-card .product-card__color-more.product-card__color-more--tab { display: inline-flex !important; }
+}
+/* Mobile narrow: the size line (Men's / Women's + range) a little tighter in
+   letter spacing (-0.25px). Swatch gaps unchanged. */
+@media (max-width: 400px) {
+  html body .product-card .product-card__color-size-row .product-card__sizes,
+  html body .product-card .product-card__color-size-row .product-card__sizes-line,
+  html body .product-card .product-card__color-size-row .product-card__gender { letter-spacing: -0.25px !important; }
+}
+/* Tablet wide: Men's / Women's sits with the size range on the right (not
+   against the swatches), as on tablet narrow. */
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html body .product-card .product-card__color-size-row .product-card__gender { margin-left: auto !important; padding-left: 6px; }
+  html body .product-card .product-card__color-size-row:has(.product-card__gender) .product-card__sizes { margin-left: 4px !important; }
+}
+/* Cards with no price (e.g. price-hidden categories): the title takes the full
+   width — no price spacer beside its first line, no gap kept for the price. */
+html body .product-card:not(:has(.product-card__price)) .product-card__name-text::before { content: none !important; display: none !important; }
+html body .product-card:not(:has(.product-card__price)) .product-card__name-row { column-gap: 0 !important; }
+html body .product-card:not(:has(.product-card__price)) .product-card__price-group { display: none !important; }

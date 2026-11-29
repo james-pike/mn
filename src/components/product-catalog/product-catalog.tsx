@@ -158,14 +158,14 @@ function sizesOf(p: Product): string[] {
 // when they fit on one line at full size — otherwise the normal card title.
 // Brand words are left out (the brand chip shows it).
 const CARD_TITLE_LONG: Record<string, string> = {
-  "MN-3": "Ultra Cotton Short Sleeve T-Shirt",
-  "MN-31": "Ultra Cotton Long Sleeve T-Shirt",
-  "MN-15": "UA Tech Moisture-Wicking Polo",
-  "MN-16": "UA Tech Moisture-Wicking Polo",
+  "MN-3": "Ultra Cotton SS T-Shirt",
+  "MN-31": "Ultra Cotton LS T-Shirt",
+  "MN-15": "Tech Moisture-Wicking Polo",
+  "MN-16": "Tech Moisture-Wicking Polo",
   "MN-41": "Gilliam Water Resistant Jacket",
   "MN-20": "Everyday Soft Shell Jacket",
   "MN-19": "Everyday Soft Shell Jacket",
-  "MN-2": "Heavyweight Long Sleeve Pocket Tee",
+  "MN-2": "Heavyweight LS Pocket Tee",
   "MN-6": "Knit Cuffed Flip Toque",
   "MN-32": "Heater Performance Polo",
   "MN-11": "ProDry Speckle Print Polo",
@@ -749,7 +749,7 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
                     />
                   ))}
                   {(extra > 0 || (svc && all.length > 3)) && (
-                    <span class={`product-card__color-more${extra > 0 ? "" : " product-card__color-more--phone"}`} aria-label="More colours">+</span>
+                    <span class={`product-card__color-more${extra > 0 ? "" : all.length > 4 ? " product-card__color-more--phone product-card__color-more--tab" : " product-card__color-more--phone"}`} aria-label="More colours">+</span>
                   )}
                   {(hoverColorName.value || singleColorName || pickedColorName.value) && (
                     <span ref={colorNameRef} class={`product-card__color-name${singleColorName ? "" : " product-card__color-name--overlay"}`}>{hoverColorName.value || singleColorName || pickedColorName.value}</span>
