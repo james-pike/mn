@@ -419,6 +419,13 @@ export const useSubmitOrder = routeAction$(
     const staffAddresses = (env.get("ORDER_NOTIFY_TO") || env.get("VITE_ORDER_NOTIFY_TO") || "cs@safetyhouse.ca")
       .split(",").map((a) => a.trim()).filter(Boolean);
 
+    // Self-test PO ("TEST-SELF", override with TEST_SELF_PO): saved like a real
+    // order, but the confirmation goes to the customer's own email only — no
+    // copy to staff — so the whole flow can be tested without emailing anyone else.
+    const testSelfPo = (env.get("TEST_SELF_PO") || env.get("VITE_TEST_SELF_PO") || "TEST-SELF").trim().toUpperCase();
+    const selfOnly = !!testSelfPo && (employee.po || "").trim().toUpperCase() === testSelfPo;
+    if (selfOnly) console.warn(`[TEST-SELF] Order ${orderNumber} — emailing the customer only (PO "${employee.po}").`);
+
     // Absolute origin for the email logo (hosted raster, since email can't
     // render the header's inline SVG). Prefer SITE_URL, fall back to request.
     const emailLogoUrl = (() => {
@@ -461,7 +468,7 @@ export const useSubmitOrder = routeAction$(
         sql: "UPDATE orders SET status = 'paid', paid_at = datetime('now') WHERE id = ?",
         args: [orderId as any],
       });
-      if (apiKey) await sendConfirmationEmail({ apiKey, from: fromAddress, staffAddresses }, buildEmailData());
+      if (apiKey) await sendConfirmationEmail({ apiKey, from: fromAddress, staffAddresses: selfOnly ? [] : staffAddresses }, buildEmailData());
       // Build the return-URL base from the ORIGIN only. Stripe needs an absolute
       // https URL, and a SITE_URL that includes a path (".../apparel") would push
       // success_url to /checkout/success/ — a non-existent route. Add a
@@ -551,7 +558,7 @@ export const useSubmitOrder = routeAction$(
     }
 
     if (apiKey) {
-      await sendConfirmationEmail({ apiKey, from: fromAddress, staffAddresses }, buildEmailData());
+      await sendConfirmationEmail({ apiKey, from: fromAddress, staffAddresses: selfOnly ? [] : staffAddresses }, buildEmailData());
     } else {
       console.warn("RESEND_API_KEY not configured — order saved but email not sent");
     }
