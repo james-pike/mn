@@ -35886,3 +35886,24 @@ html body .product-card .product-card__brand { letter-spacing: 0.04em !important
 @media (max-width: 999px) {
   html body .product-card .product-card__name[data-lines="1"] .product-card__name-text::before { height: 1lh !important; shape-outside: none !important; }
 }
+
+/* iPhone / iPad (iOS Safari — the only browser with -webkit-touch-callout):
+   Safari won't wrap text around a float inside the two-line-clamped title
+   (display:-webkit-box), so the price spacer took its own empty row above the
+   title. There: no spacer — the title sits in its own column beside the price
+   (a long title still ends in "…" on line 2). Other browsers keep the spacer
+   layout. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 999px) {
+    html body .product-card .product-card__name-text::before { content: none !important; display: none !important; }
+  }
+  @media (max-width: 600px) {
+    html body .product-card .product-card__info .product-card__name { grid-column: 1 !important; grid-row: 1 !important; }
+    html body .product-card .product-card__info .product-card__price-group { grid-column: 2 !important; grid-row: 1 !important; }
+  }
+  @media (min-width: 601px) and (max-width: 999px) {
+    html body .product-card .product-card__name-row { display: flex !important; grid-template-columns: none !important; column-gap: 3px !important; }
+    html body .product-card .product-card__name-row .product-card__name { flex: 1 1 auto !important; min-width: 0 !important; grid-column: auto !important; }
+    html body .product-card .product-card__name-row .product-card__price-group { flex: none !important; grid-column: auto !important; }
+  }
+}
