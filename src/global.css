@@ -34303,14 +34303,14 @@ html:has(.site-header--gift) .checkout-page .gift-line__name { white-space: norm
 
 
 /* =====================================================================
-   Phones + tablets (<=1024px): cart and checkout as two steps on two routes.
+   Phones + tablet narrow (<=999px): cart and checkout as two steps on two routes.
    /cart = the cart (items, totals, Checkout button); /checkout = the form,
    with the order summary collapsed above it. Desktop: both side by side.
    ===================================================================== */
 .cart-drawer__to-checkout,
 .checkout-page .cart-drawer__back-btn--cart { display: none !important; }
 .cart-drawer__to-checkout { align-items: center; justify-content: center; gap: 8px; color: #fff !important; text-decoration: none; }
-@media (max-width: 1024px) {
+@media (max-width: 999px) {
   .checkout-page--step-cart .checkout-modal__form,
   .checkout-page--step-cart .checkout-modal__pay,
   .checkout-page--step-cart .cart-drawer__error,
@@ -34329,7 +34329,1547 @@ html:has(.site-header--gift) .checkout-page .gift-line__name { white-space: norm
   .checkout-page.checkout-page--step-details .cart-drawer__checkout-title::after { display: inline !important; }
 }
 /* (more specific than the per-portal form layout rules, which set display) */
-@media (max-width: 1024px) {
+@media (max-width: 999px) {
   .checkout-page.checkout-page--step-cart .cart-drawer__details-step > .checkout-modal__form,
   .checkout-page.checkout-page--step-cart .cart-drawer__details-step > .checkout-modal__pay { display: none !important; }
+}
+
+/* Narrow phones (<=400px): product card titles a little smaller (15.3 -> 13.8px). */
+@media (max-width: 400px) {
+  html:has(.site-header) body .product-card .product-card__name { font-size: 0.81rem; }
+}
+
+/* Phones: "Quarter-Zip" -> "1/4 Zip" in product card titles. */
+.product-card__qz-short { display: none; }
+@media (max-width: 600px) {
+  .product-card__qz-full { display: none; }
+  .product-card__qz-short { display: inline; }
+}
+/* Tablet narrow (601–999px, e.g. iPad 768): product card titles slightly
+   smaller (17 -> 16px). */
+@media (min-width: 601px) and (max-width: 999px) {
+  html:has(.site-header) body .product-card .product-card__name { font-size: 0.94rem; }
+}
+/* Mobile narrow (<=400px): card price slightly smaller (15.3 -> 13.8px); the
+   cents scale with it. */
+@media (max-width: 400px) {
+  html:has(.site-header) body .product-card .product-card__price { font-size: 0.81rem; }
+  html:has(.site-header) body .product-card .product-card__price .product-card__price-cents { font-size: 0.68em; }
+}
+/* Phones + tablets: the price's line box matches the title's, so the price
+   sits level with the title's FIRST line (a taller price line pushed it ~3px
+   lower). */
+@media (max-width: 400px) {
+  html:has(.site-header) body .product-card .product-card__price-group,
+  html:has(.site-header) body .product-card .product-card__price { line-height: calc(0.81rem * 1.22); align-self: flex-start; }
+}
+@media (min-width: 401px) and (max-width: 600px) {
+  html:has(.site-header) body .product-card .product-card__price-group,
+  html:has(.site-header) body .product-card .product-card__price { line-height: calc(0.95rem * 1.22); align-self: flex-start; }
+}
+@media (min-width: 601px) and (max-width: 999px) {
+  html:has(.site-header) body .product-card .product-card__price-group,
+  html:has(.site-header) body .product-card .product-card__price { line-height: calc(0.94rem * 1.2); align-self: flex-start; }
+}
+/* Mobile narrow (<=400px): slightly smaller colour swatches (14 -> 12px) a
+   little closer together (3.5 -> 2.5px), so Men's / Women's + the size range
+   fits on the swatch line. */
+@media (max-width: 400px) {
+  html body .product-card .product-card__colors { gap: 2.5px !important; column-gap: 2.5px !important; }
+  html body .product-card .product-card__color-dot { width: 12px !important; height: 12px !important; }
+}
+/* Mobile narrow: "Men's / Women's" the same size as the size range beside it. */
+@media (max-width: 400px) {
+  html body .product-card .product-card__color-size-row .product-card__gender { font-size: 0.66rem; }
+}
+/* Desktop: a word left out of a specific card title (see the catalog). */
+@media (min-width: 1025px) {
+  .product-card__word--mobile-only { display: none; }
+}
+/* Tablet narrow (601–999px): no "Men's / Women's" prefix in card titles (it
+   pushed some to 3 lines) — the gender sits in the sizes row instead, as on
+   phones. */
+@media (min-width: 601px) and (max-width: 999px) {
+  html body .product-card .product-card__name-gender { display: none !important; }
+  html body .product-card .product-card__color-size-row .product-card__gender { display: inline !important; }
+}
+@media (min-width: 601px) and (max-width: 999px) {
+  /* ...Men's / Women's right-aligned beside the size range (not against the
+     swatches). */
+  html body .product-card .product-card__color-size-row .product-card__gender { margin-left: auto !important; padding-left: 6px; }
+  html body .product-card .product-card__color-size-row:has(.product-card__gender) .product-card__sizes { margin-left: 4px !important; }
+}
+
+/* Phones: the footer's lines (email, Privacy Policy) a little closer together
+   (5 -> 1px gap, line height 1.6 -> 1.4). */
+@media (max-width: 600px) {
+  html body .site-footer .site-footer__contact-block { gap: 1px !important; row-gap: 1px !important; }
+  html body .site-footer .site-footer__contact-block * { line-height: 1.4 !important; }
+}
+
+/* Phones: "Men's / Women's" the same size as the size range beside it (was
+   mobile narrow only). */
+@media (max-width: 600px) {
+  html body .product-card .product-card__color-size-row .product-card__gender { font-size: 0.66rem; }
+}
+/* Title line -> swatch line, tightened like desktop: tablets 6 -> 2px under the
+   title row; mobile narrow a touch (4.25 -> 2.5px). */
+@media (min-width: 601px) and (max-width: 1024px) {
+  html body .product-card .product-card__name-row { margin-bottom: 2px !important; }
+}
+@media (max-width: 400px) {
+  html body .product-card .product-card__info { row-gap: 2.5px !important; }
+}
+
+/* Mobile narrow (<=400px): header logo scaled down (it ran into the search
+   icon) — the phone wordmark's 1.2x zoom -> 1.0x, mark 44 -> 38px. */
+@media (max-width: 400px) {
+  html body .site-header .site-header__logo .brand-cluster__words { transform: none !important; }
+  html body .site-header .site-header__logo .brand-cluster__mark { width: 38px !important; height: 38px !important; }
+}
+/* Phones: a little more room below Privacy Policy in the footer. */
+@media (max-width: 600px) {
+  html body .site-footer { padding-bottom: 30px !important; }
+}
+/* Tablet narrow: product card titles very slightly larger (16 -> 16.5px). */
+@media (min-width: 601px) and (max-width: 999px) {
+  html:has(.site-header) body .product-card .product-card__name { font-size: 0.97rem; }
+}
+/* Breadcrumb product code: one line (shrinks to fit via the detail page). */
+.pdp-breadcrumb__sku { white-space: nowrap; }
+/* Tablet wide (1000–1024px): a touch more space back between the title and the
+   swatch line (2 -> 3.5px). */
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html body .product-card .product-card__name-row { margin-bottom: 3.5px !important; }
+}
+/* Phones + tablet narrow (<=999px): a title that wraps to two lines splits
+   evenly across them. Desktop titles stay on one line (not touched). */
+@media (max-width: 999px) {
+  html body .product-card .product-card__name,
+  html body .product-card .product-card__name-text { text-wrap: balance; }
+}
+
+/* Mobile narrow + tablet narrow: the title spans the card's full width with a
+   price-sized gap kept on its FIRST line only (3px from the price, was 5px), so
+   a second line can run on under the price. --pw = the price's width (set by
+   the card). */
+@media (max-width: 600px) {
+  html body .product-card .product-card__info .product-card__name { grid-column: 1 / -1 !important; grid-row: 1 !important; }
+  html body .product-card .product-card__info .product-card__price-group { grid-column: 2 !important; grid-row: 1 !important; justify-self: end; position: relative; z-index: 1; }
+}
+@media (min-width: 601px) and (max-width: 999px) {
+  html body .product-card .product-card__name-row { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; }
+  html body .product-card .product-card__name-row .product-card__name { grid-column: 1 / -1; grid-row: 1; }
+  html body .product-card .product-card__name-row .product-card__price-group { grid-column: 2; grid-row: 1; position: relative; z-index: 1; }
+}
+@media (max-width: 999px) {
+  html body .product-card .product-card__name-text::before {
+    content: ""; float: right; width: calc(var(--pw, 0px) + 3px); height: 1lh;
+  }
+}
+/* Mobile narrow: brand chip slightly smaller (11.2 -> 10.2px text, tighter padding). */
+@media (max-width: 400px) {
+  html body .product-card .product-card__brand { font-size: 10.2px !important; padding: 3px 7.5px 2px 6px !important; }
+}
+/* Tablet narrow: the title's first line fills up to the price (balanced /
+   "pretty" wrapping pulled words down and left a wide gap before the price). */
+@media (min-width: 601px) and (max-width: 999px) {
+  html body .product-card .product-card__name,
+  html body .product-card .product-card__name-text { text-wrap: wrap; }
+}
+
+/* The old "Mobile & Tablet Coming Soon" gate is retired — hidden at EVERY
+   width. (Its show/hide rules were split at max-width 1024 / min-width 1025,
+   so a fractional viewport such as 1024.5px matched neither and it showed,
+   unstyled, over the site.) */
+html body .mobile-coming-soon { display: none !important; }
+html:has(.mobile-coming-soon), body:has(.mobile-coming-soon) { overflow: visible; }
+/* Mobile narrow: brand chip text a little smaller again (10.2 -> 9.4px). */
+@media (max-width: 400px) {
+  html body .product-card .product-card__brand { font-size: 9.4px !important; padding: 3px 7px 2px 5.5px !important; }
+}
+/* Phones (<=600px): fill the title's first line ("Loma Vista / III Jacket",
+   "Storm Defender / Packable Jacket") but still avoid a lone short word on line
+   2 — "pretty" instead of an even "balance" split. */
+@media (max-width: 600px) {
+  html body .product-card .product-card__name,
+  html body .product-card .product-card__name-text { text-wrap: pretty; }
+}
+
+/* Catalog pages (every width): the page no longer forces itself one screen tall
+   — the grid's two-row reserve sets the height, so on a short category the
+   footer comes up to hug the products (as Carmichael does). */
+html body .apparel-page:has(.home-catalog .apparel-grid) { min-height: 0 !important; }
+/* Brand chips (every size): letter spacing a touch tighter (0.06 -> 0.04em). */
+html body .product-card .product-card__brand { letter-spacing: 0.04em !important; }
+/* Tablet narrow: no extra 34px under the last row — the footer meets the grid
+   as on phones and tablet wide. */
+@media (min-width: 601px) and (max-width: 999px) {
+  html body .home-catalog .apparel-grid { padding-bottom: 0 !important; }
+}
+/* Tablet narrow: the footer's bottom blue line thinner (6 -> 3px). */
+@media (min-width: 601px) and (max-width: 999px) {
+  html body .site-footer::after { height: 3px !important; }
+}
+
+/* Milestone Awards, tablet narrow (601–999px): Check Balance in the footer
+   (there's no sidebar or menu there). Hidden at every other width — tablet
+   wide and desktop have it in the sidebar. Sidebar styles reused. */
+.site-footer__balance { display: none; }
+@media (min-width: 601px) and (max-width: 999px) {
+  html:has(.site-header--gift) .site-footer__balance { display: block; flex: 0 0 280px; max-width: 280px; margin-left: auto; }
+  html:has(.site-header--gift) .site-footer__balance .gift-balance {
+    display: block; margin: 0; padding: 0; border: 0;
+  }
+  .site-footer__balance .home-catalog__filter-title { padding: 0; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4b5057; }
+  .site-footer__balance .gift-balance__row { display: flex; gap: 6px; margin-top: 6px; }
+  .site-footer__balance .gift-balance__input {
+    flex: 1 1 auto; min-width: 0; height: 34px; padding: 0 10px;
+    border: 1px solid rgba(0, 0, 0, 0.16); border-radius: 3px; background: #fff;
+    font-size: 0.9rem; color: #1a1a18;
+  }
+  .site-footer__balance .gift-balance__input:focus { outline: none; border-color: #2e698e; }
+  .site-footer__balance .gift-balance__btn {
+    flex: none; height: 34px; padding: 0 12px; border: 0; border-radius: 3px;
+    background: #2e698e; color: #fff; font-size: 0.86rem; font-weight: 600; cursor: pointer;
+  }
+  .site-footer__balance .gift-balance__result { margin-top: 8px; display: flex; flex-direction: column; gap: 1px; }
+  .site-footer__balance .gift-balance__amount { font-size: 1.15rem; font-weight: 700; color: #2e698e; line-height: 1.2; }
+  .site-footer__balance .gift-balance__label { font-size: 0.82rem; color: #4b5057; }
+  .site-footer__balance .gift-balance__error { margin-top: 6px; font-size: 0.82rem; color: #b42318; }
+}
+/* Mobile narrow + tablet narrow: the title's SECOND line may run a little way
+   under the price but not all the way to the card edge — it stops 60% of the
+   price's width short (an overlong title ends in "…" there). The first line
+   keeps its full price gap. One float, two widths via shape-outside. */
+@media (max-width: 999px) {
+  html body .product-card .product-card__name-text::before {
+    height: 2lh !important;
+    shape-outside: polygon(0 0, 100% 0, 100% 100%, calc(100% - var(--pw, 0px) * 0.6) 100%, calc(100% - var(--pw, 0px) * 0.6) 50%, 0 50%);
+  }
+}
+/* Mobile narrow: card price smaller again (13.8 -> 12.75px); its line box still
+   matches the title's so it stays level with the first line. */
+@media (max-width: 400px) {
+  html:has(.site-header) body .product-card .product-card__price { font-size: 0.75rem !important; }
+}
+/* ...placed IN the footer's existing line (centred between the email and
+   Privacy Policy) as one compact row — the footer keeps its height. A result
+   or error shows just above the row. */
+@media (min-width: 601px) and (max-width: 999px) {
+  html:has(.site-header--gift) .site-footer { position: relative; }
+  html:has(.site-header--gift) .site-footer__balance {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    margin: 0; flex: none; max-width: none; z-index: 1;
+  }
+  html:has(.site-header--gift) .site-footer__balance .gift-balance { position: relative; display: flex !important; align-items: center; gap: 8px; }
+  .site-footer__balance .home-catalog__filter-title { white-space: nowrap; font-size: 0.7rem; }
+  .site-footer__balance .gift-balance__row { margin-top: 0; }
+  .site-footer__balance .gift-balance__input { width: 140px; flex: none; height: 30px; font-size: 0.85rem; }
+  .site-footer__balance .gift-balance__btn { height: 30px; padding: 0 10px; font-size: 0.8rem; }
+  .site-footer__balance .gift-balance__result,
+  .site-footer__balance .gift-balance__error {
+    position: absolute; left: 0; right: 0; bottom: calc(100% + 4px); margin: 0;
+    flex-direction: row; align-items: baseline; gap: 6px; white-space: nowrap;
+  }
+}
+@media (min-width: 601px) and (max-width: 999px) {
+  /* anchored to the right, just left of Privacy Policy (clear of the email) */
+  html:has(.site-header--gift) .site-footer__balance { left: auto; right: 150px; transform: translateY(-50%); }
+}
+
+
+/* =====================================================================
+   Tablet wide (1000–1024px): the DESKTOP cart + checkout layout, scaled to
+   the width — copied from the min-width:1025px checkout rules (generated;
+   204 rules). Overrides the phone/tablet checkout styles there.
+   ===================================================================== */
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__summary-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.15); margin-right: 6px; vertical-align: -1px; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__order-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--wt-gap);
+    padding: 10px 18px;
+    font-size: 0.82rem;
+    color: var(--ce-white);
+    /* Match the flat surrounding cart-drawer containers — overrides the
+       .btn base radius (3px). */
+    border-radius: 0;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__order-btn:hover { color: var(--ce-white); } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__order-btn svg {
+    flex-shrink: 0;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__field--error input,
+  .checkout-modal__field--error select {
+    border-color: #d97706;
+    background: #eaf3fa;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__field--error input:focus,
+  .checkout-modal__field--error select:focus {
+    border-color: #d97706;
+    box-shadow: 0 0 0 2px rgba(217,119,6,0.1);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__field--error label {
+    color: #d97706 !important;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__checkout-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ce-gray-500);
+    cursor: pointer;
+    list-style: none;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    background: none;
+    padding: 0.5rem 0;
+    width: 100%;
+    font-family: inherit;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__checkout-title::-webkit-details-marker { display: none; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__checkout-title::after {
+    content: '+';
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ce-gray-400);
+    line-height: 1;
+    flex-shrink: 0;
+    margin-left: 0.5rem;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  details[open] > .cart-drawer__checkout-title::after {
+    content: '−';
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__back-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--wt-gap);
+    background: none;
+    border: none;
+    color: var(--ce-gray-500);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0.5rem 0.75rem;
+    font-family: var(--font-sans);
+    transition: color var(--transition-fast);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__back-btn:hover { color: var(--ce-gray-900); } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__details-step { flex: 1; overflow-y: auto; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__summary { padding: 0.5rem 0.75rem; background: transparent; border-radius: 0; margin: 2px; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__summary-list { padding: 0.5rem 0; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__summary-item { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.82rem; color: var(--ce-gray-600); } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__summary-total { font-weight: 600; color: var(--ce-gray-900); margin-top: 4px; padding-top: 8px; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__form { padding: 0.75rem; background: transparent; border-radius: 0; margin: 2px; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__form-title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ce-gray-500); margin-bottom: 0.75rem; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__pay {
+    padding: 0.75rem;
+    background: var(--ce-off-white);
+    margin: 2px;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__pay .checkout-modal__form-title { margin-bottom: 0.6rem; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__summary,
+  .checkout-modal__form,
+  .checkout-modal__pay {
+    background: #f2f2f1 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 4px 4px 0 !important;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 1000px) and (max-width: 1024px) {
+    .cart-drawer__summary,
+    .checkout-modal__form,
+    .checkout-modal__pay {
+      /* Match the product info panel's exact rendered shade. The info panel is
+         --mn-panel over greige (= rgb(223,230,232)); the checkout sits on a white
+         drawer, so use that effective colour as a solid to match it. */
+      background: rgb(233, 233, 232) !important;
+      border: none !important;
+      /* Desktop lays these out in a 2-col grid; drop the per-panel margins and
+         let a single uniform grid gap + step padding space them, so the gap
+         between the form/payment columns matches the thin edge gaps (was 14px). */
+      margin: 0 !important;
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 1000px) and (max-width: 1024px) {
+    .cart-drawer__details-step {
+      gap: 4px !important;
+      padding: 0 !important;
+      box-sizing: border-box !important;
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 1000px) and (max-width: 1024px) {
+    .cart-drawer__details-step > .cart-drawer__back-btn {
+      /* Flush against the panels below — the crisp white bottom strip now comes
+         from the bar's own inset box-shadow (see the shared rule below), matching
+         the breadcrumb/header seam. */
+      margin: 0 0 -4px !important;
+      width: auto !important;
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 1024px) {
+    .cart-drawer__details-step {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 4px !important;
+      padding: 0 0 4px !important;
+      box-sizing: border-box !important;
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 1024px) {
+    .cart-drawer__summary,
+    .checkout-modal__form,
+    .checkout-modal__pay {
+      margin: 0 4px !important;
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 1024px) {
+    .cart-drawer__details-step > .cart-drawer__back-btn {
+      margin-bottom: -4px !important;
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__form { padding: 0.9rem 0.95rem !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__pay { padding: 0.9rem 0.95rem !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__summary { padding: 0.4rem 0.85rem 0.65rem !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__pay-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wt-gap);
+    margin-bottom: 0.75rem;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__pay-opt {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--ce-gray-200);
+    border-radius: var(--radius-sm);
+    background: var(--ce-white);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--ce-gray-800);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color var(--transition-fast), background var(--transition-fast);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__pay-opt:hover { border-color: var(--ce-gray-300); } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__pay-opt.active {
+    border-color: var(--ce-green-dark);
+    background: #fdf6ec;
+    color: var(--ce-gray-900);
+    font-weight: 600;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__pay-radio {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--ce-gray-300);
+    position: relative;
+    transition: border-color var(--transition-fast);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__pay-opt.active .checkout-modal__pay-radio { border-color: var(--ce-green-dark); } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__pay-opt.active .checkout-modal__pay-radio::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    background: var(--ce-green-dark);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__gift { margin-top: 0.25rem; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__gift-row { display: flex; align-items: flex-end; gap: 0.5rem; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__gift-row .checkout-modal__field { flex: 1; min-width: 0; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__gift-apply {
+    flex-shrink: 0;
+    height: 40px;
+    padding: 0 16px;
+    border: 1.5px solid var(--ce-green-dark);
+    border-radius: var(--radius-sm);
+    background: var(--ce-green-dark);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__gift-apply:disabled { opacity: 0.6; cursor: default; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__gift-summary {
+    margin-top: 0.6rem;
+    padding: 0.6rem 0.75rem;
+    background: var(--ce-white);
+    border: 1px solid var(--ce-gray-200);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    color: var(--ce-gray-700);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__gift-summary > div { display: flex; justify-content: space-between; padding: 2px 0; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__gift-remaining {
+    border-top: 1px solid var(--ce-gray-200);
+    margin-top: 4px;
+    padding-top: 6px !important;
+    font-weight: 700;
+    color: var(--ce-gray-900);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__gift-msg { margin-top: 0.4rem; font-size: 0.8rem; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__gift-msg--err { color: #b91c1c; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__footer {
+    padding: 0.7rem 1rem;
+    background: var(--ce-white);
+    border-radius: 0;
+    margin: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0 0 1.25rem;
+    color: var(--ce-gray-900);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__summary {
+    background: var(--ce-gray-50);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0;
+    font-size: 0.82rem;
+    color: var(--ce-gray-700);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__item-detail {
+    font-size: 0.75rem;
+    color: var(--ce-gray-500);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__row {
+    display: flex;
+    gap: 0.5rem;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__row .checkout-modal__field {
+    flex: 1;
+    min-width: 0;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__field label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ce-gray-500);
+    margin-bottom: 0.35rem;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__field input,
+  .checkout-modal__field select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--ce-gray-300);
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-family: var(--font-sans);
+    color: var(--ce-gray-900);
+    background: var(--ce-off-white, #fafafa);
+    transition: border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+    box-sizing: border-box;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__field select {
+    /* Strip the native chrome (Safari double-arrow, Chrome chevron) and drop
+       in our own caret so the field reads as part of the same form. */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1.5L6 6.5L11 1.5' stroke='%234a4a46' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 34px;
+    cursor: pointer;
+    line-height: 1.2;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__field select:invalid {
+    /* Style the placeholder option (value="") like an input placeholder */
+    color: var(--ce-gray-500);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__field input:focus,
+  .checkout-modal__field select:focus {
+    outline: none;
+    border-color: var(--ce-green);
+    background-color: var(--ce-white);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235,0.06);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__submit {
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.5rem;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-modal__submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .cart-drawer__footer { padding: 0.7rem 1rem; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 600px) {
+    .cart-drawer__summary { margin: 0 2px 2px; border-radius: 0; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 600px) {
+    .checkout-modal__form { margin: 0 var(--wt-box-my) var(--wt-box-my); border-radius: 0; background: var(--mn-panel); } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 600px) {
+    .cart-drawer__back-btn {
+      box-sizing: border-box;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      height: 44px;
+      /* 2.2px bottom padding offsets the white seam so the label centres in the
+         orange area (matching the tab bar / breadcrumb / cart strip), not in the
+         full cell where the seam pushed it ~1px low. */
+      padding: 0 0.75rem 2.2px;
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border: none;
+      background:
+        var(--wt-iron) left calc(-1 * (var(--wt-box-h) + var(--wt-seam))) / 100% auto no-repeat,
+        var(--wt-orange);
+      box-shadow:
+        /* Greige seam stuck below, like the breadcrumb. */
+        0 1px 0 0 var(--ce-greige),
+        inset 0 -2.2px 0 transparent,
+        inset 0 -6px 8px -4px rgba(10, 25, 55, 0.5),
+        inset 5px 0 6px -4px rgba(10, 25, 55, 0.55),
+        inset -5px 0 6px -4px rgba(10, 25, 55, 0.55);
+      /* FIXED to the viewport (top 64px, under the header) — not sticky in the
+         scrolling form — so the touch overscroll bounce can't drag it away from
+         the header. left/right set the width and the card inset; the form is
+         padded by the strip height so it starts just below it. Mirrors the cart's
+         PRODUCT strip and the tab bar / breadcrumb. */
+      position: fixed;
+      top: 64px;
+      left: 0;
+      width: 100vw;
+      z-index: 100;
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 600px) {
+    .cart-drawer__back-btn svg { stroke: #fff; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 600px) {
+    .cart-drawer__back-btn:hover { color: #fff; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 600px) {
+    .cart-drawer__details-step { padding-top: 44px; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 600px) {
+    .checkout-modal__field label { margin-bottom: 0.1rem; font-size: 0.65rem; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 600px) {
+    .checkout-modal__field input,
+    .checkout-modal__field select { padding: 6px 10px; font-size: 16px; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 600px) {
+    .checkout-modal__field select { padding-right: 30px; background-position: right 10px center; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 600px) {
+    .cart-drawer__footer { padding: 0.5rem 0.75rem; margin: 0 2px 2px; border-radius: 0; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 600px) {
+    .cart-drawer__items,
+    .cart-drawer__summary,
+    .checkout-modal__form,
+    .cart-drawer__empty,
+    .cart-drawer__footer {
+      box-shadow:
+        0 0 0 4px transparent,
+        0 0 0 5px var(--wt-ring-edge);
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 600px) {
+    .cart-drawer__back-btn {
+      box-shadow:
+        -4px 0 0 0 transparent,
+        4px 0 0 0 transparent,
+        -5px 0 0 0 var(--wt-ring-edge),
+        5px 0 0 0 var(--wt-ring-edge),
+        inset 0 -2.2px 0 transparent,
+        inset 0 -6px 8px -4px rgba(10, 25, 55, 0.5),
+        inset 5px 0 6px -4px rgba(10, 25, 55, 0.55),
+        inset -5px 0 6px -4px rgba(10, 25, 55, 0.55);
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__items,
+  .cart-drawer__summary {
+    /* Lighter, creamier body — the off-white the privacy document card uses,
+       rather than the darker greige of the catalog surround. */
+    background: var(--ce-off-white);
+    /* Sides get the card inset; the TOP gets the seam — the same 2px white line
+       the tab bar and the breadcrumb sit under. Using the (wider) side inset here
+       pushed the orange strip down and read as a thick white band. */
+    margin: var(--wt-seam) var(--wt-box-my) var(--wt-box-my);
+    border-radius: 0;
+    /* The header strip runs edge to edge inside the card, so the side padding
+       moves onto the cells (below) rather than sitting on the container. */
+    padding: 0;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__summary { margin-top: 0; padding: 0.2rem 0.75rem 0.5rem; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 1000px) and (max-width: 1024px) {
+    .cart-drawer__summary {
+      margin: 0;
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 1000px) and (max-width: 1024px) {
+    .cart-drawer__footer .cart-drawer__total { font-size: 1rem; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 600px) {
+    .cart-drawer__footer {
+      margin: 0 var(--wt-box-my) var(--wt-box-my);
+      background: var(--ce-off-white);
+      /* No border-top: the footer already carries the white edge ring, and the
+         items panel above carries its own, so a grey rule here stacked a third
+         line into that junction. The ring + greige gutter do the separating. */
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 600px) {
+    .cart-drawer__summary {
+      margin: 0 var(--wt-box-my) var(--wt-box-my);
+      background: var(--ce-off-white);
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__order-btn.btn.btn--primary {
+    background: linear-gradient(var(--wt-box), var(--wt-box)), var(--wt-orange);
+    color: #fff;
+    /* Nearly square sign-panel corner (was 6px — user wanted it less rounded). */
+    border-radius: 2px;
+    border: 1px solid rgba(10, 25, 55, 0.45);
+    /* Depth: top bevel highlight, a rust-brown vignette hugging the border
+       (same weathering as the header bar) and a cast shadow underneath. */
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.30),
+      inset 0 -1px 0 rgba(10, 25, 55, 0.35),
+      inset 0 0 10px rgba(10, 25, 55, 0.30),
+      0 2px 3px rgba(0, 0, 0, 0.28);
+    text-shadow: 0 1px 1px rgba(10, 25, 55, 0.45);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__order-btn.btn.btn--primary:hover {
+    background: var(--wt-orange);
+    color: #fff;
+    border-color: rgba(10, 25, 55, 0.35);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.40),
+      inset 0 -1px 0 rgba(10, 25, 55, 0.25),
+      inset 0 0 10px rgba(10, 25, 55, 0.18),
+      0 2px 5px rgba(0, 0, 0, 0.30);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__order-btn.btn.btn--primary:active {
+    background: linear-gradient(var(--wt-box-strong), var(--wt-box-strong)), var(--wt-orange);
+    box-shadow:
+      inset 0 2px 4px rgba(10, 25, 55, 0.55),
+      inset 0 0 10px rgba(10, 25, 55, 0.35);
+    transform: translateY(1px);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__order-btn.btn.btn--primary:focus-visible {
+    outline: 2px solid var(--wt-orange-hi);
+    outline-offset: 2px;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__header,
+  .cart-table thead tr,
+  .cart-drawer__back-btn {
+    background-image: none !important;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__footer {
+    border-radius: 0 0 4px 4px;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 1024px) {
+    .cart-drawer__footer { border-radius: 0; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 600px) {
+    .cart-drawer__back-btn { top: var(--wt-header-pin); } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__items,
+  .cart-drawer__summary,
+  .checkout-modal__form,
+  .cart-drawer__empty,
+  .cart-drawer__footer {
+    background: var(--ce-off-white);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 1000px) and (max-width: 1024px) {
+    .cart-drawer__back-btn {
+      background:
+        var(--wt-iron) left calc(-1 * (var(--wt-box-h) + var(--wt-seam))) / 100% auto no-repeat,
+        var(--wt-orange);
+      color: #fff;
+      /* Match the other desktop sign bars (tab bar, breadcrumb, cart strip). */
+      height: 50px;
+      padding: 0 0.9rem;
+      /* Full width, flush to the drawer edges — it was only as wide as its label,
+         then inset 6px while the summary/form below sit flush, which read as
+         padding around it. The arrow + text stay left (flex-start). */
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0;
+      border-bottom: 3px solid transparent;
+      box-shadow:
+        /* Greige seam stuck below, like the breadcrumb. */
+        0 1px 0 0 var(--ce-greige),
+        inset 0 -6px 8px -4px rgba(10, 25, 55, 0.5),
+        inset 5px 0 6px -4px rgba(10, 25, 55, 0.55),
+        inset -5px 0 6px -4px rgba(10, 25, 55, 0.55);
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 1000px) and (max-width: 1024px) {
+    .cart-drawer__back-btn svg { stroke: #fff; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 1000px) and (max-width: 1024px) {
+    .cart-drawer__back-btn:hover { color: var(--wt-orange-hi); } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 1000px) and (max-width: 1024px) {
+    .cart-drawer__back-btn:hover svg { stroke: var(--wt-orange-hi); } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 1000px) and (max-width: 1024px) {
+    .cart-drawer__details-step {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 4px !important;
+      align-content: start;
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 1000px) and (max-width: 1024px) {
+    .cart-drawer__details-step > .cart-drawer__back-btn { grid-column: 1 / -1; grid-row: 1; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 1000px) and (max-width: 1024px) {
+    .cart-drawer__details-step > .checkout-modal__form { grid-column: 1; grid-row: 2; margin: 0 !important; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 1000px) and (max-width: 1024px) {
+    .cart-drawer__details-step > .checkout-modal__pay { grid-column: 1; grid-row: 3; margin: 0 !important; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 1000px) and (max-width: 1024px) {
+    .cart-drawer__details-step > .cart-drawer__summary { grid-column: 2; grid-row: 2 / 4; align-self: start; margin: 0 !important; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__order-btn--disabled,
+  .cart-drawer__order-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(0.35);
+    pointer-events: none;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .home-catalog__header,
+  .home-catalog__tabs,
+  .pdp-breadcrumb,
+  .nav-drawer__header,
+  .cart-table thead,
+  .cart-drawer__back-btn { --wt-orange: #5b93b8; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 1024px) {
+    .nav-drawer__header,
+    .cart-drawer__header,
+    .cart-drawer__site-header,
+    .cart-drawer__items,
+    .cart-drawer__summary,
+    .checkout-modal__form { margin-left: 0 !important; margin-right: 0 !important; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 1024px) {
+    .home-catalog__header,
+    .home-catalog__tabs,
+    .pdp-breadcrumb,
+    .nav-drawer__header,
+    .cart-drawer__back-btn { height: var(--wt-bar2-h) !important; min-height: var(--wt-bar2-h) !important; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 1024px) {
+    .cart-drawer__details-step,
+    .cart-drawer__items,
+    .apparel-page .apparel-catalog { padding-top: var(--wt-bar2-h) !important; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .drawer.cart-drawer .cart-drawer__items,
+    .drawer.cart-drawer .cart-drawer__details-step { padding-top: 0 !important; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .cart-drawer__back-btn {
+      background: #5b93b8 !important;
+      color: #fff !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      justify-content: flex-start !important;
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .cart-drawer__back-btn svg { stroke: #fff !important; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .cart-drawer__back-btn:hover { color: #fff !important; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .cart-drawer__back-btn:hover svg { stroke: #fff !important; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (max-width: 1024px) {
+    .drawer.cart-drawer .cart-drawer__footer {
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      margin-bottom: 0 !important;
+      border-radius: 0 !important;
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 1000px) and (max-width: 1024px) {
+    .home-catalog__header,
+    .home-catalog__tabs,
+    .pdp-breadcrumb,
+    .cart-drawer__back-btn,
+    .cart-table thead tr,
+    .cart-table thead th { height: 44px !important; min-height: 44px !important; } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 1000px) and (max-width: 1024px) {
+    .site-footer,
+    .home-catalog__header,
+    .pdp-breadcrumb,
+    .cart-table thead tr,
+    .cart-drawer__back-btn {
+      box-shadow:
+        inset 0 0 0 1px rgba(0, 0, 0, 0.12),
+        0 0 0 var(--wt-ring) transparent,
+        0 0 0 calc(var(--wt-ring) + 1px) rgba(0, 0, 0, 0.14),
+        0 0 11px var(--wt-ring) rgba(0, 0, 0, 0.12) !important;
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .home-catalog__header,
+  .apparel-titlebar,
+  .pdp-breadcrumb,
+  .nav-drawer__header,
+  .cart-table thead,
+  .cart-table thead tr,
+  .cart-drawer__back-btn {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 -7px 11px -6px rgba(0, 0, 0, 0.26) !important;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 601px) {
+    .checkout-modal__form {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem 0.6rem;
+      align-content: start;
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 601px) {
+    .checkout-modal__form > .checkout-modal__form-title,
+    .checkout-modal__form > .checkout-modal__row {
+      grid-column: 1 / -1;
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  @media (min-width: 601px) {
+    .checkout-modal__pay .checkout-modal__field input {
+      max-width: 340px;
+    } } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__back-btn,
+  .cart-table thead tr {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .home-catalog__header,
+  .home-catalog__tabs,
+  .pdp-breadcrumb,
+  .nav-drawer__header,
+  .cart-table thead,
+  .cart-table thead tr,
+  .cart-drawer__back-btn {
+    background: var(--mn-bar-bg) !important;  /* shorthand also clears the iron texture */
+    box-shadow: none !important;              /* no white seam line under the header */
+    color: var(--ce-gray-700) !important;
+    border: none !important;                  /* no top OR bottom border on the bars */
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .home-catalog__tabs .apparel-titlebar__tab,
+  .pdp-breadcrumb__back,
+  .pdp-breadcrumb__link,
+  .pdp-breadcrumb__sku,
+  .nav-drawer__header,
+  .nav-drawer__header *,
+  .cart-table thead th,
+  .cart-drawer__back-btn,
+  .cart-drawer__back-btn * { color: var(--ce-gray-700) !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .pdp-breadcrumb svg,
+  .nav-drawer__header svg,
+  .cart-drawer__back-btn svg { stroke: var(--ce-gray-700) !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .modal-overlay.checkout-page {
+    top: var(--wt-header-pin, 73px);
+    z-index: 9998;
+    background: transparent;
+    backdrop-filter: none;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .drawer.cart-drawer {
+    /* Tuck the top ring behind the (now elevated) header — see the cart rule. */
+    top: calc(var(--wt-header-pin, 73px) - 5px);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .drawer.cart-drawer { background: #ffffff; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .cart-drawer__details-step {
+    padding: 0 !important;
+    gap: 14px !important;
+    overflow: visible;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .checkout-modal__form,
+  .checkout-page .checkout-modal__pay,
+  .checkout-page .cart-drawer__summary {
+    background: transparent !important;
+    border: none;
+    margin: 0 !important;
+    padding: 1.05rem 1.15rem !important;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .checkout-modal__form { padding-right: 0.5rem !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .cart-drawer__summary { padding-left: 24px !important; border-left: 1px solid var(--ce-gray-300) !important; align-self: stretch !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .checkout-modal__form,
+  .checkout-page .checkout-modal__pay { max-width: 640px; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .checkout-modal__form,
+  .checkout-page .cart-drawer__summary { padding-top: 1.5rem !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .checkout-modal__form { column-gap: 1.5rem; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .checkout-modal__row { gap: 1.5rem; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .checkout-modal__form,
+  .checkout-page .checkout-modal__pay { padding-left: 1.75rem !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .cart-drawer__footer { padding-left: 1.75rem !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .checkout-modal__pay .checkout-modal__field { max-width: 282px; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .cart-drawer__back-btn {
+    /* Same light-grey secondary-bar fill as the cart's PRODUCT/QTY strip, so the
+       bar reads distinct from the order-details content below it. */
+    background: #f2f2f2 !important;
+    border-bottom: none;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .cart-drawer__footer {
+    background: transparent;
+    border-top: none;
+    margin: 0;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .checkout-modal__field input,
+  .checkout-page .checkout-modal__field select {
+    background: #f8f9fb;
+    border: 1px solid var(--ce-gray-300);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__order-btn.btn.btn--primary {
+    background: #2E698E;
+    color: #fff;
+    border: 1px solid #2E698E;
+    border-radius: var(--radius-md);
+    box-shadow: none;
+    text-shadow: none;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__order-btn.btn.btn--primary:hover {
+    background: #245471;
+    border-color: #245471;
+    color: #fff;
+    box-shadow: none;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__order-btn.btn.btn--primary:active {
+    background: #1e4a66;
+    box-shadow: none;
+    transform: translateY(1px);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .cart-drawer__order-btn--disabled,
+  .cart-drawer__order-btn:disabled {
+    opacity: 0.55;
+    filter: none;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .cart-drawer__details-step {
+    row-gap: 0 !important;
+    column-gap: 8px !important;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .cart-drawer__back-btn { margin: 0 !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .checkout-modal__pay { margin-top: 14px !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page .cart-drawer__footer { border-radius: 0 !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .login-modal__stack,
+  .login-card__cover,
+  .cart-drawer__items--empty,
+  .checkout-modal__row,
+  .product-modal__color-qty-row { display: contents; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) body:not(#cm) .cart-table thead,
+  html:has(.site-header--gift) body:not(#cm) .cart-table thead tr,
+  html:has(.site-header--gift) body:not(#cm) .cart-table thead th,
+  html:has(.site-header--gift) body:not(#cm) .cart-drawer__back-btn {
+    background: #e6e7e9 !important;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .cart-drawer__details-step {
+    grid-template-columns: minmax(0, 700px) minmax(0, 1fr);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .cart-drawer__summary { padding: 30px 32px 28px; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .cart-drawer__checkout-title { font-size: 0.95rem; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .cart-drawer__summary-item { font-size: 1rem; padding: 6px 0; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 700px);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step > .cart-drawer__summary {
+    grid-column: 1; grid-row: 2 / 4;
+    border-left: none !important;
+    border-right: 1px solid var(--ce-gray-300) !important;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step > .checkout-modal__form,
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step > .checkout-modal__pay { grid-column: 2; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__footer { justify-content: flex-end !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__footer .cart-drawer__order-btn { order: 0; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step > .checkout-modal__form,
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step > .checkout-modal__pay {
+    background: #f8f8f8 !important;
+    padding-left: 22px !important; padding-right: 22px !important;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step > .checkout-modal__form { padding-top: 18px !important; padding-bottom: 18px !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step > .checkout-modal__pay { margin-top: 0 !important; padding-bottom: 18px !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .checkout-modal__form :is(input, select, textarea) { background-color: #fff !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .drawer.cart-drawer,
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step > .cart-drawer__summary,
+  html:has(.site-header--gift) .checkout-page .cart-drawer__footer { background: #f8f8f8 !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step > .cart-drawer__summary {
+    padding-left: 34px !important; padding-right: 62px !important; /* a little less on the left */
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step > .checkout-modal__form,
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step > .checkout-modal__pay {
+    padding-left: 40px !important; padding-right: 72px !important; /* a little less on the left */
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__footer { padding-right: 72px !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__footer {
+    justify-content: flex-start !important;
+    padding-left: calc(50% + 4px + 40px) !important;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__footer .cart-drawer__order-btn { order: -1; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__footer .cart-drawer__total { margin-left: auto; text-align: right; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__footer { padding-right: calc(max(0px, 50% - 644px) + 72px) !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step > .cart-drawer__summary { padding-top: 18px !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step > .checkout-modal__form { padding-top: 25.5px !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift) .cart-drawer__details-step { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift) .cart-drawer__details-step > .cart-drawer__summary {
+    grid-column: 1 !important; grid-row: 2 / 4 !important;
+    border-left: none !important; border-right: 1px solid var(--ce-gray-300) !important;
+    padding-left: 1.15rem !important; padding-right: 34px !important;
+  } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift) .cart-drawer__details-step > .checkout-modal__form { grid-column: 2 !important; grid-row: 2 !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift) .cart-drawer__details-step > .checkout-modal__pay { grid-column: 2 !important; grid-row: 3 !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift) .checkout-modal__form,
+  .checkout-page:not(.checkout-page--gift) .checkout-modal__pay { padding-left: 16px !important; padding-right: 0 !important; max-width: 428px; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift) .checkout-modal__form { display: grid !important; grid-template-columns: 190px 190px !important; column-gap: 32px !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift) .checkout-modal__form > * { grid-column: 1 / -1; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift) .checkout-modal__form > .checkout-modal__field:has(input[autocomplete="street-address"]) { grid-column: 1; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift) .checkout-modal__form > .checkout-modal__field:has(input[autocomplete="address-level2"]) { grid-column: 2; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift) .checkout-modal__form .checkout-modal__row { display: flex !important; column-gap: 32px !important; justify-content: flex-start; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift) .checkout-modal__form .checkout-modal__row > .checkout-modal__field.checkout-modal__field { flex: 0 0 190px; width: 190px; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift) .checkout-modal__pay .checkout-modal__field input { max-width: 190px; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift) .cart-drawer__footer { padding-left: calc(50% + 12px + 16px) !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift) .cart-drawer__error:not(.cart-drawer__kit-note) { padding-left: calc(50% + 12px + 16px) !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift) .cart-drawer__footer,
+  .checkout-page:not(.checkout-page--gift) .cart-drawer__error:not(.cart-drawer__kit-note) { padding-left: calc(50% + 4px + 16px) !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page--electrical .cart-drawer__details-step { grid-template-columns: minmax(0, 460px) minmax(0, 1fr) !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page--electrical .cart-drawer__footer,
+  .checkout-page--electrical .cart-drawer__error:not(.cart-drawer__kit-note) { padding-left: calc(460px + 4px + 16px + 20px) !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page.checkout-page--electrical:not(.checkout-page--gift) .cart-drawer__details-step { grid-template-columns: minmax(0, 502px) minmax(0, 1fr) !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page.checkout-page--electrical:not(.checkout-page--gift) .cart-drawer__footer,
+  .checkout-page.checkout-page--electrical:not(.checkout-page--gift) .cart-drawer__error:not(.cart-drawer__kit-note) { padding-left: 526px !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift):not(.checkout-page--electrical) .cart-drawer__details-step { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr) !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift):not(.checkout-page--electrical) .checkout-modal__form,
+  .checkout-page:not(.checkout-page--gift):not(.checkout-page--electrical) .checkout-modal__pay { padding-left: 36px !important; max-width: 448px; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page:not(.checkout-page--gift):not(.checkout-page--electrical) .cart-drawer__footer,
+  .checkout-page:not(.checkout-page--gift):not(.checkout-page--electrical) .cart-drawer__error:not(.cart-drawer__kit-note) { padding-left: calc((100% - 8px) * 0.46 + 8px + 36px) !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr) !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step > .checkout-modal__form,
+  html:has(.site-header--gift) .checkout-page .cart-drawer__details-step > .checkout-modal__pay { padding-left: 60px !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__footer { padding-left: calc((100% - 8px) * 0.46 + 8px + 60px) !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .cart-drawer__footer .cart-drawer__total { display: none !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row { flex: 0 0 auto !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .checkout-modal__gift--top .checkout-modal__gift-row > .checkout-modal__field { flex: 0 0 210px !important; width: 210px !important; max-width: none !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) .checkout-page .checkout-modal__gift--top .checkout-modal__gift-row input { width: 100% !important; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page.checkout-page--electrical:not(.checkout-page--gift) .checkout-modal__form,
+  .checkout-page.checkout-page--electrical:not(.checkout-page--gift) .checkout-modal__pay { padding-left: 40px !important; max-width: 452px; } }
+@media (min-width: 1000px) and (max-width: 1024px) {
+  .checkout-page.checkout-page--electrical:not(.checkout-page--gift) .cart-drawer__footer,
+  .checkout-page.checkout-page--electrical:not(.checkout-page--gift) .cart-drawer__error:not(.cart-drawer__kit-note) { padding-left: 550px !important; } }
+/* Tablet wide: the cart + checkout step as the desktop's two-column grid (the
+   tablet styles made it a stacked flex column). */
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html body .checkout-page .cart-drawer__details-step { display: grid !important; flex-direction: initial !important; align-content: start; }
+}
+@media (min-width: 1000px) and (max-width: 1024px) {
+  /* ...scaled down: less padding inside the narrower columns, so the cart lines
+     keep room for their names. */
+  html body .checkout-page .cart-drawer__details-step > .cart-drawer__summary { padding-left: 18px !important; padding-right: 22px !important; }
+  html body .checkout-page .cart-drawer__details-step > .checkout-modal__form,
+  html body .checkout-page .cart-drawer__details-step > .checkout-modal__pay { padding-left: 32px !important; padding-right: 24px !important; }
+  html body .checkout-page .cart-drawer__summary-item.gift-line { column-gap: 8px !important; grid-template-columns: 48px minmax(0, 1fr) auto 64px 18px !important; }
+  html body .checkout-page .gift-line__img { width: 48px !important; height: 48px !important; }
+}
+
+/* Milestone Awards banner (desktop + tablet wide sidebar): the MN-logo colour
+   wash brighter and sharper again — roughly double the strength (0.07–0.12 ->
+   0.16–0.26), with the soft top light kept so the text stays readable. */
+@media (min-width: 1000px) {
+  html:has(.site-header--gift) .home-catalog__filters .home-catalog__catnav-head {
+    background-color: #e6e8ea;
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0) 55%),
+      repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0 1px, rgba(255, 255, 255, 0) 1px 5px),
+      linear-gradient(100deg,
+        rgba(49, 117, 156, 0.26) 0%,
+        rgba(70, 137, 179, 0.22) 16%,
+        rgba(127, 162, 68, 0.22) 34%,
+        rgba(158, 192, 105, 0.20) 48%,
+        rgba(230, 190, 90, 0.24) 62%,
+        rgba(240, 205, 140, 0.22) 74%,
+        rgba(190, 70, 85, 0.18) 88%,
+        rgba(174, 31, 42, 0.20) 100%) !important;
+  }
+}
+
+/* Milestone Awards, phones: Check Balance at the bottom of the menu drawer. */
+.nav-drawer__balance { display: none; }
+@media (max-width: 600px) {
+  html:has(.site-header--gift) .nav-drawer__balance { display: block; padding: 14px 16px 18px; border-top: 1px solid rgba(0, 0, 0, 0.08); }
+  .nav-drawer__balance .gift-balance { display: block !important; margin: 0; padding: 0; border: 0; }
+  .nav-drawer__balance .home-catalog__filter-title { padding: 0; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4b5057; }
+  .nav-drawer__balance .gift-balance__row { display: flex; gap: 8px; margin-top: 8px; }
+  .nav-drawer__balance .gift-balance__input {
+    flex: 1 1 auto; min-width: 0; height: 40px; padding: 0 10px;
+    border: 1px solid rgba(0, 0, 0, 0.16); border-radius: 3px; background: #fff;
+    font-size: 16px; color: #1a1a18;
+  }
+  .nav-drawer__balance .gift-balance__input:focus { outline: none; border-color: #2e698e; }
+  .nav-drawer__balance .gift-balance__btn {
+    flex: none; height: 40px; padding: 0 14px; border: 0; border-radius: 3px;
+    background: #2e698e; color: #fff; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  }
+  .nav-drawer__balance .gift-balance__result { margin-top: 10px; display: flex; flex-direction: column; gap: 1px; }
+  .nav-drawer__balance .gift-balance__amount { font-size: 1.2rem; font-weight: 700; color: #2e698e; line-height: 1.2; }
+  .nav-drawer__balance .gift-balance__label { font-size: 0.85rem; color: #4b5057; }
+  .nav-drawer__balance .gift-balance__error { margin-top: 8px; font-size: 0.85rem; color: #b42318; }
+}
+/* Milestone Awards, tablet narrow footer: Check Balance in the LEFT corner;
+   email + Privacy Policy stacked in the RIGHT corner (Privacy under the
+   email). Padding trimmed so the footer keeps its 113px height. */
+@media (min-width: 601px) and (max-width: 999px) {
+  html:has(.site-header--gift) .site-footer__balance { left: 34px; right: auto; transform: translateY(-50%); }
+  html:has(.site-header--gift) .site-footer .site-footer__contact-block {
+    flex-direction: column !important; align-items: flex-end !important; justify-content: center !important;
+    gap: 2px !important; margin-left: auto !important; width: auto !important; text-align: right;
+  }
+  html:has(.site-header--gift) .site-footer .site-footer__contact-block * { line-height: 1.35 !important; }
+}
+@media (min-width: 601px) and (max-width: 999px) {
+  /* label above the field */
+  html:has(.site-header--gift) .site-footer__balance .gift-balance { display: block !important; }
+  .site-footer__balance .gift-balance__row { margin-top: 5px !important; }
+  /* keep the footer at its 113px with the two stacked lines */
+  html:has(.site-header--gift) .site-footer { padding-top: 32px !important; padding-bottom: 32px !important; }
+}
+/* Tablet narrow: a touch of white space below the footer so its bottom blue
+   line isn't flush with the page edge. */
+@media (min-width: 601px) and (max-width: 999px) {
+  html body .site-footer { margin-bottom: 12px !important; }
+  html:has(.site-footer):not(:has(.site-header--electrical)) body { background-color: #ffffff; }
+}
+/* Tablet wide: the footer's bottom blue line thinner (6 -> 3px), as on tablet narrow. */
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html body .site-footer::after { height: 3px !important; }
+}
+/* Tablet narrow: footer bottom blue line thinner again (3 -> 2px). */
+@media (min-width: 601px) and (max-width: 999px) {
+  html body .site-footer::after { height: 2px !important; }
+}
+/* Phone menu Check Balance: even top / bottom padding (was 14 / 18px). */
+@media (max-width: 600px) {
+  html:has(.site-header--gift) .nav-drawer__balance { padding-top: 16px !important; padding-bottom: 16px !important; }
+}
+/* Milestone Awards footer (desktop + tablet wide): content vertically centred
+   (it sat 5px high — 27px above vs 32px below). */
+@media (min-width: 1000px) {
+  html:has(.site-header--gift) .site-footer { padding-top: calc(25.2px + 2.5px) !important; padding-bottom: calc(25.2px - 2.5px) !important; }
+}
+/* Desktop: max content width a touch wider (1600 -> 1640px, a quarter of the
+   way back to the old 1760px). Electrical stays full width. */
+@media (min-width: 90rem) {
+  html:not(:has(.site-header--electrical)) { --site-max: min(calc(100vw - 2rem), 1640px); }
+}
+/* Desktop: a touch of white space below the footer (as on the other sizes), so
+   its bottom blue line isn't flush with the page edge. */
+@media (min-width: 1025px) {
+  html body .site-footer { margin-bottom: 12px !important; }
+  html:has(.site-footer):not(:has(.site-header--electrical)) body { background-color: #ffffff; }
+}
+/* Desktop footer: everything centred in the GREY area (above the blue strip) —
+   shifted up a touch; the Milestone Awards logo sat a little lower still, so it
+   gets its own nudge. The info line (email) a touch larger (16.2 -> 18px). */
+@media (min-width: 1025px) {
+  html:not(:has(.site-header--gift)) body .site-footer { padding-top: calc(25.2px - 2px) !important; padding-bottom: calc(25.2px + 2px) !important; }
+  html:has(.site-header--gift) body .site-footer { padding-top: calc(27.7px - 1.5px) !important; padding-bottom: calc(22.7px + 1.5px) !important; }
+  html:has(.site-header--gift) body .site-footer .site-footer__brand { position: relative; top: -3px; }
+  html body .site-footer .site-footer__contact-block a[href^="mailto:"] { font-size: 18px !important; }
+}
+/* Tablet narrow: the header Cart button text the same size / weight as on
+   tablet wide (16.7px 600 -> 20.9px 500). */
+@media (min-width: 601px) and (max-width: 999px) {
+  html body .site-header .cart-btn .cart-btn__label-short { font-size: 20.88px !important; font-weight: 500 !important; }
+}
+@media (min-width: 601px) and (max-width: 999px) {
+  html body:has(.home-catalog) .site-header .cart-btn .cart-btn__label-short,
+  html body:has(.checkout-page) .site-header .cart-btn .cart-btn__label-short,
+  html body:not(#x) .site-header .cart-btn .cart-btn__label-short { font-size: 20.88px !important; font-weight: 500 !important; }
+}
+/* Tablet wide (1000–1024px): the same centring as the desktop footer (in the
+   grey area above the blue strip; Milestone Awards logo nudged up). */
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:not(:has(.site-header--gift)) body .site-footer { padding-top: calc(25.2px - 2px) !important; padding-bottom: calc(25.2px + 2px) !important; }
+  html:has(.site-header--gift) body .site-footer { padding-top: calc(27.7px - 1.5px) !important; padding-bottom: calc(22.7px + 1.5px) !important; }
+  html:has(.site-header--gift) body .site-footer .site-footer__brand { position: relative; top: -3px; }
+}
+/* Desktop + tablet wide footer: the info line (email) sits at the exact
+   horizontal centre of the footer — not spaced between the logo and Privacy
+   Policy — and stays vertically level with them. */
+@media (min-width: 1000px) {
+  html body .site-footer .site-footer__inner { position: relative; }
+  html body .site-footer .site-footer__inner .site-footer__contact--inline {
+    position: absolute !important; left: 50% !important; top: 50% !important;
+    transform: translate(-50%, -50%) !important; margin: 0 !important; white-space: nowrap;
+  }
+}
+@media (min-width: 1000px) {
+  /* Milestone Awards: the info line level with the middle of the grey area too. */
+  html:has(.site-header--gift) body .site-footer .site-footer__inner .site-footer__contact--inline { transform: translate(-50%, calc(-50% - 3px)) !important; }
+}
+
+/* ---- Cart / checkout follow-ups (all portals, phones + tablet narrow) ---- */
+/* No "N items — $total + tax" line beside the Checkout / Place Order button
+   (the order summary shows the totals). */
+@media (max-width: 999px) {
+  html body .checkout-page .cart-drawer__footer .cart-drawer__total { display: none !important; }
+  html body .checkout-page.checkout-page--step-cart .cart-drawer__footer { justify-content: flex-end !important; }
+}
+
+/* Milestone Awards checkout fields, sized like the other portals. */
+/* Tablet narrow: every field 190px, 32px apart (Street Address | City pair). */
+@media (min-width: 601px) and (max-width: 999px) {
+  .checkout-page--gift .checkout-modal__form { display: grid !important; grid-template-columns: 190px 190px !important; column-gap: 32px !important; align-content: start; }
+  .checkout-page--gift .checkout-modal__form > * { grid-column: 1 / -1; }
+  .checkout-page--gift .checkout-modal__form > .checkout-modal__field:has(input[autocomplete="street-address"]) { grid-column: 1; }
+  .checkout-page--gift .checkout-modal__form > .checkout-modal__field:has(input[autocomplete="address-level2"]) { grid-column: 2; }
+  .checkout-page--gift .checkout-modal__form .checkout-modal__row { display: flex !important; column-gap: 32px !important; justify-content: flex-start; }
+  .checkout-page--gift .checkout-modal__form .checkout-modal__row > .checkout-modal__field.checkout-modal__field { flex: 0 0 190px; width: 190px; }
+  /* gift card code: a little narrower (248 -> 220px) */
+  .checkout-page--gift .checkout-modal__gift--top .checkout-modal__gift-row > .checkout-modal__field { flex: 0 0 220px !important; width: 220px !important; max-width: none !important; }
+  .checkout-page--gift .checkout-modal__gift--top .checkout-modal__gift-row input { width: 100% !important; }
+}
+/* Phones: halves 32px apart; Street Address full width; City beside Province. */
+@media (max-width: 600px) {
+  .checkout-page--gift .checkout-modal__form { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; row-gap: 17px; align-content: start; }
+  .checkout-page--gift .checkout-modal__form > * { grid-column: 1 / -1; }
+  .checkout-page--gift .checkout-modal__form .checkout-modal__row { display: flex !important; column-gap: 32px !important; }
+  .checkout-page--gift .checkout-modal__form .checkout-modal__row > .checkout-modal__field { flex: 1 1 0; min-width: 0; }
+  .checkout-page--gift .checkout-modal__form > .checkout-modal__field:has(input[autocomplete="address-level2"]) { grid-column: 1; }
+  .checkout-page--gift .checkout-modal__form > .checkout-modal__row:has(select) { display: contents !important; }
+  .checkout-page--gift .checkout-modal__form > .checkout-modal__row:has(select) > .checkout-modal__field:has(select) { grid-column: 2; }
+  .checkout-page--gift .checkout-modal__form > .checkout-modal__row:has(select) > .checkout-modal__field:not(:has(select)) { grid-column: 1; }
+  /* gift card code: fills the row beside Apply (it was squeezed to ~40px) */
+  .checkout-page--gift .checkout-modal__gift--top .checkout-modal__gift-row { display: flex !important; width: 100% !important; align-items: flex-end; gap: 8px; }
+  .checkout-page--gift .checkout-modal__gift--top .checkout-modal__gift-row > .checkout-modal__field { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
+  .checkout-page--gift .checkout-modal__gift--top .checkout-modal__gift-row input { width: 100% !important; }
+}
+/* Phones + tablet narrow: Gift Card Code on its own line (field + Apply); the
+   card balance on a separate line below it (on tablet narrow it overlapped
+   Apply). */
+@media (max-width: 999px) {
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top { display: flex !important; flex-direction: column !important; align-items: stretch !important; row-gap: 8px; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row { flex: 0 0 auto !important; width: 100% !important; display: flex !important; align-items: flex-end; gap: 8px; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row > .checkout-modal__field { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-bal { margin-left: 0 !important; align-self: flex-start !important; align-items: flex-start !important; flex-direction: row !important; gap: 6px; align-items: baseline !important; }
+}
+/* The cart step's total line (an older rule forced it on there): hidden too. */
+@media (max-width: 999px) {
+  html body .checkout-page.checkout-page--step-cart .cart-drawer__footer .cart-drawer__total { display: none !important; }
+}
+@media (min-width: 601px) and (max-width: 999px) {
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row { width: auto !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row > .checkout-modal__field { flex: 0 0 220px !important; width: 220px !important; }
+}
+
+/* Checkout step (phones + tablet narrow): less space around ORDER DETAILS —
+   above it 36 -> ~18px (summary bottom 8px + form top 10px), and under it to
+   the first field 22–30 -> ~12px. */
+@media (max-width: 999px) {
+  html body .checkout-page .cart-drawer__details-step > .cart-drawer__summary { padding-bottom: 8px !important; }
+  html body .checkout-page .cart-drawer__details-step > .checkout-modal__form { padding-top: 10px !important; }
+  html body .checkout-page .checkout-modal__form > .checkout-modal__form-title { margin-bottom: 4px !important; }
+  html body .checkout-page .checkout-modal__form { row-gap: 12px !important; }
+}
+/* Mobile narrow: order summary text smaller. */
+@media (max-width: 400px) {
+  html body .checkout-page .cart-drawer__checkout-title { font-size: 11.5px !important; }
+  html body .checkout-page .gift-line__name { font-size: 0.84rem !important; }
+  html body .checkout-page .gift-line__meta { font-size: 0.76rem !important; }
+  html body .checkout-page .gift-line__price,
+  html body .checkout-page .gift-line__fixed-qty { font-size: 0.84rem !important; }
+  html body .checkout-page .cart-drawer__summary-item:not(.gift-line) { font-size: 0.84rem !important; }
+  html body .checkout-page .cart-table__qty-controls span { font-size: 0.8rem !important; }
 }

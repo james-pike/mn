@@ -790,6 +790,26 @@ export const ProductDetailPanel = component$<ProductDetailPanelProps>((props) =>
     document.addEventListener("change", mark, true);
     cleanup(() => { document.removeEventListener("click", mark, true); document.removeEventListener("change", mark, true); });
   });
+  // Breadcrumb bar: the product code never runs past the bar's edge — it gets
+  // a little smaller (down to 70%) if the bar is too narrow (mobile narrow).
+  // eslint-disable-next-line qwik/no-use-visible-task
+  useVisibleTask$(({ track, cleanup }) => {
+    track(() => product.value?.sku);
+    const fit = () => {
+      const bar = document.querySelector(".pdp-breadcrumb") as HTMLElement | null;
+      const code = bar?.querySelector(".pdp-breadcrumb__sku") as HTMLElement | null;
+      if (!bar || !code) return;
+      code.style.fontSize = "";
+      const over = () => bar.scrollWidth > bar.clientWidth + 0.5 || code.getBoundingClientRect().right > bar.getBoundingClientRect().right + 0.5;
+      const base = parseFloat(getComputedStyle(code).fontSize);
+      let px = base; let guard = 0;
+      while (over() && px > base * 0.7 && guard++ < 40) { px -= 0.25; code.style.fontSize = `${px}px`; }
+    };
+    fit();
+    document.fonts?.ready.then(fit).catch(() => {});
+    window.addEventListener("resize", fit);
+    cleanup(() => window.removeEventListener("resize", fit));
+  });
   // eslint-disable-next-line qwik/no-use-visible-task
   useVisibleTask$(({ track }) => {
     const size = track(() => selectedSize.value);
@@ -875,7 +895,12 @@ export const ProductDetailPanel = component$<ProductDetailPanelProps>((props) =>
               </>
             ) : catLabel}
           </Link>
-          <span class="pdp-breadcrumb__sku">{p.sku}</span>
+          {/* The product's own code (the "#…" at the end of its details, e.g.
+              #102208 or #2000 / #2000T), falling back to the MN SKU. */}
+          <span class="pdp-breadcrumb__sku">{(() => {
+            const codes = ((p as any).details || "").match(/#[A-Za-z0-9][A-Za-z0-9-]*/g) as string[] | null;
+            return codes && codes.length ? codes.map((c) => c.slice(1)).join(" / ") : p.sku;
+          })()}</span>
           </>}
           {hasMultipleImgs && (
             <button

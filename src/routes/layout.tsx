@@ -27,6 +27,7 @@ import { isApprovedElectricalName, ELECTRICAL_ROSTER_NOTE } from "../lib/electri
 import type { OrderEmailData, PaymentMethod } from "../lib/orders";
 import { createCheckoutSession } from "../lib/stripe";
 
+import { GiftBalanceCheck } from "../components/gift-balance/gift-balance";
 const AUTH_COOKIE = "ce_auth"; // v2: orders persist to db
 const LOCALE_COOKIE = "ce_locale";
 
@@ -1934,6 +1935,13 @@ export default component$(() => {
                 );
               })()}
             </div>
+            {/* Milestone Awards, phones: Check Balance at the bottom of the menu
+                (the desktop sidebar's checker; tablet narrow has it in the footer). */}
+            {loginType.value === "gift" && (
+              <div class="nav-drawer__balance">
+                <GiftBalanceCheck />
+              </div>
+            )}
           </nav>
         </div>
       )}
@@ -2016,6 +2024,13 @@ export default component$(() => {
             </div>
           </div>
           </div>
+          {/* Milestone Awards, tablet narrow only (no sidebar, no menu there):
+              Check Balance in the footer. CSS shows it at 601–999px. */}
+          {loginType.value === "gift" && (
+            <div class="site-footer__balance">
+              <GiftBalanceCheck />
+            </div>
+          )}
         </div>
       </footer>
 

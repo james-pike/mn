@@ -5,7 +5,8 @@ import { allProducts, categoryLabel, colorName } from "../../routes/apparel/prod
 import { CLOTHING_CATEGORIES, CATEGORY_ICONS } from "../../lib/categories";
 import type { Product } from "../../routes/apparel/products";
 import { sizeGroups, sortColorsWhiteLast } from "../../routes/apparel/utils";
-import { stickyTop, LoginTypeContext, checkGiftCardBalance } from "../../routes/layout";
+import { stickyTop, LoginTypeContext } from "../../routes/layout";
+import { GiftBalanceCheck } from "../gift-balance/gift-balance";
 import { SecondaryBarContext } from "../../context/secondary-bar";
 import { getLogoConfig } from "../../data/logo-placements";
 
@@ -251,54 +252,6 @@ const EAGER_CARDS = 8;
 
 // Gift portal sidebar: check a gift card's balance before shopping (same lookup
 // the checkout uses). Desktop sidebar only.
-const GiftBalanceCheck = component$(() => {
-  const locale = useContext(LocaleContext);
-  const code = useSignal("");
-  const busy = useSignal(false);
-  const result = useSignal<{ ok: boolean; balance?: number; name?: string } | null>(null);
-  const fr = locale.value === "fr";
-  const check = $(async () => {
-    const c = code.value.trim();
-    if (!c) { result.value = { ok: false }; return; }
-    busy.value = true;
-    try {
-      const v = await checkGiftCardBalance(c);
-      result.value = v?.valid
-        ? { ok: true, balance: Number(v.balance) || 0, name: `${v.firstName || ""} ${v.lastName || ""}`.trim() }
-        : { ok: false };
-      // Remember a valid code for this browser tab so the checkout can fill it in.
-      try { if (v?.valid) sessionStorage.setItem("mn_gift_code", c); } catch { /* ignore */ }
-    } catch {
-      result.value = { ok: false };
-    } finally { busy.value = false; }
-  });
-  return (
-    <div class="gift-balance">
-      <div class="home-catalog__filter-title">{fr ? "Vérifier le solde" : "Check Balance"}</div>
-      <form class="gift-balance__row" preventdefault:submit onSubmit$={check}>
-        <input
-          type="text"
-          class="gift-balance__input"
-          value={code.value}
-          placeholder={fr ? "N° de carte-cadeau" : "Gift Card #"}
-          aria-label={fr ? "Code de la carte-cadeau" : "Gift card code"}
-          onInput$={(_, el) => { code.value = el.value; result.value = null; }}
-        />
-        <button type="submit" class="gift-balance__btn" disabled={busy.value}>
-          {busy.value ? "…" : (fr ? "Vérifier" : "Check")}
-        </button>
-      </form>
-      {result.value && (result.value.ok ? (
-        <div class="gift-balance__result">
-          <span class="gift-balance__amount">${(result.value.balance ?? 0).toFixed(2)}</span>
-          <span class="gift-balance__label">{fr ? "disponible" : "available"}{result.value.name ? ` · ${result.value.name}` : ""}</span>
-        </div>
-      ) : (
-        <div class="gift-balance__error">{fr ? "Carte introuvable ou inactive." : "Card not found or inactive."}</div>
-      ))}
-    </div>
-  );
-});
 
 const ProductCard = component$<{ item: Product; sku: string; index: number }>(({ item, sku, index }) => {
   const locale = useContext(LocaleContext);
@@ -356,6 +309,16 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
     const card = nameRef.value?.closest(".product-card") as HTMLElement | null;
     if (!card) return;
     const fitRow = () => {
+      // The price's width, for the title's first-line gap (CSS: the title spans
+      // the card so its second line can run under the price).
+      const pg = card.querySelector(".product-card__price-group") as HTMLElement | null;
+      if (pg) {
+        const pw = `${pg.getBoundingClientRect().width}px`;
+        if (card.style.getPropertyValue("--pw") !== pw) {
+          card.style.setProperty("--pw", pw);
+          window.dispatchEvent(new CustomEvent("card-pw"));
+        }
+      }
       const row = card.querySelector(".product-card__color-size-row") as HTMLElement | null;
       if (!row) return;
       const parts = [...row.querySelectorAll(".product-card__sizes, .product-card__gender")] as HTMLElement[];
@@ -373,7 +336,9 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
       const base = parseFloat(getComputedStyle(parts[parts.length - 1]).fontSize);
       let px = base;
       let guard = 0;
-      while (over() && px > base * 0.85 && guard++ < 20) {
+      // Phones may shrink a bit further before wrapping.
+      const floor = window.matchMedia("(max-width: 600px)").matches ? 0.7 : 0.85;
+      while (over() && px > base * floor && guard++ < 30) {
         px -= 0.25;
         parts.forEach((p) => { p.style.fontSize = `${px}px`; });
       }
@@ -424,6 +389,22 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
     const el = nameRef.value;
     if (!el) return;
     const fit = () => {
+      // Phones + tablet narrow (<=999px): titles wrap to (up to) two lines. One
+      // that would spill onto a third line (and be cut off) shrinks a little
+      // until it fits two — 82% at most on mobile wide, 88% on tablet narrow.
+      // Mobile narrow keeps every title at full size: an overlong one ends in "…".
+      if (window.matchMedia("(max-width: 999px)").matches) {
+        el.style.fontSize = ""; el.style.letterSpacing = ""; el.style.whiteSpace = ""; el.style.overflow = "";
+        const textEl = (el.querySelector(".product-card__name-text") as HTMLElement) || el;
+        const base = parseFloat(getComputedStyle(el).fontSize);
+        const min = base * (window.innerWidth <= 400 ? 1 : window.innerWidth <= 600 ? 0.82 : 0.88);
+        let px = base; let guard = 0;
+        while (textEl.scrollHeight > textEl.clientHeight + 1 && px > min && guard++ < 60) {
+          px -= 0.25;
+          el.style.fontSize = `${px}px`;
+        }
+        return;
+      }
       el.style.fontSize = "";
       el.style.letterSpacing = "";
       el.style.whiteSpace = "nowrap";
@@ -473,7 +454,12 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
     run();
     if ((document as any).fonts?.ready) (document as any).fonts.ready.then(run);
     window.addEventListener("resize", run);
-    cleanup(() => window.removeEventListener("resize", run));
+    // Re-fit once the card has set the price-width gap on the title's first
+    // line (--pw), which can push a long title onto a third line.
+    window.addEventListener("card-pw", run);
+    const t1 = setTimeout(run, 500);
+    const t2 = setTimeout(run, 1600);
+    cleanup(() => { window.removeEventListener("resize", run); window.removeEventListener("card-pw", run); clearTimeout(t1); clearTimeout(t2); });
   });
 
   // Effective hidden-colour set for THIS product — empty when the SKU is exempt
@@ -506,6 +492,11 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
   if (CARD_TITLE[item.sku]) displayName = CARD_TITLE[item.sku];
   const cardBrand = brandOf(item); // every portal: brand tab above the title
   if (cardBrand) displayName = stripBrand(displayName, cardBrand);
+  // A very short last word (e.g. "Jac") never sits alone on a title's second
+  // line: it's kept with the word before it ("Active Jac" wraps together).
+  displayName = displayName.replace(/\s+(\S{1,4})$/, "\u00a0$1");
+  // "Full Zip", "1/2 Zip", "1/4 Zip" … never split across the two lines.
+  displayName = displayName.replace(/(\S)\s+(Zip\b)/g, "$1\u00a0$2");
 
   return (
     <div
@@ -569,7 +560,36 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
                 <span class="product-card__name-gender">{t(g === "Men" ? "gender.mens" : "gender.womens", locale.value)} </span>
               ) : null;
             })()}
-            <span class="product-card__name-text">{displayName}</span>
+            <span class="product-card__name-text">
+              {/* Phones: "Quarter-Zip" reads as "1/4 Zip" in the card title (CSS swaps
+                  the two; the product page keeps the full name). */}
+              {(() => {
+                // Desktop only: a word left out of one card title (MN-48 "Club
+                // Fleece Sleeve Swoosh Full Zip Hoodie" -> without "Fleece"); CSS
+                // hides the word at >=1025px. Phones/tablets and the product page
+                // keep the full name.
+                if (sku === "MN-48") {
+                  const w = displayName.match(/\s+Fleece(?=\s)/);
+                  if (w && w.index != null) return (
+                    <>
+                      {displayName.slice(0, w.index)}
+                      <span class="product-card__word--mobile-only">{w[0]}</span>
+                      {displayName.slice(w.index + w[0].length)}
+                    </>
+                  );
+                }
+                const m = displayName.match(/quarter[-\s]zip/i);
+                if (!m || m.index == null) return displayName;
+                return (
+                  <>
+                    {displayName.slice(0, m.index)}
+                    <span class="product-card__qz-full">{m[0]}</span>
+                    <span class="product-card__qz-short">1/4 Zip</span>
+                    {displayName.slice(m.index + m[0].length)}
+                  </>
+                );
+              })()}
+            </span>
             <span class="product-card__name-code">{(item.name.match(/#\S+/) || [''])[0]}</span>
           </div>
           <div class="product-card__price-group">
@@ -726,6 +746,36 @@ export const ProductCatalog = component$<{ class?: string }>(({ "class": cls }) 
   const locale = useContext(LocaleContext);
   const loc = useLocation();
   const nav = useNavigate();
+  // Every width: the catalog grid reserves exactly TWO card rows, like
+  // Carmichael — a 1-row category ends where a 2-row one would, 2 rows hug the
+  // footer tightly, 3+ rows grow past it. Measured from a real card (so it fits
+  // every width/portal) and re-measured when the grid or its cards change.
+  // eslint-disable-next-line qwik/no-use-visible-task
+  useVisibleTask$(({ cleanup }) => {
+    let raf = 0;
+    const fit = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const grid = document.querySelector<HTMLElement>(".home-catalog .apparel-grid");
+        if (!grid) return;
+        const card = grid.querySelector<HTMLElement>(":scope > .product-card");
+        if (!card) return;
+        const gap = parseFloat(getComputedStyle(grid).rowGap) || 0;
+        const pad = parseFloat(getComputedStyle(grid).paddingTop) + parseFloat(getComputedStyle(grid).paddingBottom);
+        const rowH = card.getBoundingClientRect().height;
+        grid.style.setProperty("min-height", `${Math.ceil(rowH * 2 + gap + pad)}px`, "important");
+      });
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    const mo = new MutationObserver(() => { const g = document.querySelector(".home-catalog .apparel-grid"); if (g) { ro.disconnect(); ro.observe(g); const c = g.querySelector(":scope > .product-card"); if (c) ro.observe(c); } fit(); });
+    const g0 = document.querySelector(".home-catalog .apparel-grid");
+    if (g0) { ro.observe(g0); const c0 = g0.querySelector(":scope > .product-card"); if (c0) ro.observe(c0); }
+    const host = document.querySelector(".home-catalog") || document.body;
+    mo.observe(host, { childList: true, subtree: true });
+    window.addEventListener("resize", fit);
+    cleanup(() => { cancelAnimationFrame(raf); ro.disconnect(); mo.disconnect(); window.removeEventListener("resize", fit); });
+  });
   // On a product route (/<sku>/) the shared shell shows the routed product
   // detail (<Slot/>) in the main column instead of the grid. The catalog is "/";
   // any deeper path under this (shop) layout is a product page. The sidebar +
@@ -1177,7 +1227,11 @@ export const ProductCatalog = component$<{ class?: string }>(({ "class": cls }) 
       if (!measured) measure(aside);
       const top = parseFloat(getComputedStyle(aside).top) || 72;
       const full = window.innerHeight - top;
-      const room = inner.getBoundingClientRect().bottom - top;
+      // End where the PRODUCT GRID ends (not the row, which this sidebar itself
+      // props open): on a short category the footer then comes up to hug the
+      // grid (it reserves two rows), and Check Balance rides up with it.
+      const gridEl = inner.querySelector<HTMLElement>(":scope > .apparel-grid");
+      const room = (gridEl ? gridEl.getBoundingClientRect().bottom : inner.getBoundingClientRect().bottom) - top;
       const h = Math.max(240, Math.min(full, room));
       aside.style.setProperty("--gift-side-h", `${h}px`);
       const k = h1 > h0 ? Math.min(1, (h - h0) / (h1 - h0)) : 1;
@@ -1197,6 +1251,8 @@ export const ProductCatalog = component$<{ class?: string }>(({ "class": cls }) 
     const ro = new ResizeObserver(fit);
     const grid = document.querySelector(".home-catalog__inner");
     if (grid) ro.observe(grid);
+    const pgrid = document.querySelector(".home-catalog .apparel-grid");
+    if (pgrid) ro.observe(pgrid);
     // ...and the sidebar's own contents (brand list, balance result, Clear).
     const aside0 = document.querySelector(".home-catalog__filters");
     const mo = new MutationObserver(remeasure);

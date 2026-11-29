@@ -68,7 +68,7 @@ export default component$(() => {
   // eslint-disable-next-line qwik/no-use-visible-task
   useVisibleTask$(({ track }) => {
     const onCheckout = track(() => onCheckoutRoute.value);
-    summaryOpen.value = !(onCheckout && window.innerWidth <= 1024);
+    summaryOpen.value = !(onCheckout && window.innerWidth < 1000);
   });
   const formError = useSignal("");
   // Per-field validation messages, shown on each field's label line (not one
