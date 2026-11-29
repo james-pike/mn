@@ -403,6 +403,12 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
           px -= 0.25;
           el.style.fontSize = `${px}px`;
         }
+        // How many lines the title runs to: a one-line title gets a one-line
+        // price spacer (CSS), so no empty second line sits above the swatches.
+        el.dataset.lines = "2";
+        const rg = document.createRange(); rg.selectNodeContents(textEl);
+        const tops = new Set([...rg.getClientRects()].map((r) => Math.round(r.top)));
+        el.dataset.lines = tops.size <= 1 ? "1" : "2";
         return;
       }
       el.style.fontSize = "";

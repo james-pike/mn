@@ -35873,3 +35873,16 @@ html body .product-card .product-card__brand { letter-spacing: 0.04em !important
   html body .checkout-page .cart-drawer__summary-item:not(.gift-line) { font-size: 0.84rem !important; }
   html body .checkout-page .cart-table__qty-controls span { font-size: 0.8rem !important; }
 }
+
+/* Product cards, phones + tablets: no reserved second title line. The title row
+   held two lines' height (min-height) even for a one-line title, leaving an
+   empty line above the swatches — removed, nothing else changed. */
+@media (max-width: 1100px) {
+  html body .product-card .product-card__name-row { min-height: 0 !important; }
+}
+/* A one-line title: the price spacer is one line tall (the two-line spacer —
+   which keeps a 2nd line clear of the price — made one-line titles two lines
+   tall, an empty line above the swatches). */
+@media (max-width: 999px) {
+  html body .product-card .product-card__name[data-lines="1"] .product-card__name-text::before { height: 1lh !important; shape-outside: none !important; }
+}
