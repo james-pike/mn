@@ -1,6 +1,8 @@
 # Bake the MN logo onto the Carhartt gift photos (sm SKU images + sm placements).
-import json,os,sys
-from PIL import Image
+import json,os,sys,shutil
+from datetime import datetime
+from PIL import Image, ImageChops, ImageStat
+STAMP=f'{datetime.now():%Y%m%d-%H%M%S}'
 WRITE='--write' in sys.argv
 SM='/home/jvm/sm'; MN2='/home/jvm/mn2'
 P=json.load(open(SM+'/src/data/placements.json')); P=P.get('placements',P)
@@ -25,12 +27,21 @@ def compose(src,pl,crop,dark=False):
     im.thumbnail((880,1100)); return im
 tiles=[]
 for code,key,cols in ITEMS:
-    pl=P[key]
+    # The SM Gift view saves "<code>::modernniagara-gift" — use it when set.
+    pl=P.get(f'{code}::modernniagara-gift') or P[key]
     for f,slug in cols:
         im=compose(SM+'/public/skus/'+f,pl,CROPS.get('/skus/'+f))
-        if WRITE:
+        outp=f'{MN2}/public/gift/{code}/{slug}-front.webp'
+        diff=True
+        if os.path.exists(outp):
+            cur=Image.open(outp).convert('RGB')
+            diff = cur.size!=im.size or ImageStat.Stat(ImageChops.difference(cur,im).convert('L')).mean[0] > 0.6
+        if not WRITE and diff: print('would change', outp.replace(MN2,''))
+        if WRITE and diff:
             d=f'{MN2}/public/gift/{code}'; os.makedirs(d,exist_ok=True)
-            im.save(f'{d}/{slug}-front.webp','WEBP',quality=95,method=6); print('wrote',f'{d}/{slug}-front.webp',im.size)
+            if os.path.exists(outp):
+                b=f'{MN2}/tmp/bake-backup-gift-{STAMP}/public/gift/{code}'; os.makedirs(b,exist_ok=True); shutil.copy2(outp,b)
+            im.save(outp,'WEBP',quality=95,method=6); print('wrote',outp.replace(MN2,''),im.size)
         t=im.copy(); t.thumbnail((300,360)); tiles.append(t)
 if not WRITE:
     sh=Image.new('RGB',(len(tiles)*300,360),'white')
