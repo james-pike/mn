@@ -346,6 +346,56 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
   // enough to avoid wrapping to a second line. If it still can't fit even at the
   // floor, fall back to wrapping rather than clipping.
   const nameRef = useSignal<HTMLElement>();
+  // Phones + tablets: the swatches and the sizes line (Men's / Women's + range)
+  // share one row. A long size range (e.g. "Men's XS - 6XL / LT - 4XLT") next to
+  // the swatches could run past the card edge, so: shrink the sizes text a little
+  // (down to 85%); if it still doesn't fit, put the sizes on their own line
+  // under the swatches. Re-runs when the card resizes.
+  // eslint-disable-next-line qwik/no-use-visible-task
+  useVisibleTask$(({ cleanup }) => {
+    const card = nameRef.value?.closest(".product-card") as HTMLElement | null;
+    if (!card) return;
+    const fitRow = () => {
+      const row = card.querySelector(".product-card__color-size-row") as HTMLElement | null;
+      if (!row) return;
+      const parts = [...row.querySelectorAll(".product-card__sizes, .product-card__gender")] as HTMLElement[];
+      row.classList.remove("product-card__color-size-row--wrap");
+      parts.forEach((p) => { p.style.fontSize = ""; });
+      if (!parts.length || !window.matchMedia("(max-width: 1024px)").matches) return;
+      const over = () => {
+        const right = row.getBoundingClientRect().right;
+        return [...row.children].some((c) => {
+          const el = c as HTMLElement;
+          return el.offsetWidth > 0 && getComputedStyle(el).position !== "absolute" && el.getBoundingClientRect().right > right + 0.5;
+        });
+      };
+      if (!over()) return;
+      const base = parseFloat(getComputedStyle(parts[parts.length - 1]).fontSize);
+      let px = base;
+      let guard = 0;
+      while (over() && px > base * 0.85 && guard++ < 20) {
+        px -= 0.25;
+        parts.forEach((p) => { p.style.fontSize = `${px}px`; });
+      }
+      if (over()) {
+        parts.forEach((p) => { p.style.fontSize = ""; });
+        row.classList.add("product-card__color-size-row--wrap");
+      }
+    };
+    fitRow();
+    // Re-fit once web fonts / the page finish loading (text widths change), and
+    // whenever the card or its row resizes.
+    document.fonts?.ready.then(fitRow).catch(() => {});
+    window.addEventListener("load", fitRow);
+    const t1 = setTimeout(fitRow, 400);
+    const t2 = setTimeout(fitRow, 1500);
+    const ro = new ResizeObserver(() => fitRow());
+    ro.observe(card);
+    const row0 = card.querySelector(".product-card__color-size-row");
+    if (row0) ro.observe(row0);
+    cleanup(() => { ro.disconnect(); window.removeEventListener("load", fitRow); clearTimeout(t1); clearTimeout(t2); });
+  });
+
   // Colour name shown while hovering a swatch (multi-colour cards) — mirrors the
   // single-colour name that shows permanently on one-swatch cards.
   const hoverColorName = useSignal("");
@@ -382,10 +432,10 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
       // wider row (into the card's side padding, evenly) before shrinking.
       const row = el.parentElement;
       row?.classList.remove("product-card__name-row--wide");
-      if (loginType.value === "gift" && el.scrollWidth > el.clientWidth + 0.5) row?.classList.add("product-card__name-row--wide");
+      if (el.scrollWidth > el.clientWidth + 0.5) row?.classList.add("product-card__name-row--wide");
       // Gift portal: tighten the letter spacing a little first (up to ~0.025em), and
       // only shrink the text if the title still doesn't fit.
-      if (loginType.value === "gift" && el.scrollWidth > el.clientWidth + 0.5) {
+      if (el.scrollWidth > el.clientWidth + 0.5) {
         const ls0 = parseFloat(getComputedStyle(el).letterSpacing) || 0;
         const floor = ls0 - parseFloat(getComputedStyle(el).fontSize) * 0.025;
         let ls = ls0;
@@ -398,7 +448,7 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
       let px = base;
       const min = base * 0.62;
       let guard = 0;
-      const step = loginType.value === "gift" ? 0.1 : 0.5; // gift: fine steps, so the title ends right at the price
+      const step = 0.1; // fine steps, so the title ends right at the price
       while (el.scrollWidth > el.clientWidth + 0.5 && px > min && guard++ < 200) {
         px -= step;
         el.style.fontSize = `${px}px`;
@@ -454,7 +504,7 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
   // Gift portal: shorter catalog-card titles for a few long names (the product
   // page keeps the full name).
   if (CARD_TITLE[item.sku]) displayName = CARD_TITLE[item.sku];
-  const cardBrand = loginType.value === "gift" ? brandOf(item) : null;
+  const cardBrand = brandOf(item); // every portal: brand tab above the title
   if (cardBrand) displayName = stripBrand(displayName, cardBrand);
 
   return (
@@ -566,9 +616,9 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
               const white = visible.find((c) => c.toLowerCase() === "#ffffff");
               if (white && !dots.includes(white)) dots = [...visible.slice(0, MAX_DOTS - 1), white];
               const extra = all.length - dots.length;
-              // Service login on phones: only 3 dots (CSS hides the 4th + 5th), so
+              // Every portal on phones: only 3 dots (CSS hides the 4th + 5th), so
               // the "+" chip also shows when there are 4-5 colours there.
-              const svc = loginType.value === "service";
+              const svc = true;
               return visible.length > 0 ? (
                 <div class={`product-card__colors${svc ? " product-card__colors--svc" : ""}`}>
                   {dots.map((c) => (

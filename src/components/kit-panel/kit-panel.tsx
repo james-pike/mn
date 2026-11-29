@@ -70,6 +70,14 @@ const SIZE_WORDS: Record<string, string> = { XS: "X-Small", S: "Small", M: "Medi
 const sizeWord = (loc: string, s: string) => (loc === "fr" ? s : SIZE_WORDS[s] ?? s);
 const short = (_loc: string, sku: string) => SHORT[sku]; // kit item words stay English
 const baseName = (n: string) => n.replace(/\s+-\s+[^-]+$/, "");
+// Kit cards show the brand as a small tab above the title (like the catalog's
+// product cards), so it's taken out of the card title. (Local map: importing
+// the catalog's brandOf would be a circular import.)
+const KIT_BRAND: Record<string, string> = { "MN-38": "Carhartt", "MN-36": "Carhartt", "MN-40": "Atlas", "MN-39": "Flexfit" };
+const kitTitle = (sku: string, n: string) => {
+  const b = KIT_BRAND[sku];
+  return b ? baseName(n).replace(new RegExp(`^${b}\\s+`, "i"), "") : baseName(n);
+};
 const cartKey = (lt: string | null | undefined) => `ce_cart_mn_${lt || "clothing"}`;
 // Feature bullets from the comma list; the "#code" goes on its own line.
 const features = (d: string | undefined) =>
@@ -130,6 +138,27 @@ function sizeLabel(sku: string, v: KitSel | undefined): string {
 export const KitBuilder = component$(() => {
   const loginType = useContext(LoginTypeContext);
   const locale = useContext(LocaleContext);
+  // Desktop: each kit card title on one line — shrink it a little (to 80% at
+  // most) if it doesn't fit, like the catalog cards. Phones/tablets wrap.
+  // eslint-disable-next-line qwik/no-use-visible-task
+  useVisibleTask$(({ cleanup }) => {
+    const fitAll = () => {
+      for (const el of document.querySelectorAll<HTMLElement>(".kit-card__name")) {
+        el.style.fontSize = ""; el.style.whiteSpace = ""; el.style.overflow = ""; el.style.minWidth = "";
+        if (!window.matchMedia("(min-width: 1025px)").matches) continue;
+        el.style.whiteSpace = "nowrap"; el.style.overflow = "hidden"; el.style.minWidth = "0";
+        const base = parseFloat(getComputedStyle(el).fontSize);
+        let px = base; let guard = 0;
+        while (el.scrollWidth > el.clientWidth + 0.5 && px > base * 0.8 && guard++ < 40) { px -= 0.25; el.style.fontSize = `${px}px`; }
+        if (el.scrollWidth > el.clientWidth + 0.5) { el.style.fontSize = ""; el.style.whiteSpace = ""; el.style.overflow = ""; el.style.minWidth = ""; }
+      }
+    };
+    fitAll();
+    document.fonts?.ready.then(fitAll).catch(() => {});
+    const t = setTimeout(fitAll, 600);
+    window.addEventListener("resize", fitAll);
+    cleanup(() => { clearTimeout(t); window.removeEventListener("resize", fitAll); });
+  });
   const sel = useStore<Record<string, KitSel>>(
     Object.fromEntries(ELECTRICAL_SKUS.map((s) => [s, s === "MN-38" ? { fit: "Regular" } : {}])),
   );
@@ -301,9 +330,10 @@ export const KitBuilder = component$(() => {
                 <img src={p.img} alt="" width="600" height="600" loading="eager" decoding="async" />
                 <span class="kit-card__qty">×{ELECTRICAL_FIXED_QTY[p.sku]}</span>
                 {done && <span class="kit-card__check" aria-label={L(loc, "Size chosen", "Taille choisie")}>✓</span>}
+                {KIT_BRAND[p.sku] && <span class="product-card__brand kit-card__brand">{KIT_BRAND[p.sku]}</span>}
               </Link>
               <div class="kit-card__body">
-                <h3 class="kit-card__name"><Link href={`/${p.sku}/`} class="kit-card__name-btn">{baseName(p.name)}</Link></h3>
+                <h3 class="kit-card__name"><Link href={`/${p.sku}/`} class="kit-card__name-btn">{kitTitle(p.sku, p.name)}</Link></h3>
                 {col && <div class="kit-card__colour"><span class="kit-card__swatch" style={{ background: col }} />{colorName(col, "en")}</div>}
                 {/* Material line (shown on tablets, where list rows have room). */}
                 {(p as any).material && <p class="kit-card__spec"><strong>{L(loc, "Material:", "Matière :")}</strong> {(p as any).material}</p>}
@@ -329,7 +359,7 @@ export const KitBuilder = component$(() => {
                 }).join(" · ")}
               </span>
             </div>
-            <button type="button" class="btn btn--primary kit-bar__add kit-bar__checkout" onClick$={() => nav("/cart/")}>
+            <button type="button" class="btn btn--primary kit-bar__add kit-bar__checkout" onClick$={() => nav("/checkout/")}>
               {L(loc, "Order FR Kit", "Commander")}
             </button>
           </>
@@ -355,7 +385,7 @@ export const KitBuilder = component$(() => {
             {/* Always "Order FR Kit": enabled once every size is picked; it saves the
                 kit to the cart (replacing any earlier kit) and goes to checkout. */}
             <button type="button" class="btn btn--primary kit-bar__add kit-bar__checkout" disabled={!allReady}
-              onClick$={async () => { await addKit(); nav("/cart/"); }}>
+              onClick$={async () => { await addKit(); nav("/checkout/"); }}>
               {L(loc, "Order FR Kit", "Commander")}
             </button>
           </>

@@ -10,7 +10,7 @@
  * matching the rest of mn2.
  */
 import { component$, useSignal, useStore, useComputed$, useContext, useVisibleTask$, useTask$, $ } from "@builder.io/qwik";
-import { Link, useNavigate } from "@builder.io/qwik-city";
+import { Link, useNavigate, useLocation } from "@builder.io/qwik-city";
 import type { DocumentHead } from "@builder.io/qwik-city";
 import { Modal, Collapsible } from "@qwik-ui/headless";
 import { LocaleContext, t } from "../../i18n";
@@ -57,6 +57,19 @@ export default component$(() => {
   const cartHydrated = useSignal(false);
 
   const summaryOpen = useSignal(true);
+  // Phones + tablets: two steps on two routes — /cart (the cart, with a
+  // Checkout button) and /checkout (the form, summary collapsed above it).
+  // Desktop shows both side by side on either route. Same page component.
+  // (Stripe's /checkout/success and /checkout/cancelled are separate pages.)
+  const loc = useLocation();
+  const onCheckoutRoute = useComputed$(() => /^\/checkout\/?$/.test(loc.url.pathname));
+  // The order summary is open — except on the phone / tablet checkout step,
+  // where it collapses above the form. Follows the route (no reload between).
+  // eslint-disable-next-line qwik/no-use-visible-task
+  useVisibleTask$(({ track }) => {
+    const onCheckout = track(() => onCheckoutRoute.value);
+    summaryOpen.value = !(onCheckout && window.innerWidth <= 1024);
+  });
   const formError = useSignal("");
   // Per-field validation messages, shown on each field's label line (not one
   // message at the bottom). Keys: firstName lastName email phone address city
@@ -420,7 +433,7 @@ export default component$(() => {
   });
 
   return (
-    <div class={`modal-overlay checkout-page checkout-page--${loginType.value || "service"}`}>
+    <div class={`modal-overlay checkout-page checkout-page--${loginType.value || "service"} ${onCheckoutRoute.value ? "checkout-page--step-details" : "checkout-page--step-cart"}`}>
       {/* Electrical (desktop): the branding panel stays on the left here too. */}
       {loginType.value === "electrical" && (
         <div class="home-catalog--electrical mn-checkout-panel">
@@ -463,15 +476,23 @@ export default component$(() => {
               )}
               {/* Electrical has no cart (no cart buttons anywhere), so no "Back to Cart". */}
               {isGift && (
-                <Link href="/" class="cart-drawer__back-btn">
+                <Link href="/" class="cart-drawer__back-btn cart-drawer__back-btn--shop">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
                   {locale.value === "fr" ? "Retour aux récompenses" : "Back to Awards"}
                 </Link>
               )}
               {loginType.value !== "electrical" && !isGift && (
-              <Link href="/" class="cart-drawer__back-btn">
+              <Link href="/" class="cart-drawer__back-btn cart-drawer__back-btn--shop">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
                 {locale.value === "fr" ? "Retour" : "Back"}
+              </Link>
+              )}
+              {/* Phones + tablets, checkout step: back to the cart step (not Electrical:
+                  its kit has no cart step). */}
+              {loginType.value !== "electrical" && (
+              <Link href="/cart/" class="cart-drawer__back-btn cart-drawer__back-btn--cart">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                {t("cart.backtocart", locale.value)}
               </Link>
               )}
               <Collapsible.Root class="cart-drawer__summary" bind:open={summaryOpen}>
@@ -767,6 +788,11 @@ export default component$(() => {
                 {cartCount.value} {cartCount.value !== 1 ? t("cart.items", locale.value) : t("cart.item", locale.value)}{!hidesPrices(loginType.value) && (empProvince.value ? ` — $${orderTotal.value.toFixed(2)}` : ` — $${subtotal.value.toFixed(2)} + ${t("cart.invoice.tax", locale.value).toLowerCase()}`)}
               </span>
               )}
+              {/* Phones + tablets, cart step: go on to the checkout step. */}
+              <Link href="/checkout/" class="btn btn--primary cart-drawer__to-checkout">
+                {t("cart.checkout", locale.value)}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+              </Link>
               <button
                 class={`btn btn--primary cart-drawer__order-btn ${!canPlaceOrder.value ? "cart-drawer__order-btn--disabled" : ""}`}
                 disabled={!canTryOrder.value || submitting.value}

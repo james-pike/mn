@@ -655,7 +655,7 @@ export default component$(() => {
   // during the cart → checkout nav — no flash of the PDP underneath.
   const isCheckout = useComputed$(() => {
     const p = loc.url.pathname;
-    return p === "/cart" || p === "/cart/";
+    return /^\/(cart|checkout)\/?$/.test(p);
   });
   const loginAction = useLogin();
   const orderAction = useSubmitOrder();

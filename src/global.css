@@ -33429,7 +33429,7 @@
   html body .site-header.site-header--search-open .site-header__search { flex: 0 1 75% !important; margin-left: auto !important; }
 }
 
-/* Service product cards on phones: 3 colour dots, then a "+" if there are more. */
+/* Product cards on phones (every portal): 3 colour dots, then a "+" if there are more. */
 .product-card__color-more--phone { display: none; }
 @media (max-width: 600px) {
   .product-card__colors--svc .product-card__color-dot:nth-of-type(n+4) { display: none !important; }
@@ -33578,18 +33578,18 @@
    left the card's swatch/size row looking sparse) — dots 17 -> 19px (5px apart), sizes and
    the Men's/Women's prefix 15.8 -> ~18.7px, colour name + "+" to match. */
 @media (min-width: 1025px) {
-  html:has(.site-header--gift) .product-card .product-card__colors { gap: 5px; }
-  html:has(.site-header--gift) .product-card .product-card__color-dot { width: 18px; height: 18px; }
-  html:has(.site-header--gift) .product-card .product-card__sizes,
-  html:has(.site-header--gift) .product-card .product-card__sizes-line,
-  html:has(.site-header--gift) .product-card .product-card__gender { font-size: 0.98rem; }
+  html:has(.site-header) .product-card .product-card__colors { gap: 5px; }
+  html:has(.site-header) .product-card .product-card__color-dot { width: 18px; height: 18px; }
+  html:has(.site-header) .product-card .product-card__sizes,
+  html:has(.site-header) .product-card .product-card__sizes-line,
+  html:has(.site-header) .product-card .product-card__gender { font-size: 0.98rem; }
   /* A touch less space between the title and the swatch/size line (6.3 -> 4.5px). */
-  html:has(.site-header--gift) .product-card .product-card__name-row { margin-bottom: 4.5px; }
-  html:has(.site-header--gift) .product-card .product-card__color-name { font-size: 1rem; }
-  html:has(.site-header--gift) .product-card .product-card__color-more { font-size: 0.88rem; }
+  html:has(.site-header) .product-card .product-card__name-row { margin-bottom: 4.5px; }
+  html:has(.site-header) .product-card .product-card__color-name { font-size: 1rem; }
+  html:has(.site-header) .product-card .product-card__color-more { font-size: 0.88rem; }
   /* Titles start larger (0.94 -> 1.08rem); the card's fit-to-one-line script
      still shrinks a long title until it fits, so only short ones grow. */
-  html:has(.site-header--gift) .product-card .product-card__name { font-size: 1.02rem; }
+  html:has(.site-header) .product-card .product-card__name { font-size: 1.02rem; }
 }
 
 /* Gift portal, desktop: slightly narrower sidebar (1/6 of the row = 273px at
@@ -33614,44 +33614,44 @@ html:has(.site-header--gift) .related-carousel__slide .product-card__name {
    and Men's/Women's + sizes (right) on the line below. The bottom-row price copy
    (.product-card__price-bottom) stays hidden. */
 @media (min-width: 1025px) {
-  html:has(.site-header--gift) .product-card .product-card__name-row { column-gap: 3px; }
-  html:has(.site-header--gift) .product-card .product-card__color-size-row > .product-card__colors-text { display: none; }
+  html:has(.site-header) .product-card .product-card__name-row { column-gap: 3px; }
+  html:has(.site-header) .product-card .product-card__color-size-row > .product-card__colors-text { display: none; }
 }
 
 /* Gift portal, desktop: card size text (and the Men's/Women's beside it) a touch
    smaller with tighter letter spacing. */
 @media (min-width: 1025px) {
-  html:has(.site-header--gift) .product-card .product-card__sizes,
-  html:has(.site-header--gift) .product-card .product-card__sizes-line,
-  html:has(.site-header--gift) .product-card .product-card__gender { font-size: 0.92rem; letter-spacing: -0.25px; }
-  html:has(.site-header--gift) .product-card .product-card__color-name { font-size: 0.92rem; letter-spacing: -0.25px; }
+  html:has(.site-header) .product-card .product-card__sizes,
+  html:has(.site-header) .product-card .product-card__sizes-line,
+  html:has(.site-header) .product-card .product-card__gender { font-size: 0.92rem; letter-spacing: -0.25px; }
+  html:has(.site-header) .product-card .product-card__color-name { font-size: 0.92rem; letter-spacing: -0.25px; }
 }
 /* Gift portal, desktop: the card title fills its row (no space reserved for the
    price, which moved below). Short titles keep the normal left edge; a long one
    widens its row a little on BOTH sides so it shrinks less. */
 @media (min-width: 1025px) {
-  html:has(.site-header--gift) .product-card .product-card__name-row { }
+  html:has(.site-header) .product-card .product-card__name-row { }
   /* only a title that doesn't fit at the normal width (set by the card's fit
      script) reaches into the side padding — evenly, ~5px each side */
-  html:has(.site-header--gift) .product-card .product-card__name-row.product-card__name-row--wide { margin-left: -2.5px; margin-right: -2.5px; }
-  html:has(.site-header--gift) .product-card .product-card__name-row .product-card__name { flex: 1 1 auto; max-width: none; width: 100%; }
+  html:has(.site-header) .product-card .product-card__name-row.product-card__name-row--wide { margin-left: -2.5px; margin-right: -2.5px; }
+  html:has(.site-header) .product-card .product-card__name-row .product-card__name { flex: 1 1 auto; max-width: none; width: 100%; }
 }
 
 /* Gift portal, desktop: tighter card text block — less air around the title
    line, between the swatch line and the price, and under the price. */
 @media (min-width: 1025px) {
-  html:has(.site-header--gift) .product-card .product-card__name { line-height: 1.45; }
-  html:has(.site-header--gift) .product-card .product-card__name-row { margin-bottom: 3px; }
-  html:has(.site-header--gift) .product-card .product-card__color-size-row { row-gap: 2px; }
-  html:has(.site-header--gift) .product-card .product-card__price-bottom .product-card__price { line-height: 1.4; }
-  html:has(.site-header--gift) .product-card .product-card__info { padding-bottom: 5.5px; }
+  html:has(.site-header) .product-card .product-card__name { line-height: 1.45; }
+  html:has(.site-header) .product-card .product-card__name-row { margin-bottom: 3px; }
+  html:has(.site-header) .product-card .product-card__color-size-row { row-gap: 2px; }
+  html:has(.site-header) .product-card .product-card__price-bottom .product-card__price { line-height: 1.4; }
+  html:has(.site-header) .product-card .product-card__info { padding-bottom: 5.5px; }
 }
 
 /* Gift portal, desktop: titles shrink to fit their cards by different amounts;
    reserve the full-size title line (1.08rem x 1.45) so the swatch + price lines
    stay level across a row. */
 @media (min-width: 1101px) {
-  html:has(.site-header--gift) .product-card .product-card__name-row { min-height: calc(1.02rem * 1.45); align-items: center; }
+  html:has(.site-header) .product-card .product-card__name-row { min-height: calc(1.02rem * 1.45); align-items: center; }
 }
 
 /* Gift portal checkout: before the gift card code is applied, show only the
@@ -33740,8 +33740,8 @@ html:has(.site-header--gift) .product-modal__color { border-radius: 3px; }
 
 /* Gift portal cards: brand as a small outlined chip in the photo's bottom-left
    corner (the brand is left out of the card title). */
-html:has(.site-header--gift) .product-card .product-card__image { position: relative; }
-html:has(.site-header--gift) .product-card__brand {
+html:has(.site-header) .product-card .product-card__image { position: relative; }
+html:has(.site-header) .product-card__brand {
   /* a tab rising out of the grey info area: same grey, no border, square bottom */
   position: absolute; left: 0; bottom: 0; z-index: 2; pointer-events: none;
   padding: 4px 9px 3px 7.5px; border: 0; border-radius: 0 2px 0 0;
@@ -33750,7 +33750,7 @@ html:has(.site-header--gift) .product-card__brand {
   color: #4b5057; line-height: 1.35;
 }
 @media (min-width: 1000px) {
-  html:has(.site-header--gift) .product-card__brand { font-size: 0.7rem; }
+  html:has(.site-header) .product-card__brand { font-size: 0.7rem; }
 }
 
 /* Gift portal, desktop + wide tablets: the sticky sidebar is exactly one screen
@@ -33774,7 +33774,7 @@ html:has(.site-header--gift) .product-card__brand {
   html:has(.site-header--gift) .home-catalog__inner > .apparel-grid { min-height: calc(100vh - 64px); }
 }
 /* Gift portal cards: less space above the title (closer to the brand tab). */
-html:has(.site-header--gift) .product-card .product-card__info { padding-top: 5.5px; }
+html:has(.site-header) .product-card .product-card__info { padding-top: 5.5px; }
 /* Gift portal: footer language button less rounded (4 -> 2px). */
 html:has(.site-header--gift) .site-footer .locale-btn--footer { border-radius: 2px !important; }
 
@@ -33811,13 +33811,13 @@ html:has(.site-header--gift) .site-footer .locale-btn--footer { border-radius: 2
 
 /* Gift portal cards: less air above and below the title line, so the brand
    tab sits tighter to it (padding 5.5 -> 3px, line 1.45 -> 1.3, gap 3 -> 2px). */
-html:has(.site-header--gift) .product-card .product-card__info { padding-top: 3px; }
+html:has(.site-header) .product-card .product-card__info { padding-top: 3px; }
 @media (min-width: 1025px) {
-  html:has(.site-header--gift) .product-card .product-card__name { line-height: 1.3; }
-  html:has(.site-header--gift) .product-card .product-card__name-row { margin-bottom: 2px; }
+  html:has(.site-header) .product-card .product-card__name { line-height: 1.3; }
+  html:has(.site-header) .product-card .product-card__name-row { margin-bottom: 2px; }
 }
 @media (min-width: 1101px) {
-  html:has(.site-header--gift) .product-card .product-card__name-row { min-height: calc(1.02rem * 1.3); }
+  html:has(.site-header) .product-card .product-card__name-row { min-height: calc(1.02rem * 1.3); }
 }
 
 /* Gift portal sidebar: the balance result / error shows ABOVE the Check Balance
@@ -34282,4 +34282,54 @@ html:has(.site-header--gift) .checkout-page .gift-line__name { white-space: norm
   .checkout-page.checkout-page--electrical:not(.checkout-page--gift) .checkout-modal__pay { padding-left: 40px !important; max-width: 452px; }
   .checkout-page.checkout-page--electrical:not(.checkout-page--gift) .cart-drawer__footer,
   .checkout-page.checkout-page--electrical:not(.checkout-page--gift) .cart-drawer__error:not(.cart-drawer__kit-note) { padding-left: 550px !important; }
+}
+
+
+/* Product cards on every MN portal (Service, HVAC, Electrical): the Milestone
+   Awards card format — brand as a tab above the title (left out of the title),
+   tighter title block, larger swatches/sizes. (Selectors above widened from
+   the gift portal to html:has(.site-header).) */
+
+/* Page width (desktop): Service, HVAC and Milestone Awards cap at 1600px like
+   Carmichael (was 1760 / 1720px). The Electrical FR Kit stays full width. */
+@media (min-width: 90rem) {
+  html:not(:has(.site-header--electrical)) { --site-max: min(calc(100vw - 2rem), 1600px); }
+}
+
+/* Phones + tablets: a card whose size range can't fit beside the swatches (even
+   slightly smaller) puts it on its own line under them (set by the card). */
+.product-card__color-size-row.product-card__color-size-row--wrap { flex-wrap: wrap !important; row-gap: 2px; }
+.product-card__color-size-row.product-card__color-size-row--wrap > .product-card__colors { flex: 0 0 100% !important; }
+
+
+/* =====================================================================
+   Phones + tablets (<=1024px): cart and checkout as two steps on two routes.
+   /cart = the cart (items, totals, Checkout button); /checkout = the form,
+   with the order summary collapsed above it. Desktop: both side by side.
+   ===================================================================== */
+.cart-drawer__to-checkout,
+.checkout-page .cart-drawer__back-btn--cart { display: none !important; }
+.cart-drawer__to-checkout { align-items: center; justify-content: center; gap: 8px; color: #fff !important; text-decoration: none; }
+@media (max-width: 1024px) {
+  .checkout-page--step-cart .checkout-modal__form,
+  .checkout-page--step-cart .checkout-modal__pay,
+  .checkout-page--step-cart .cart-drawer__error,
+  .checkout-page--step-cart .cart-drawer__order-btn { display: none !important; }
+  .checkout-page--step-cart .cart-drawer__to-checkout { display: inline-flex !important; }
+  .checkout-page.checkout-page--step-cart .cart-drawer__footer .cart-drawer__total { display: block !important; }
+  .checkout-page.checkout-page--step-cart .cart-drawer__footer { justify-content: space-between !important; align-items: center; }
+
+  .checkout-page--step-details .cart-drawer__back-btn--shop { display: none !important; }
+  .checkout-page--step-details .cart-drawer__back-btn--cart { display: flex !important; }
+  .checkout-page.checkout-page--step-details .cart-drawer__checkout-title {
+    pointer-events: auto !important; cursor: pointer !important;
+    background: #f8f8f6 !important; border: 1px solid var(--ce-gray-300) !important; border-radius: 4px !important;
+    padding: 0.65rem 0.85rem !important; justify-content: space-between !important;
+  }
+  .checkout-page.checkout-page--step-details .cart-drawer__checkout-title::after { display: inline !important; }
+}
+/* (more specific than the per-portal form layout rules, which set display) */
+@media (max-width: 1024px) {
+  .checkout-page.checkout-page--step-cart .cart-drawer__details-step > .checkout-modal__form,
+  .checkout-page.checkout-page--step-cart .cart-drawer__details-step > .checkout-modal__pay { display: none !important; }
 }
