@@ -448,7 +448,9 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
       el.classList.remove("product-card__name--long");
       if (el.querySelector(".product-card__name-long")) {
         el.classList.add("product-card__name--long");
-        if (el.scrollWidth > el.clientWidth + 0.5) el.classList.remove("product-card__name--long");
+        // Use the fuller title when it fits at 85%+ of full size (it's then
+        // shrunk a little below, like any long title); otherwise the short one.
+        if (el.scrollWidth > el.clientWidth + 0.5 && el.clientWidth / el.scrollWidth < 0.85) el.classList.remove("product-card__name--long");
       }
       // Gift portal: a title that doesn't fit at the normal width gets a slightly
       // wider row (into the card's side padding, evenly) before shrinking.
