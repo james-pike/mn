@@ -160,8 +160,8 @@ function sizesOf(p: Product): string[] {
 const CARD_TITLE_LONG: Record<string, string> = {
   "MN-3": "Ultra Cotton SS T-Shirt",
   "MN-31": "Ultra Cotton LS T-Shirt",
-  "MN-15": "Tech Moisture-Wicking Polo",
-  "MN-16": "Tech Moisture-Wicking Polo",
+  "MN-15": "Moisture-Wicking Tech Polo",
+  "MN-16": "Moisture-Wicking Tech Polo",
   "MN-41": "Gilliam Water Resistant Jacket",
   "MN-20": "Everyday Soft Shell Jacket",
   "MN-19": "Everyday Soft Shell Jacket",
