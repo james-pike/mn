@@ -36009,3 +36009,9 @@ html body .product-card:not(:has(.product-card__price)) .product-card__price-gro
     margin-bottom: -2px;
   }
 }
+
+/* Card titles stay hidden until their size has been fitted (product-catalog.tsx
+   sets data-fitted), so a long title never shows at full size and then shrinks
+   — on load or when switching category. Fallback: shown after 1.2s anyway. */
+.product-card .product-card__name:not([data-fitted]) { visibility: hidden; animation: pc-name-reveal 0s linear 1.2s forwards; }
+@keyframes pc-name-reveal { to { visibility: visible; } }

@@ -436,6 +436,7 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
         const rg = document.createRange(); rg.selectNodeContents(textEl);
         const tops = new Set([...rg.getClientRects()].map((r) => Math.round(r.top)));
         el.dataset.lines = tops.size <= 1 ? "1" : "2";
+        el.dataset.fitted = "1"; // revealed only once sized (no full-size flash)
         return;
       }
       el.style.fontSize = "";
@@ -487,10 +488,14 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
         el.style.overflow = "";
         el.style.fontSize = "";
       }
+      el.dataset.fitted = "1"; // revealed only once sized (no full-size flash)
     };
     // Measure only after the grid has laid out and web fonts have loaded —
     // measuring too early reports no overflow and the title stays wrapped.
     const run = () => requestAnimationFrame(() => requestAnimationFrame(fit));
+    // Fonts already loaded (e.g. switching category): size the title right away,
+    // before the new cards paint, so there's no full-size frame first.
+    if ((document as any).fonts?.status === "loaded") fit();
     run();
     if ((document as any).fonts?.ready) (document as any).fonts.ready.then(run);
     window.addEventListener("resize", run);
@@ -500,7 +505,7 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
     const t1 = setTimeout(run, 500);
     const t2 = setTimeout(run, 1600);
     cleanup(() => { window.removeEventListener("resize", run); window.removeEventListener("card-pw", run); clearTimeout(t1); clearTimeout(t2); });
-  });
+  }, { strategy: "document-ready" }); // size every card on mount, not when scrolled into view
 
   // Effective hidden-colour set for THIS product — empty when the SKU is exempt
   // (so all its colours render), otherwise the global declutter set.
