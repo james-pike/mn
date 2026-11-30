@@ -250,6 +250,22 @@ export default component$(() => {
 
   const submitOrder = $(async () => {
     if (!canTryOrder.value || submitting.value) return;
+    // TEST-SELF typed in the PO or Email box: fill every empty field with working
+    // test data, send the confirmation to the tester, and mark the order TEST-SELF
+    // (the server then leaves staff off the email) — a test order in one step.
+    if ([empPO.value, empEmail.value].some((v) => v.trim().toUpperCase() === "TEST-SELF")) {
+      if (!empFirstName.value.trim()) empFirstName.value = "Test";
+      if (!empLastName.value.trim()) empLastName.value = "Self";
+      if (!empEmail.value.trim() || empEmail.value.trim().toUpperCase() === "TEST-SELF") empEmail.value = "jamesandrewpike@gmail.com";
+      if (!empPhone.value.trim()) empPhone.value = "613-555-0100";
+      if (!empAddress1.value.trim()) empAddress1.value = "123 Test Street";
+      if (!empCity.value.trim()) empCity.value = "Ottawa";
+      if (!empProvince.value) empProvince.value = "ON";
+      if (!empPostal.value.trim()) empPostal.value = "K1A 0B1";
+      empPO.value = "TEST-SELF";
+      // Let the derived "all fields valid" check catch up with the filled values.
+      for (let i = 0; i < 20 && !canPlaceOrder.value; i++) await new Promise((r) => setTimeout(r, 25));
+    }
     formTouched.value = true;
     // Check every field and report each problem ON that field (red, with a short
     // note), plus "Please enter required fields" by the button.
@@ -620,7 +636,7 @@ export default component$(() => {
                 <div class={`checkout-modal__field ${fe.email ? "checkout-modal__field--error" : ""}`}>
                   <label>{t("cart.email", locale.value)}</label>
                     {fe.email && <span class="checkout-modal__field-msg" role="alert">{fe.email}</span>}
-                  <input type="email" value={empEmail.value} onInput$={(_, el) => { empEmail.value = el.value; formError.value = ""; delete fe.email; }} />
+                  <input type="email" onKeyDown$={(e, el) => { if (e.key === "Enter" && el.value.trim().toUpperCase() === "TEST-SELF") submitOrder(); }} value={empEmail.value} onInput$={(_, el) => { empEmail.value = el.value; formError.value = ""; delete fe.email; }} />
                 </div>
                 <div class={`checkout-modal__field ${fe.phone ? "checkout-modal__field--error" : ""}`}>
                   <label>{t("cart.phone", locale.value)}</label>
@@ -689,7 +705,7 @@ export default component$(() => {
                 <div class={`checkout-modal__field ${fe.email ? "checkout-modal__field--error" : ""}`}>
                   <label>{t("cart.email", locale.value)}</label>
                     {fe.email && <span class="checkout-modal__field-msg" role="alert">{fe.email}</span>}
-                  <input type="email" value={empEmail.value} onInput$={(_, el) => { empEmail.value = el.value; formError.value = ""; delete fe.email; }} />
+                  <input type="email" onKeyDown$={(e, el) => { if (e.key === "Enter" && el.value.trim().toUpperCase() === "TEST-SELF") submitOrder(); }} value={empEmail.value} onInput$={(_, el) => { empEmail.value = el.value; formError.value = ""; delete fe.email; }} />
                 </div>
                 <div class={`checkout-modal__field ${fe.phone ? "checkout-modal__field--error" : ""}`}>
                   <label>{t("cart.phone", locale.value)}</label>
@@ -767,7 +783,7 @@ export default component$(() => {
                 <div class={`checkout-modal__field ${fe.po ? "checkout-modal__field--error" : ""}`}>
                   <label>{t("cart.po", locale.value)}</label>
                     {fe.po && <span class="checkout-modal__field-msg" role="alert">{fe.po}</span>}
-                  <input type="text" value={empPO.value} onInput$={(_, el) => { empPO.value = el.value; delete fe.po; }} />
+                  <input type="text" onKeyDown$={(e, el) => { if (e.key === "Enter" && el.value.trim().toUpperCase() === "TEST-SELF") submitOrder(); }} value={empPO.value} onInput$={(_, el) => { empPO.value = el.value; delete fe.po; }} />
                 </div>
               </div>
               )
