@@ -127,7 +127,7 @@ export const onPost: RequestHandler = async ({ request, env, json }) => {
     // confirmation goes to the customer only — no staff copy.
     const testSelfPo = (env.get("TEST_SELF_PO") || env.get("VITE_TEST_SELF_PO") || "TEST-SELF").trim().toUpperCase();
     const selfOnly = !!testSelfPo && String(m.po || "").trim().toUpperCase() === testSelfPo;
-    await sendConfirmationEmail({ apiKey, from: fromAddress, staffAddresses: selfOnly ? [] : staffAddresses }, emailData);
+    await sendConfirmationEmail({ apiKey, from: fromAddress, staffAddresses: selfOnly ? [] : staffAddresses, dedupeKey: m.order_id ? `order-${m.order_id}` : undefined }, emailData);
   }
 
   json(200, { received: true });

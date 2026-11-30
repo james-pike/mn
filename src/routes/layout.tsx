@@ -436,6 +436,11 @@ export const useSubmitOrder = routeAction$(
       return `${origin}/favicon-512.png`;
     })();
 
+    // One Resend idempotency key per order: the checkout's key (shared by every
+    // retry of this checkout), else the DB order id. Never the MN-N number —
+    // it's a count that can repeat after an order is deleted.
+    const emailDedupeKey = idemKey ? `checkout-${idemKey}` : `order-${orderId}`;
+
     // Build the confirmation-email payload once (used by the no-card path and
     // the dev simulated-card path).
     const buildEmailData = (): OrderEmailData => ({
@@ -468,7 +473,7 @@ export const useSubmitOrder = routeAction$(
         sql: "UPDATE orders SET status = 'paid', paid_at = datetime('now') WHERE id = ?",
         args: [orderId as any],
       });
-      if (apiKey) await sendConfirmationEmail({ apiKey, from: fromAddress, staffAddresses: selfOnly ? [] : staffAddresses }, buildEmailData());
+      if (apiKey) await sendConfirmationEmail({ apiKey, from: fromAddress, staffAddresses: selfOnly ? [] : staffAddresses, dedupeKey: emailDedupeKey }, buildEmailData());
       // Build the return-URL base from the ORIGIN only. Stripe needs an absolute
       // https URL, and a SITE_URL that includes a path (".../apparel") would push
       // success_url to /checkout/success/ — a non-existent route. Add a
@@ -558,7 +563,7 @@ export const useSubmitOrder = routeAction$(
     }
 
     if (apiKey) {
-      await sendConfirmationEmail({ apiKey, from: fromAddress, staffAddresses: selfOnly ? [] : staffAddresses }, buildEmailData());
+      await sendConfirmationEmail({ apiKey, from: fromAddress, staffAddresses: selfOnly ? [] : staffAddresses, dedupeKey: emailDedupeKey }, buildEmailData());
     } else {
       console.warn("RESEND_API_KEY not configured — order saved but email not sent");
     }
