@@ -100,19 +100,31 @@ export function buildOrderEmailHtml(o: OrderEmailData): string {
 
   return `
     <div style="font-family:sans-serif;max-width:600px;margin:0 auto">
-      <div style="background:#39627c;padding:18px 24px;border-radius:8px 8px 0 0">
-        ${o.logoUrl
-          ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-              <td style="vertical-align:middle;padding-right:12px"><img src="${o.logoUrl}" width="46" height="46" alt="Modern Niagara" style="display:block;width:46px;height:46px;border:0" /></td>
-              <td style="vertical-align:middle;font-family:sans-serif">
-                <div style="color:#fff;font-size:15px;font-weight:700;letter-spacing:0.02em;line-height:1.15">MODERN NIAGARA</div>
-                <div style="color:#fff;font-size:15px;font-weight:600;letter-spacing:0.02em;line-height:1.15">BUILDING SERVICES</div>
-                <div style="color:#cfe0ec;font-size:15px;font-weight:500;letter-spacing:0.16em;line-height:1.15">APPAREL</div>
+      <!-- Banner follows Tamarack's format: an Outlook-safe bgcolor <table> with
+           the logo lockup on the left and the Order # inline on the right. -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#39627c" style="background-color:#39627c;border-radius:8px 8px 0 0;-webkit-print-color-adjust:exact;print-color-adjust:exact">
+        <tr>
+          <td bgcolor="#39627c" style="background-color:#39627c;padding:18px 24px;-webkit-print-color-adjust:exact;print-color-adjust:exact">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+              <td style="vertical-align:middle">
+                ${o.logoUrl
+                  ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                      <td style="vertical-align:middle;padding-right:12px"><img src="${o.logoUrl}" width="46" height="46" alt="Modern Niagara" style="display:block;width:46px;height:46px;border:0" /></td>
+                      <td style="vertical-align:middle;font-family:sans-serif">
+                        <div style="color:#fff;font-size:15px;font-weight:700;letter-spacing:0.02em;line-height:1.15">MODERN NIAGARA</div>
+                        <div style="color:#fff;font-size:15px;font-weight:600;letter-spacing:0.02em;line-height:1.15">BUILDING SERVICES</div>
+                        <div style="color:#cfe0ec;font-size:15px;font-weight:500;letter-spacing:0.16em;line-height:1.15">APPAREL</div>
+                      </td>
+                    </tr></table>`
+                  : `<h1 style="color:#fff;margin:0;font-size:20px">Modern Niagara Building Services Apparel</h1>`}
               </td>
-            </tr></table>`
-          : `<h1 style="color:#fff;margin:0;font-size:20px">Modern Niagara Building Services Apparel</h1>`}
-        ${o.orderNumber ? `<p style="color:#cfe0ec;margin:10px 0 0;font-size:13px;letter-spacing:0.04em">Order #${esc(o.orderNumber)}</p>` : ""}
-      </div>
+              ${o.orderNumber ? `<td align="right" style="vertical-align:middle;text-align:right;white-space:nowrap;padding-left:12px">
+                <p style="color:#ffffff;margin:0;font-size:19px;font-weight:700;letter-spacing:0.03em">Order #${esc(o.orderNumber)}</p>
+              </td>` : ""}
+            </tr></table>
+          </td>
+        </tr>
+      </table>
       <div style="padding:24px;border:1px solid #e5e7eb;border-top:none;border-radius:0 0 8px 8px">
         <p style="margin:0 0 16px;font-size:16px">Thank you for your order!</p>
         <p style="margin:0 0 4px"><strong>Date:</strong> ${esc(o.date)}</p>
