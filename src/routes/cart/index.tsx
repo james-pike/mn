@@ -834,7 +834,7 @@ export default component$(() => {
 
       {/* Order confirmation — same design as the old in-layout modal. */}
       <Modal.Root bind:show={orderSubmitted}>
-        <Modal.Panel class="modal-overlay">
+        <Modal.Panel class="modal-overlay order-confirm-panel">
           <div class="modal order-confirm">
             <div class="order-confirm__badge" aria-hidden="true">
               <svg class="order-confirm__pinwheel" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -849,8 +849,12 @@ export default component$(() => {
               </svg>
               <svg class="order-confirm__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
             </div>
-            <h2 class="order-confirm__title">{t(loginType.value === "electrical" ? "order.title.electrical" : "order.title", locale.value)}</h2>
-            <p class="order-confirm__text">{t(loginType.value === "electrical" ? "order.text.electrical" : "order.text", locale.value)}</p>
+            {/* As CM: the order number as the title ("Order #MN-12"), then one
+                sentence — every portal. */}
+            <h2 class="order-confirm__title">
+              {orderNum.value ? `${locale.value === "fr" ? "Commande" : "Order"} #${orderNum.value}` : t("order.title.electrical", locale.value)}
+            </h2>
+            <p class="order-confirm__text">{t("order.text.electrical", locale.value)}</p>
             {/* Plain <a> (full page load) so the app re-mounts and every signal
                 (cart, this modal flag) resets cleanly. */}
             <a href="/" class="btn btn--primary order-confirm__btn">{t("order.continue", locale.value)}</a>

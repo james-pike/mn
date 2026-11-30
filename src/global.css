@@ -35978,3 +35978,24 @@ html body .product-card:not(:has(.product-card__price)) .product-card__price-gro
    — on load or when switching category. Fallback: shown after 1.2s anyway. */
 .product-card .product-card__name:not([data-fitted]) { visibility: hidden; animation: pc-name-reveal 0s linear 1.2s forwards; }
 @keyframes pc-name-reveal { to { visibility: visible; } }
+
+/* Order success window (every device): the Modern Niagara diamond — the brand
+   triangles fade in one by one on the tilted square, then the white check
+   settles in — as on desktop. The phone / tablet layer (from the base template)
+   had turned the badge into a clipped green circle. */
+@media (max-width: 1024px) {
+  html body .order-confirm .order-confirm__badge {
+    width: 80px !important; height: 80px !important; margin: 0 auto 1.25rem !important;
+    border-radius: 0 !important; background: none !important; box-shadow: none !important; overflow: visible !important;
+  }
+  html body .order-confirm .order-confirm__check { width: 36px !important; height: 36px !important; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35)) !important; }
+  /* The square of triangles tilted onto its point = the brand diamond. */
+  html body .order-confirm .order-confirm__pinwheel { width: 100% !important; height: 100% !important; display: block !important; transform: rotate(45deg) scale(0.72) !important; }
+}
+/* Success window position (as CM): a 400px card on every size; on phones it's
+   centred in the space below the header (it was pinned to the header's edge). */
+.modal.order-confirm:not(.order-confirm--error) { max-width: 400px; }
+@media (max-width: 600px) {
+  .modal-overlay.order-confirm-panel { align-items: center; padding: 1rem 0.75rem; }
+  .order-confirm-panel .modal.order-confirm:not(.order-confirm--error) { margin: 0; padding-top: 2rem; }
+}
