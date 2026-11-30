@@ -397,7 +397,7 @@ export const KitBuilder = component$(() => {
 
 /**
  * Electrical, desktop: a branding panel in place of the category sidebar
- * (four products don't need filters) — like the Farm Boy store's left panel:
+ * (four products don't need filters) — like the another store store's left panel:
  * the Modern Niagara mark + wordmark, the portal name, what the kit contains,
  * and the contact email at the bottom.
  */

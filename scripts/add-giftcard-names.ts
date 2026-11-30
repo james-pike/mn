@@ -5,7 +5,7 @@ config({ path: new URL("../.env", import.meta.url).pathname });
 
 // Gift portal: each gift card carries its holder's name, so entering the code
 // at checkout fills in the employee's first + last name (no name fields).
-// Additive, nullable columns — other vendors' cards (e.g. Wills) are unaffected.
+// Additive, nullable columns — other vendors' cards (e.g. a sister site) are unaffected.
 // Usage: tsx scripts/add-giftcard-names.ts
 async function main() {
   const url = process.env.TURSO_URL || process.env.VITE_TURSO_URL;

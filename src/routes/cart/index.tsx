@@ -100,7 +100,7 @@ export default component$(() => {
   const empPostal = useSignal(fixedShip?.postal ?? "");
   const empPO = useSignal("");
 
-  // Gift login: Wills-style payment — gift card, gift card + credit card
+  // Gift login: a sister site-style payment — gift card, gift card + credit card
   // (Stripe covers the balance), credit card, or PO. Other logins stay PO-only.
   const isGift = loginType.value === "gift";
   const payMethod = useSignal<"po" | "giftcard" | "giftcard_card" | "card">(isGift ? "giftcard" : "po");

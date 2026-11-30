@@ -15,7 +15,7 @@ import { getLogoConfig } from "../../data/logo-placements";
 // any consumer that still imports them from the catalog.
 export { CLOTHING_CATEGORIES, CATEGORY_ICONS };
 
-// FIT (gender) sidebar facet — shown on the desktop sidebar for Carmichael.
+// FIT (gender) sidebar facet — shown on the desktop sidebar for the base template.
 const SHOW_FIT_FACET = true;
 
 // Card colour preview: resolve a colour to the gallery image that depicts it,
@@ -837,7 +837,7 @@ export const ProductCatalog = component$<{ class?: string }>(({ "class": cls }) 
   const loc = useLocation();
   const nav = useNavigate();
   // Every width: the catalog grid reserves exactly TWO card rows, like
-  // Carmichael — a 1-row category ends where a 2-row one would, 2 rows hug the
+  // the base template — a 1-row category ends where a 2-row one would, 2 rows hug the
   // footer tightly, 3+ rows grow past it. Measured from a real card (so it fits
   // every width/portal) and re-measured when the grid or its cards change.
   // eslint-disable-next-line qwik/no-use-visible-task

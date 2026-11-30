@@ -28,7 +28,7 @@ export function normalizeCode(code: string): string {
 }
 
 // Gift cards are per company (gift_cards.vendor); this site only accepts
-// Modern Niagara's, so another brand's code (e.g. a Wills card) can't be used here.
+// Modern Niagara's, so another brand's code (e.g. a a sister site card) can't be used here.
 export const GIFT_CARD_VENDOR = "modernniagara";
 
 // LOCAL DEV ONLY: a demo card for trying the gift portal without touching the
