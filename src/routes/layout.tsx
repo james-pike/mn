@@ -1064,7 +1064,7 @@ export default component$(() => {
   });
 
 
-  // Milestone Awards, desktop: ONE pair of 1px side lines for the whole page
+  // Every portal but Electrical, desktop: ONE pair of 1px side lines for the whole page
   // column (header, bars, content, cart card, footer). Drawn by a single fixed
   // layer (html::after in global.css) positioned from the header box's real
   // edges, so the line is identical at every zoom level — instead of each piece
@@ -1073,7 +1073,7 @@ export default component$(() => {
   useVisibleTask$(({ cleanup }) => {
     const root = document.documentElement;
     const set = () => {
-      const h = document.querySelector(".site-header--gift .site-header__inner") as HTMLElement | null;
+      const h = document.querySelector(".site-header--mn .site-header__inner") as HTMLElement | null;
       if (!h || window.innerWidth < 1025) { root.style.removeProperty("--mn-frame-l"); root.style.removeProperty("--mn-frame-w"); return; }
       const r = h.getBoundingClientRect();
       root.style.setProperty("--mn-frame-l", `${r.left}px`);
@@ -1648,7 +1648,7 @@ export default component$(() => {
       </div>
 
       {(auth.value.loggedIn || (loginAction.value && !loginAction.value.failed) || isPaymentReturn.value) && <>
-      <header class={`site-header site-header--white ${loginType.value === "electrical" ? "site-header--electrical" : ""} ${loginType.value === "gift" ? "site-header--gift" : ""} ${tabsStuck.value ? "site-header--tabs-stuck" : ""} ${searchOpen.value ? "site-header--search-open" : ""} ${cartOpen.value || isCheckout.value ? "site-header--cart-open" : ""}`}>
+      <header class={`site-header site-header--white ${loginType.value === "electrical" ? "site-header--electrical" : ""} ${loginType.value === "gift" ? "site-header--gift" : ""} ${loginType.value && loginType.value !== "electrical" ? "site-header--mn" : ""} ${tabsStuck.value ? "site-header--tabs-stuck" : ""} ${searchOpen.value ? "site-header--search-open" : ""} ${cartOpen.value || isCheckout.value ? "site-header--cart-open" : ""}`}>
         {/* Electrical desktop: the sidebar's dot texture continued over the header corner. */}
         {loginType.value === "electrical" && <span class="site-header__panel-dots" aria-hidden="true" />}
         <div class="site-header__inner">

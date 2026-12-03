@@ -36889,3 +36889,217 @@ html body .site-header.site-header--gift .logout-btn:focus-visible svg * { strok
 @media (min-width: 1025px) {
   html.mn-frame-closed:has(.site-header--gift)::after { border-bottom: 1px solid #dadbdd; }
 }
+
+/* Cart indicator (every portal): a tiny Modern Niagara diamond in the logo's
+   colours instead of the plain coloured dot. */
+html body .site-header .cart-btn__dot {
+  width: 13px !important; height: 13px !important; border: 0 !important; border-radius: 0 !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='rotate(45 50 50) translate(14.6 14.6) scale(.708)'%3E%3Cpolygon points='50,50 50,0 100,0' fill='%23ffe2a6'/%3E%3Cpolygon points='50,50 100,0 100,50' fill='%23ae1f2a'/%3E%3Cpolygon points='50,50 100,50 100,100' fill='%23d43950'/%3E%3Cpolygon points='50,50 100,100 50,100' fill='%239ec069'/%3E%3Cpolygon points='50,50 50,100 0,100' fill='%237fa244'/%3E%3Cpolygon points='50,50 0,100 0,50' fill='%234689b3'/%3E%3Cpolygon points='50,50 0,50 0,0' fill='%2331759c'/%3E%3Cpolygon points='50,50 0,0 50,0' fill='%23ffd25b'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat !important;
+  transform: none !important; box-shadow: none !important;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+
+/* Milestone Awards header a little shorter on desktop + tablets: everything in
+   it scaled to 88% (73 -> ~64px desktop, 70 -> ~62px tablet). */
+@media (min-width: 601px) {
+  /* Only the contents scale (logo, search, cart, logout) — the header box keeps
+     the site's max width and simply gets shorter around them. */
+  html:has(.site-header--gift) body .site-header.site-header--gift .site-header__inner > * { zoom: 0.88; }
+}
+/* Header box height = 88% of what it was at each size (contents scale with it). */
+@media (min-width: 1025px) {
+  html:has(.site-header--gift) body .site-header.site-header--gift .site-header__inner { height: 64px !important; min-height: 0 !important; }
+}
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) body .site-header.site-header--gift .site-header__inner { height: 57px !important; min-height: 0 !important; }
+}
+@media (min-width: 601px) and (max-width: 999px) {
+  html:has(.site-header--gift) body .site-header.site-header--gift .site-header__inner { height: 62px !important; min-height: 0 !important; }
+}
+/* ...and the pieces pinned under the header move up by the same amount (keeping
+   their small overlap with it): desktop -9px, tablets -8px. */
+@media (min-width: 1025px) {
+  html:has(.site-header--gift) body .home-catalog__filters { top: 63px !important; }
+  html:has(.site-header--gift) body .checkout-page { top: 66px !important; }
+  html:has(.site-header--gift) body .checkout-page .drawer.cart-drawer { top: 61px !important; }
+}
+/* Tablets: the bars that pin under the header use --wt-header-pin (where the
+   header ends) — point it at the new, shorter header. */
+@media (min-width: 601px) and (max-width: 999px) {
+  html:has(.site-header--gift) { --wt-header-pin: 63px !important; }
+  html:has(.site-header--gift) body .site-header.site-header--gift { height: auto !important; min-height: 0 !important; }
+  html:has(.site-header--gift) body .checkout-page { top: 62.5px !important; }
+}
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--gift) { --wt-header-pin: 57px !important; }
+  html:has(.site-header--gift) body .home-catalog__filters { top: 56px !important; }
+  html:has(.site-header--gift) body .checkout-page .drawer.cart-drawer { top: 54px !important; }
+}
+/* Cart button: its label stays on one line (it wrapped at the smaller size). */
+html:has(.site-header--gift) body .site-header .cart-btn { white-space: nowrap !important; }
+html:has(.site-header--gift) body .site-header .cart-btn .cart-btn__label { white-space: nowrap !important; }
+
+/* Milestone Awards, phones: shorter header (55 -> ~46px) — the empty space
+   above and below the logo trimmed; the logo and icons keep their size. The
+   bars pinned under it follow via --wt-header-pin. */
+@media (max-width: 600px) {
+  html:has(.site-header--gift) { --wt-header-pin: 46px !important; }
+  html:has(.site-header--gift) body .site-header.site-header--gift { height: auto !important; min-height: 0 !important; }
+  html:has(.site-header--gift) body .site-header.site-header--gift .site-header__inner { height: 44px !important; min-height: 0 !important; }
+}
+
+/* Phone menu: Check Balance blends in with the menu — white, like the
+   category rows, with a light grey field. */
+@media (max-width: 999px) {
+  html:has(.site-header--gift) .nav-drawer__balance { background: #ffffff !important; border-top: 1px solid #ececec !important; }
+  html:has(.site-header--gift) .nav-drawer__balance .gift-balance__input { background: #f4f5f6 !important; border: 1px solid #e0e1e3 !important; border-radius: 4px !important; }
+}
+@media (max-width: 999px) {
+  html:has(.site-header--gift) body:not(#cm) .nav-drawer:has(.nav-drawer__gift-banner) { background: #ffffff !important; }
+}
+
+
+/* =====================================================================
+   The header + page-edge changes above, for every portal but Electrical FR
+   (Service, HVAC, …): same lighter / shorter header, logout colours, band
+   shades for the bars under it, and the single 1px side line + hairlines.
+   ===================================================================== */
+/* Gift portal, desktop: lighter header, matching the sidebar's #f2f2f2 (the
+   darker MILESTONE AWARDS band keeps the two visually separate). Replaces the
+   grey + faint dot-texture gradient. */
+@media (min-width: 1025px) {
+  /* !important: the base header colour (#dfe2e6) is set with !important. */
+  html:has(.site-header--mn) .site-header.site-header--mn,
+  html:has(.site-header--mn) .site-header.site-header--mn .site-header__inner {
+    background-color: #f2f2f2 !important;
+    background-image: none !important;
+  }
+}
+
+/* Gift portal, desktop: the secondary bars right under the (now #f2f2f2) header
+   — the cart's PRODUCT / QTY / TOTAL row and checkout's "Back to Cart" bar —
+   take the MILESTONE AWARDS band shade (#e6e7e9) so they don't merge with it. */
+@media (min-width: 1025px) {
+  html:has(.site-header--mn) body:not(#cm) .cart-table thead,
+  html:has(.site-header--mn) body:not(#cm) .cart-table thead tr,
+  html:has(.site-header--mn) body:not(#cm) .cart-table thead th,
+  html:has(.site-header--mn) body:not(#cm) .cart-drawer__back-btn {
+    background: #e6e7e9 !important;
+  }
+}
+
+/* Milestone Awards, phones + tablets: the lighter header from desktop (#f2f2f2,
+   no grey dot texture). The bars right under it — category tabs, the cart's
+   "Back to …" bar — take the band shade (#e6e7e9) so they stay distinct. */
+@media (max-width: 1024px) {
+  html:has(.site-header--mn) .site-header.site-header--mn,
+  html:has(.site-header--mn) .site-header.site-header--mn .site-header__inner {
+    background-color: #f2f2f2 !important;
+    background-image: none !important;
+  }
+  /* body:not(#cm) matches the ID-weight of the rule that set these to #f2f2f2. */
+  html:has(.site-header--mn) body:not(#cm) .home-catalog__header,
+  html:has(.site-header--mn) body:not(#cm) .home-catalog__tabs { background: #e6e7e9 !important; }
+  html:has(.site-header--mn) body:not(#cm) .home-catalog__header { box-shadow: 0 1px 0 #e6e7e9 !important; }
+  html:has(.site-header--mn) body:not(#cm) .cart-drawer__back-btn { background: #e6e7e9 !important; }
+  /* Selected tab: one clear step darker than the #e6e7e9 bar (it used the
+     same #e3e6e9 as before and disappeared into it). */
+  html:has(.site-header--mn) body:not(#cm) .home-catalog__tabs .apparel-titlebar__tab.active,
+  html:has(.site-header--mn) body:not(#cm) .home-catalog__tabs .apparel-titlebar__tab.active::before { background: #d4d8dd !important; }
+}
+
+/* Milestone Awards header a little shorter on desktop + tablets: everything in
+   it scaled to 88% (73 -> ~64px desktop, 70 -> ~62px tablet). */
+@media (min-width: 601px) {
+  /* Only the contents scale (logo, search, cart, logout) — the header box keeps
+     the site's max width and simply gets shorter around them. */
+  html:has(.site-header--mn) body .site-header.site-header--mn .site-header__inner > * { zoom: 0.88; }
+}
+/* Header box height = 88% of what it was at each size (contents scale with it). */
+@media (min-width: 1025px) {
+  html:has(.site-header--mn) body .site-header.site-header--mn .site-header__inner { height: 64px !important; min-height: 0 !important; }
+}
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--mn) body .site-header.site-header--mn .site-header__inner { height: 57px !important; min-height: 0 !important; }
+}
+@media (min-width: 601px) and (max-width: 999px) {
+  html:has(.site-header--mn) body .site-header.site-header--mn .site-header__inner { height: 62px !important; min-height: 0 !important; }
+}
+/* ...and the pieces pinned under the header move up by the same amount (keeping
+   their small overlap with it): desktop -9px, tablets -8px. */
+@media (min-width: 1025px) {
+  html:has(.site-header--mn) body .home-catalog__filters { top: 63px !important; }
+  html:has(.site-header--mn) body .checkout-page { top: 66px !important; }
+  html:has(.site-header--mn) body .checkout-page .drawer.cart-drawer { top: 61px !important; }
+}
+/* Tablets: the bars that pin under the header use --wt-header-pin (where the
+   header ends) — point it at the new, shorter header. */
+@media (min-width: 601px) and (max-width: 999px) {
+  html:has(.site-header--mn) { --wt-header-pin: 63px !important; }
+  html:has(.site-header--mn) body .site-header.site-header--mn { height: auto !important; min-height: 0 !important; }
+  html:has(.site-header--mn) body .checkout-page { top: 62.5px !important; }
+}
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html:has(.site-header--mn) { --wt-header-pin: 57px !important; }
+  html:has(.site-header--mn) body .home-catalog__filters { top: 56px !important; }
+  html:has(.site-header--mn) body .checkout-page .drawer.cart-drawer { top: 54px !important; }
+}
+/* Milestone Awards, phones: shorter header (55 -> ~46px) — the empty space
+   above and below the logo trimmed; the logo and icons keep their size. The
+   bars pinned under it follow via --wt-header-pin. */
+@media (max-width: 600px) {
+  html:has(.site-header--mn) { --wt-header-pin: 46px !important; }
+  html:has(.site-header--mn) body .site-header.site-header--mn { height: auto !important; min-height: 0 !important; }
+  html:has(.site-header--mn) body .site-header.site-header--mn .site-header__inner { height: 44px !important; min-height: 0 !important; }
+}
+
+/* Milestone Awards header: the logout button the header's own colour (it had a
+   5% grey tint, matching the bar below), and on hover / press / keyboard focus
+   it lights up in the MN logo's two reds, split diagonally, white icon — as on
+   the Electrical FR kit. */
+html body .site-header.site-header--mn .logout-btn,
+html body .site-header.site-header--mn .logout-form { background: #f2f2f2 !important; }
+html body .site-header.site-header--mn .logout-btn:hover,
+html body .site-header.site-header--mn .logout-btn:active,
+html body .site-header.site-header--mn .logout-btn:focus-visible {
+  background: linear-gradient(135deg, #d43950 0 50%, #ae1f2a 50% 100%) !important;
+  color: #ffffff !important;
+}
+html body .site-header.site-header--mn .logout-btn:hover svg,
+html body .site-header.site-header--mn .logout-btn:active svg,
+html body .site-header.site-header--mn .logout-btn:focus-visible svg { color: #ffffff !important; stroke: #ffffff !important; }
+html body .site-header.site-header--mn .logout-btn:hover svg *,
+html body .site-header.site-header--mn .logout-btn:active svg *,
+html body .site-header.site-header--mn .logout-btn:focus-visible svg * { stroke: #ffffff !important; color: #ffffff !important; }
+@media (min-width: 1025px) {
+  html.mn-frame-closed:has(.site-header--gift)::after { border-bottom: 1px solid #dadbdd; }
+}
+
+/* =====================================================================
+   Milestone Awards, desktop: the column's side lines drawn ONCE — a fixed,
+   full-height 1px line on each side of the page column (position from the
+   header's real edges, set by the layout). The stacked pieces draw no side
+   edges of their own any more (only the hairline under the header and the one
+   above the footer), so nothing doubles up or mis-rounds at any zoom level.
+   ===================================================================== */
+@media (min-width: 1025px) {
+  html:has(.site-header--mn)::after {
+    /* Absolute on the page (scrolls with it), from the top down to the end of
+       the content; one solid grey so it reads the same over light and darker bars. */
+    content: ""; position: absolute; top: 0; height: var(--mn-frame-h, 0px); z-index: 10050; pointer-events: none;
+    left: var(--mn-frame-l, -10px); width: var(--mn-frame-w, 0px); box-sizing: border-box;
+    border-left: 1px solid #dadbdd; border-right: 1px solid #dadbdd;
+  }
+  html:has(.site-header--mn) body .site-header.site-header--mn .site-header__inner { box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.09) !important; }
+  html:has(.site-header--mn) body .home-catalog__inner,
+  html:has(.site-header--mn) body .checkout-page .drawer.cart-drawer { box-shadow: none !important; }
+  html:has(.site-header--mn) body .site-footer { box-shadow: 0 -1px 0 0 rgba(0, 0, 0, 0.09) !important; }
+}
+
+@media (min-width: 1025px) {
+  html.mn-frame-closed:has(.site-header--gift)::after { border-bottom: 1px solid #dadbdd; }
+}
+
+html body .site-header.site-header--mn .logout-btn:hover svg *,
+html body .site-header.site-header--mn .logout-btn:active svg *,
+html body .site-header.site-header--mn .logout-btn:focus-visible svg * { stroke: #ffffff !important; color: #ffffff !important; }
