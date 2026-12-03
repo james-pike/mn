@@ -603,6 +603,9 @@ export default component$(() => {
                     {/* Balance up top, in the right half beside the code row, once applied. */}
                     {giftBalance.value != null && (
                       <div class="checkout-modal__gift-bal">
+                        {giftHolder.value && (empFirstName.value || empLastName.value) && (
+                          <span class="checkout-modal__gift-bal-name">{`${empFirstName.value} ${empLastName.value}`.trim()}</span>
+                        )}
                         <span class="checkout-modal__gift-bal-amt">${giftBalance.value.toFixed(2)}</span>
                         <span class="checkout-modal__gift-bal-label">{locale.value === "fr" ? "solde de la carte" : "card balance"}</span>
                       </div>

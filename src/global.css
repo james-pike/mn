@@ -35999,3 +35999,7 @@ html body .product-card:not(:has(.product-card__price)) .product-card__price-gro
   .modal-overlay.order-confirm-panel { align-items: center; padding: 1rem 0.75rem; }
   .order-confirm-panel .modal.order-confirm:not(.order-confirm--error) { margin: 0; padding-top: 2rem; }
 }
+
+/* Gift portal: the card holder's name shown with the balance once a card is applied. */
+.checkout-modal__gift-bal-name { font-size: 1rem; font-weight: 600; color: #1f2937; margin-right: 4px; }
+html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-bal { flex-wrap: wrap !important; }
