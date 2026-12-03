@@ -11,6 +11,12 @@ import { retrieveCheckoutSession } from "../../../lib/stripe";
 export const useSession = routeLoader$(async ({ query, env }) => {
   const sessionId = query.get("session_id") || "";
   const stripeKey = env.get("STRIPE_SECRET_KEY");
+  // Milestone Awards TEST-SELF dry run: no Stripe session — show what a paid
+  // return looks like, with the simulated card amount.
+  if (query.get("test") === "1") {
+    const card = Number(query.get("card") || "0");
+    return { ok: true as const, orderNumber: (query.get("order") || "").slice(0, 20), paid: true, testCard: card > 0 ? card : 0 };
+  }
   if (!sessionId || !stripeKey) return { ok: false as const, orderNumber: "", paid: false };
   try {
     const s = await retrieveCheckoutSession(stripeKey, sessionId);
@@ -52,6 +58,11 @@ export default component$(() => {
             ? `Order ${session.value.orderNumber} has been confirmed and sent for processing.`
             : "It has been confirmed and sent for processing."}
         </p>
+        {"testCard" in session.value && session.value.testCard ? (
+          <p class="checkout-result__text" style="font-size:0.9rem;color:#6b7280;">
+            Test order (TEST-SELF): card payment of ${session.value.testCard.toFixed(2)} simulated — nothing was charged or saved.
+          </p>
+        ) : null}
         <Link href="/" class="btn btn--primary">Continue</Link>
       </div>
     </div>

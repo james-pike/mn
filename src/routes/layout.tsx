@@ -295,6 +295,40 @@ export const useSubmitOrder = routeAction$(
     if (wantsCard && cardAmount <= 0 && paymentMethod === "card") {
       return fail(400, { message: "Order total is $0 — nothing to charge." });
     }
+    // ---- Milestone Awards self-test: "TEST-SELF" in the Email box ----
+    // A full dry run of placing the order: nothing is saved, the gift card isn't
+    // touched, Stripe is never called, and the confirmation email goes only to
+    // the tester (the address the checkout filled in). If the card wouldn't
+    // cover the total (e.g. tax), it lands on the payment-success page as if
+    // Stripe had charged the rest; otherwise it shows the normal confirmation.
+    const selfTestPo = (env.get("TEST_SELF_PO") || env.get("VITE_TEST_SELF_PO") || "TEST-SELF").trim().toUpperCase();
+    if (lt === "gift" && (employee.po || "").trim().toUpperCase() === selfTestPo) {
+      const testNo = "MN-TEST";
+      let origin = url.origin;
+      try { let b = (env.get("SITE_URL") || url.origin || "").trim(); if (b && !/^https?:\/\//i.test(b)) b = "https://" + b; origin = new URL(b).origin; } catch { origin = url.origin; }
+      if (apiKey && employee.email) {
+        await sendConfirmationEmail(
+          { apiKey, from: env.get("RESEND_FROM") || env.get("VITE_RESEND_FROM") || "MNBS <onboarding@resend.dev>", staffAddresses: [] },
+          {
+            orderNumber: testNo, date, logoUrl: `${origin}/favicon-512.png`,
+            employee: {
+              name: employee.name, email: employee.email, phone: employee.phone, department: employee.department,
+              provinceName: PROVINCE_NAMES[province] || province, provinceCode: province,
+              address1: employee.address1, city: employee.city, postal: employee.postal, po: employee.po,
+            },
+            items: items as any, hidePrices: hidesPrices(lt),
+            subtotal, taxPct, tax, total,
+            payment: { method: paymentMethod, giftCardCode: giftCode || undefined, giftAmount, cardAmount },
+          },
+        );
+      }
+      console.warn(`[TEST-SELF] Milestone Awards dry run — nothing saved/charged. total $${total.toFixed(2)}, gift $${giftAmount.toFixed(2)}, card $${cardAmount.toFixed(2)}.`);
+      if (cardAmount > 0) {
+        return { redirectUrl: `${origin}/checkout/success/?test=1&order=${testNo}&card=${cardAmount.toFixed(2)}`, orderNumber: testNo };
+      }
+      return { success: true, orderNumber: testNo };
+    }
+
     // DEV-ONLY simulated payment: when there's no Stripe key AND we're running
     // the dev server, the card charge is faked so the whole post-checkout flow
     // (order finalized + email + gift-card deduction + success page) can be
@@ -1823,6 +1857,21 @@ export default component$(() => {
                 the catalog tabs, breadcrumb and cart header use. The close (X) is
                 the header hamburger, which toggles to an X while the menu is open
                 (like the cart button), so this strip carries no redundant close. */}
+            {/* Milestone Awards: the sidebar's colour banner at the top of the menu
+                (Home / language / logout move to the bottom, via CSS order). */}
+            {loginType.value === "gift" && (
+              <div class="nav-drawer__gift-banner">
+                <span class="nav-drawer__gift-banner-title">{locale.value === "fr" ? "Récompenses d’étape" : "Milestone Awards"}</span>
+                <svg class="nav-drawer__gift-banner-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                  <path d="M4 22h16" />
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                </svg>
+              </div>
+            )}
             <div class="nav-drawer__header">
               <Link href="/" class="nav-drawer__title" onClick$={() => { menuOpen.value = false; requestAnimationFrame(() => window.scrollTo(0, 0)); }}>
                 {t("nav.home", locale.value)}

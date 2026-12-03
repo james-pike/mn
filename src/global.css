@@ -36001,5 +36001,509 @@ html body .product-card:not(:has(.product-card__price)) .product-card__price-gro
 }
 
 /* Gift portal: the card holder's name shown with the balance once a card is applied. */
-.checkout-modal__gift-bal-name { font-size: 1rem; font-weight: 600; color: #1f2937; margin-right: 4px; }
-html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-bal { flex-wrap: wrap !important; }
+/* Gift card applied at checkout: holder's name on top, then the balance with a
+   small "balance" label on the same baseline. One tidy right-aligned block. */
+.checkout-modal__gift-bal-name {
+  font-size: 0.95rem; font-weight: 600; color: #374151; letter-spacing: 0.01em; line-height: 1.2;
+  max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px;
+}
+.checkout-modal__gift-bal-figure { display: inline-flex; align-items: baseline; gap: 6px; line-height: 1; }
+.checkout-modal__gift-bal-figure .checkout-modal__gift-bal-amt { font-size: 1.4rem; font-weight: 700; color: #2e698e; }
+.checkout-modal__gift-bal-figure .checkout-modal__gift-bal-label { font-size: 0.74rem; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.06em; }
+/* Phones / tablets: the block sits under the code row, left-aligned and stacked. */
+@media (max-width: 999px) {
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-bal { flex-direction: column !important; align-items: flex-start !important; gap: 0 !important; }
+}
+/* Sidebar balance checker: the name on one line under the amount. */
+.gift-balance__result .gift-balance__label { font-weight: 600; color: #374151; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Cart/checkout (desktop): the checkout card is a fixed overlay, so the empty
+   page behind it puts the site footer at the very top, hidden under the header
+   and card. Its 1px outline stacked with the card's outline and drew a darker
+   line down the sides of the top "Back to …" bar. The footer isn't visible
+   there anyway, so drop its outline. */
+@media (min-width: 1025px) {
+  html:has(.checkout-page) body .site-footer { box-shadow: none !important; }
+}
+
+/* Checkout: "Please enter required fields" as a small red line under Email/Phone. */
+.checkout-modal__req-msg { font-size: 0.8rem; font-weight: 600; color: #b42318; margin: -4px 0 8px; line-height: 1.3; }
+/* Checkout gift card block: "BALANCE" pinned left, the amount right, across the
+   block's width (the name above sets that width). */
+@media (min-width: 1000px) {
+  html body .checkout-modal__gift-bal { align-items: stretch; }
+  .checkout-modal__gift-bal .checkout-modal__gift-bal-name { text-align: left; }
+  .checkout-modal__gift-bal .checkout-modal__gift-bal-figure { display: flex; justify-content: space-between; gap: 18px; }
+}
+/* Checkout gift card row (desktop): same two columns as the fields below.
+   Code box + Apply fit inside column 1; the holder's name + balance start at
+   column 2's left edge (lined up with Last Name). */
+@media (min-width: 1000px) {
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; column-gap: 27px !important; align-items: end !important;
+  }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row { width: 100% !important; max-width: none !important; justify-self: stretch !important; min-width: 0 !important; display: flex !important; align-items: flex-end; gap: 8px; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row > .checkout-modal__field { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row input { width: 100% !important; min-width: 0 !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row button { flex: 0 0 auto !important; padding-left: 14px !important; padding-right: 14px !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-bal { margin-left: 0 !important; justify-self: stretch !important; width: 100% !important; max-width: none !important; align-self: end !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift-bal .checkout-modal__gift-bal-name { max-width: none; }
+}
+/* Checkout gift card block (desktop): "BALANCE $250" on top, holder's name under it. */
+@media (min-width: 1000px) {
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift-bal .checkout-modal__gift-bal-figure { order: -1; margin-bottom: 4px; justify-content: flex-start !important; gap: 12px !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift-bal .checkout-modal__gift-bal-name { margin-bottom: 0 !important; }
+}
+/* Gift portal checkout (desktop): Order Details side padding brought in line
+   with the Order Summary column (was 60px / 72px). */
+@media (min-width: 1000px) {
+  html:has(.site-header--gift) body .checkout-page .cart-drawer__details-step > .checkout-modal__form { padding-left: 40px !important; padding-right: 40px !important; }
+}
+@media (min-width: 1000px) {
+  /* Payment section + Place Order button: same 40px side padding as Order Details above. */
+  html:has(.site-header--gift) body .checkout-page .cart-drawer__details-step > .checkout-modal__pay { padding-left: 40px !important; padding-right: 40px !important; }
+  html:has(.site-header--gift) body .checkout-page .cart-drawer__footer { padding-left: calc((100% - 8px) * 0.46 + 8px + 40px) !important; }
+}
+@media (min-width: 1000px) {
+  /* "ORDER DETAILS" / "PAYMENT" headings: same size and style as "ORDER SUMMARY". */
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__form-title { font-size: 17.1px !important; font-weight: 700 !important; letter-spacing: 0.06em !important; color: #888880 !important; text-transform: uppercase !important; }
+}
+@media (min-width: 1000px) {
+  /* Postal code and phone don't need a full column. */
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__field:has(> input[autocomplete="postal-code"]) { width: 160px !important; max-width: 100% !important; justify-self: start !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__field:has(> input[type="tel"]) { width: 210px !important; max-width: 100% !important; justify-self: start !important; }
+}
+@media (min-width: 1000px) {
+  /* The short postal field: its "Required" note sits just right of the box's label line. */
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__field:has(> input[autocomplete="postal-code"]) .checkout-modal__field-msg { right: auto !important; left: calc(100% + 10px) !important; }
+}
+@media (min-width: 1000px) {
+  /* Order Details + Payment: narrower field area (~480px of content instead of ~560). */
+  html:has(.site-header--gift) body .checkout-page .cart-drawer__details-step > .checkout-modal__form,
+  html:has(.site-header--gift) body .checkout-page .cart-drawer__details-step > .checkout-modal__pay { max-width: 560px !important; box-sizing: border-box !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__field:has(> input[type="tel"]) { width: 190px !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__field:has(> input[autocomplete="postal-code"]) { width: 140px !important; }
+}
+@media (min-width: 1000px) {
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__field:has(> input[type="tel"]) .checkout-modal__field-msg { right: auto !important; left: calc(100% + 10px) !important; }
+}
+/* Gift card code row: Apply keeps its width while checking ("…"), and the label
+   never wraps, so applying a card doesn't shift the row. */
+html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row button { min-width: 76px; justify-content: center; }
+html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top label { white-space: nowrap; }
+@media (min-width: 1000px) {
+  /* A little less space between the last fields and the Payment heading (37 -> 27px). */
+  html:has(.site-header--gift) body .checkout-page .cart-drawer__details-step > .checkout-modal__pay { padding-top: 9px !important; }
+}
+
+/* Place Order: the Modern Niagara diamond mark (moved from Add to Cart). At rest
+   a white checkmark; on hover / press the eight brand-colour triangles fill in
+   (staggered) and the square rotates into a diamond. Not on a disabled button. */
+.order-mark { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex: 0 0 auto; margin: -6px 0 -6px -4px; }
+.order-mark__pinwheel { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(0deg) scale(0.7); filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25)); transition: transform 0.3s ease; }
+.order-mark__pinwheel polygon { fill: transparent; transition: fill 0.2s ease; }
+.order-mark__pinwheel polygon:nth-child(1) { transition-delay: 0.175s; }
+.order-mark__pinwheel polygon:nth-child(2) { transition-delay: 0.15s; }
+.order-mark__pinwheel polygon:nth-child(3) { transition-delay: 0.125s; }
+.order-mark__pinwheel polygon:nth-child(4) { transition-delay: 0.1s; }
+.order-mark__pinwheel polygon:nth-child(5) { transition-delay: 0.075s; }
+.order-mark__pinwheel polygon:nth-child(6) { transition-delay: 0.05s; }
+.order-mark__pinwheel polygon:nth-child(7) { transition-delay: 0.025s; }
+.order-mark__pinwheel polygon:nth-child(8) { transition-delay: 0s; }
+.order-mark__glyph { position: relative; z-index: 1; color: #fff; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,0.6)); }
+.cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):active .order-mark__pinwheel { transform: rotate(45deg) scale(0.62); }
+.cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):active .order-mark__pinwheel polygon:nth-child(1) { fill: #ffe2a6; transition-delay: 0s; }
+.cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):active .order-mark__pinwheel polygon:nth-child(2) { fill: #ae1f2a; transition-delay: 0.025s; }
+.cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):active .order-mark__pinwheel polygon:nth-child(3) { fill: #d43950; transition-delay: 0.05s; }
+.cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):active .order-mark__pinwheel polygon:nth-child(4) { fill: #9ec069; transition-delay: 0.075s; }
+.cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):active .order-mark__pinwheel polygon:nth-child(5) { fill: #7fa244; transition-delay: 0.1s; }
+.cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):active .order-mark__pinwheel polygon:nth-child(6) { fill: #4689b3; transition-delay: 0.125s; }
+.cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):active .order-mark__pinwheel polygon:nth-child(7) { fill: #31759c; transition-delay: 0.15s; }
+.cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):active .order-mark__pinwheel polygon:nth-child(8) { fill: #ffd25b; transition-delay: 0.175s; }
+@media (hover: hover) {
+  .cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):hover .order-mark__pinwheel { transform: rotate(45deg) scale(0.62); }
+  .cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):hover .order-mark__pinwheel polygon:nth-child(1) { fill: #ffe2a6; transition-delay: 0s; }
+  .cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):hover .order-mark__pinwheel polygon:nth-child(2) { fill: #ae1f2a; transition-delay: 0.025s; }
+  .cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):hover .order-mark__pinwheel polygon:nth-child(3) { fill: #d43950; transition-delay: 0.05s; }
+  .cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):hover .order-mark__pinwheel polygon:nth-child(4) { fill: #9ec069; transition-delay: 0.075s; }
+  .cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):hover .order-mark__pinwheel polygon:nth-child(5) { fill: #7fa244; transition-delay: 0.1s; }
+  .cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):hover .order-mark__pinwheel polygon:nth-child(6) { fill: #4689b3; transition-delay: 0.125s; }
+  .cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):hover .order-mark__pinwheel polygon:nth-child(7) { fill: #31759c; transition-delay: 0.15s; }
+  .cart-drawer__order-btn:not(.cart-drawer__order-btn--disabled):not(:disabled):hover .order-mark__pinwheel polygon:nth-child(8) { fill: #ffd25b; transition-delay: 0.175s; }
+}
+
+/* Gift cart lines (wider than phone): the remove × sits right after the qty
+   stepper, so the line price is the last column, flush right. */
+@media (min-width: 601px) {
+  html:has(.site-header--gift) .cart-drawer__summary-item.gift-line,
+  .checkout-page--gift .cart-drawer__summary-item.gift-line { grid-template-columns: 56px minmax(0, 1fr) auto 22px 92px; }
+  html body .checkout-page--gift .cart-drawer__summary-item.gift-line > .gift-line__remove { order: 1; margin-left: -6px; }
+  html body .checkout-page--gift .cart-drawer__summary-item.gift-line > .gift-line__price { order: 2; }
+}
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html body .checkout-page .cart-drawer__summary-item.gift-line { grid-template-columns: 48px minmax(0, 1fr) auto 18px 80px !important; }
+}
+/* Gift cart lines: the size / colour line a touch larger (0.85 -> 0.92rem). */
+html body .checkout-page--gift .gift-line__meta { font-size: 0.92rem; }
+
+/* =====================================================================
+   Milestone Awards, phones + tablet narrow: ONE page like desktop. /cart is
+   rendered as the details step too (checkout-page--combined): the cart lines
+   stay open, then gift card + order details, payment and Place Order. The
+   back bar keeps "Back to Awards". /checkout still works.
+   ===================================================================== */
+@media (max-width: 999px) {
+  html body .checkout-page--combined.checkout-page--step-details .cart-drawer__back-btn--shop { display: flex !important; }
+  html body .checkout-page--combined.checkout-page--step-details .cart-drawer__back-btn--cart { display: none !important; }
+  html body .checkout-page--gift .cart-drawer__details-step > .checkout-modal__pay { padding-top: 4px !important; }
+}
+/* Milestone Awards, phones + tablet narrow: the gift card code box + Apply kept
+   compact (like desktop) instead of spanning the full width. */
+@media (max-width: 999px) {
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row { width: 100% !important; max-width: 228px !important; }
+}
+@media (max-width: 999px) {
+  /* Combined Milestone Awards cart page: no "ORDER SUMMARY — N ITEMS" bar — the
+     page always lists the cart lines directly. */
+  html body .checkout-page--combined .cart-drawer__checkout-title { display: none !important; }
+  /* Code box the same height as Apply. */
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row input { min-height: 40px !important; box-sizing: border-box !important; }
+}
+/* Phones: cart line = photo | name + size … price (flush right), and under the
+   name the qty stepper with the remove × right beside it. */
+@media (max-width: 600px) {
+  html:has(.site-header--gift) .cart-drawer__summary-item.gift-line,
+  .checkout-page--gift .cart-drawer__summary-item.gift-line {
+    grid-template-columns: 48px auto 22px minmax(0, 1fr) auto !important;
+    grid-template-areas: "img main main main price" "img qty x . ." !important;
+    column-gap: 8px !important;
+  }
+  html body .checkout-page--gift .cart-drawer__summary-item.gift-line > .gift-line__remove { order: 0; margin-left: 0; }
+  html body .checkout-page--gift .cart-drawer__summary-item.gift-line > .gift-line__price { align-self: start; padding-top: 2px; }
+}
+@media (max-width: 999px) {
+  /* Combined cart page: the hidden summary bar left ~36px above the first
+     line; bring the first product up (photo ~18px under the back bar). */
+  html body .checkout-page--combined .cart-drawer__details-step > .cart-drawer__summary { padding-top: 8px !important; }
+  html body .checkout-page--combined .cart-drawer__summary-list { padding-top: 0 !important; }
+}
+/* Phones + tablet narrow: the strip above the header a touch thinner (header
+   top padding 2px -> 1px; the header bar's 1px outline stays). */
+@media (max-width: 999px) {
+  html body .site-header { padding-top: 1px !important; }
+}
+/* Phones + tablet narrow: gift cart line photo top-aligned with the product
+   name (was centred). Desktop unchanged. */
+@media (max-width: 999px) {
+  html body .checkout-page--gift .cart-drawer__summary-item.gift-line > .gift-line__img { align-self: start !important; margin-top: 2px; }
+}
+/* Milestone Awards, phones + tablet narrow: the holder's name + balance sit to
+   the RIGHT of the code box (like desktop) to save height: "BALANCE $250.00"
+   on top, the name under it. */
+@media (max-width: 999px) {
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top {
+    display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; column-gap: 14px !important; align-items: end !important; row-gap: 0 !important;
+  }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row { max-width: 200px !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-bal {
+    margin: 0 !important; align-self: end !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 0 !important; min-width: 0;
+  }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift-bal .checkout-modal__gift-bal-figure { order: -1; display: flex; align-items: baseline; gap: 6px; margin-bottom: 2px; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift-bal .checkout-modal__gift-bal-amt { font-size: 1.15rem !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift-bal .checkout-modal__gift-bal-label { font-size: 0.66rem !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift-bal .checkout-modal__gift-bal-name { font-size: 0.88rem !important; max-width: 100% !important; margin-bottom: 0 !important; }
+}
+@media (max-width: 999px) {
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row > .checkout-modal__field { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row button { padding-left: 12px !important; padding-right: 12px !important; min-width: 64px !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-bal { max-width: none !important; }
+}
+@media (min-width: 601px) and (max-width: 999px) {
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row { max-width: 240px !important; }
+}
+@media (max-width: 999px) {
+  /* Long holder names wrap under the balance instead of being cut off. */
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift-bal .checkout-modal__gift-bal-name { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.2 !important; }
+}
+@media (max-width: 999px) {
+  /* Milestone Awards: no "ORDER DETAILS" heading (the gift card row starts the form). */
+  html body .checkout-page--gift .cart-drawer__details-step > .checkout-modal__form > .checkout-modal__form-title { display: none !important; }
+}
+
+/* =====================================================================
+   Milestone Awards checkout form, phones + tablet narrow: one 6-column grid,
+   every field on the same left edge, widths sized to what goes in them.
+     [ First name   ][ Last name    ]
+     [ Street address           ]
+     [ City         ][ Province     ]
+     [ Postal ][ Phone       ]
+     [ Email                    ]
+   12px between columns, 14px between rows. Tablet: same, capped at 460px.
+   ===================================================================== */
+@media (max-width: 999px) {
+  html body .checkout-page--gift .cart-drawer__details-step > .checkout-modal__form {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    column-gap: 12px !important; row-gap: 14px !important;
+    align-items: end;
+  }
+  html body .checkout-page--gift .cart-drawer__details-step > .checkout-modal__form > .checkout-modal__row { display: contents !important; }
+  html body .checkout-page--gift .cart-drawer__details-step > .checkout-modal__form .checkout-modal__field {
+    grid-column: span 3 !important; width: auto !important; max-width: none !important; min-width: 0 !important; margin: 0 !important; flex: none !important; justify-self: stretch !important;
+  }
+  html body .checkout-page--gift .cart-drawer__details-step > .checkout-modal__form .checkout-modal__field input,
+  html body .checkout-page--gift .cart-drawer__details-step > .checkout-modal__form .checkout-modal__field select { width: 100% !important; max-width: none !important; box-sizing: border-box !important; }
+
+  /* Gift card row spans the full width (its own two-part layout inside). */
+  html body .checkout-page--gift .cart-drawer__details-step > .checkout-modal__form > .checkout-modal__gift--top { grid-column: 1 / -1 !important; order: 0; }
+  html body .checkout-page--gift .checkout-modal__gift--top .checkout-modal__field { grid-column: auto !important; }
+
+  /* Order + widths. */
+  html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(input[autocomplete="street-address"]) { grid-column: span 5 !important; order: 2; }
+  html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(input[autocomplete="address-level2"]) { order: 3; }
+  html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(select) { order: 4; }
+  html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(input[autocomplete="postal-code"]) { grid-column: span 2 !important; order: 5; }
+  html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(input[type="tel"]) { grid-column: span 3 !important; order: 6; }
+  html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(input[type="email"]) { grid-column: 1 / span 5 !important; order: 7; }
+  html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:not(:has(input[autocomplete], select, input[type="tel"], input[type="email"])) { order: 1; }
+  html body .checkout-page--gift .checkout-modal__form > .checkout-modal__req-msg { grid-column: 1 / -1 !important; order: 8; margin: -6px 0 0 !important; }
+
+  /* The short fields: the red "Required" note would collide with the label —
+     the red outline + the line under the form say it already. */
+  html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(input[autocomplete="postal-code"]) .checkout-modal__field-msg,
+  html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(input[type="tel"]) .checkout-modal__field-msg { display: none !important; }
+}
+@media (min-width: 601px) and (max-width: 999px) {
+  html body .checkout-page--gift .cart-drawer__details-step > .checkout-modal__form { max-width: 500px !important; box-sizing: border-box !important; }
+}
+@media (max-width: 999px) {
+  /* Mobile form: no per-field "Required" notes (red outline + the line under the form). */
+  html body .checkout-page--gift .checkout-modal__form .checkout-modal__field-msg { display: none !important; }
+}
+@media (max-width: 600px) {
+  /* Phones: a slightly narrower code row so "BALANCE $250.00" fits beside it. */
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row { max-width: 186px !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row button { min-width: 58px !important; padding-left: 10px !important; padding-right: 10px !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top { column-gap: 12px !important; }
+}
+@media (max-width: 600px) {
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row { max-width: 196px !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift--top > .checkout-modal__gift-row input { padding-left: 9px !important; padding-right: 9px !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift-bal .checkout-modal__gift-bal-amt { font-size: 1.06rem !important; }
+  html:has(.site-header--gift) body .checkout-page .checkout-modal__gift-bal .checkout-modal__gift-bal-label { font-size: 0.62rem !important; }
+}
+
+/* Milestone Awards footer, phones + tablet narrow: the diamond + "MILESTONE
+   AWARDS 🏆" lockup shown like on desktop (it was hidden below 1000px). */
+@media (max-width: 999px) {
+  html body .site-footer .site-footer__brand.brand-cluster.site-footer__brand--gift { display: flex !important; align-items: center; flex: 0 0 auto; }
+}
+/* Tablet narrow: lockup | Check Balance | email + language, in one row. */
+@media (min-width: 601px) and (max-width: 999px) {
+  html:has(.site-header--gift) body .site-footer .site-footer__inner {
+    display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: space-between !important; gap: 24px !important;
+  }
+  html:has(.site-header--gift) body .site-footer .site-footer__balance { position: static !important; order: 1; flex: 0 1 260px !important; margin: 0 !important; }
+  html:has(.site-header--gift) body .site-footer .site-footer__col { order: 2; }
+  html:has(.site-header--gift) body .site-footer .site-footer__brand--gift { order: 0; }
+}
+/* Phones: lockup centred above the email line, with a little air. */
+@media (max-width: 600px) {
+  html:has(.site-header--gift) body .site-footer .site-footer__brand--gift { margin-bottom: 8px; }
+}
+@media (min-width: 601px) and (max-width: 999px) {
+  html:has(.site-header--gift) body .site-footer .site-footer__col > * { order: 2; }
+}
+/* Gift card not applied yet: only the code row shows (wins over the mobile
+   form grid's display: contents on the field rows). */
+html body .checkout-page--gift .cart-drawer__details-step--gift-locked > .checkout-modal__form > :not(.checkout-modal__form-title):not(.checkout-modal__gift--top),
+html body .checkout-page--gift .cart-drawer__details-step--gift-locked > .checkout-modal__pay { display: none !important; }
+@media (max-width: 999px) {
+  /* Combined cart page: tighter Subtotal / Tax lines and less space before the
+     gift card row (the form below opens up, so save height here). */
+  html body .checkout-page--combined .cart-drawer__summary-list > .cart-drawer__summary-total { margin-top: 0 !important; padding-top: 8px !important; padding-bottom: 1px !important; }
+  html body .checkout-page--combined .cart-drawer__summary-list > .cart-drawer__summary-total + .cart-drawer__summary-item { padding-top: 1px !important; padding-bottom: 0 !important; }
+  html body .checkout-page--combined .cart-drawer__summary-list { padding-bottom: 0 !important; }
+  html body .checkout-page--combined .cart-drawer__details-step > .cart-drawer__summary { padding-bottom: 4px !important; }
+  html body .checkout-page--combined .cart-drawer__details-step > .checkout-modal__form { padding-top: 8px !important; }
+}
+/* Phones: the qty stepper + × sit on the same line as the colour / size,
+   under the name; price stays flush right on the name line. */
+@media (max-width: 600px) {
+  html:has(.site-header--gift) .cart-drawer__summary-item.gift-line,
+  .checkout-page--gift .cart-drawer__summary-item.gift-line {
+    grid-template-columns: 48px auto auto 22px minmax(0, 1fr) auto !important;
+    grid-template-areas: "img name name name name price" "img meta qty x . ." !important;
+    row-gap: 6px !important; align-items: center !important;
+  }
+  html body .checkout-page--gift .gift-line > .gift-line__main { display: contents !important; }
+  html body .checkout-page--gift .gift-line .gift-line__name { grid-area: name; white-space: normal; }
+  html body .checkout-page--gift .gift-line .gift-line__meta { grid-area: meta; margin-right: 6px; white-space: nowrap; }
+  html body .checkout-page--gift .gift-line > .gift-line__qty { grid-area: qty; }
+  html body .checkout-page--gift .gift-line > .gift-line__remove { grid-area: x; }
+  html body .checkout-page--gift .gift-line > .gift-line__price { grid-area: price; align-self: start; }
+  html body .checkout-page--gift .gift-line > .gift-line__img { grid-area: img; }
+}
+@media (max-width: 600px) {
+  /* Steppers line up from row to row for the common short sizes (S … 3XL). */
+  html body .checkout-page--gift .gift-line .gift-line__meta { min-width: 2.4em; }
+}
+@media (max-width: 600px) {
+  /* Qty stepper + × right-aligned on the size line, under the price. */
+  html:has(.site-header--gift) .cart-drawer__summary-item.gift-line,
+  .checkout-page--gift .cart-drawer__summary-item.gift-line {
+    grid-template-columns: 48px auto minmax(0, 1fr) auto 22px !important;
+    grid-template-areas: "img name name price price" "img meta . qty x" !important;
+  }
+  html body .checkout-page--gift .gift-line .gift-line__meta { min-width: 0; }
+  html body .checkout-page--gift .gift-line > .gift-line__price { justify-self: end; text-align: right; }
+  html body .checkout-page--gift .gift-line > .gift-line__remove { justify-self: end; margin-right: -4px; }
+}
+@media (max-width: 600px) {
+  /* No × on phones: "−" at quantity 1 removes the item. The stepper sits flush
+     right under the price. */
+  html body .checkout-page--gift .gift-line > .gift-line__remove { display: none !important; }
+  html:has(.site-header--gift) .cart-drawer__summary-item.gift-line,
+  .checkout-page--gift .cart-drawer__summary-item.gift-line {
+    grid-template-columns: 48px auto minmax(0, 1fr) auto !important;
+    grid-template-areas: "img name name price" "img meta . qty" !important;
+  }
+  html body .checkout-page--gift .gift-line > .gift-line__qty { justify-self: end !important; }
+}
+/* Milestone Awards checkout: fields + Apply slightly squarer (6px -> 4px). */
+html body .checkout-page--gift .checkout-modal__field input,
+html body .checkout-page--gift .checkout-modal__field select,
+html body .checkout-page--gift .checkout-modal__gift--top button { border-radius: 4px !important; }
+/* Phones + tablet narrow: no strip under the category tabs (there was a 1px gap
+   showing the page background, white in the middle and grey/tan at the edges);
+   the tab bar's own colour fills it. */
+@media (max-width: 999px) {
+  html body .home-catalog__header { box-shadow: 0 1px 0 #f2f2f2 !important; }
+}
+
+/* Milestone Awards menu (phones + tablet narrow): the sidebar's colour banner
+   on top, then the categories, Check Balance, and Home / FR / Logout last. */
+.nav-drawer__gift-banner { display: none; }
+@media (max-width: 999px) {
+  html:has(.site-header--gift) .nav-drawer:has(.nav-drawer__gift-banner) { display: flex !important; flex-direction: column !important; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner {
+    order: 0; display: flex; align-items: center; justify-content: flex-start; gap: 10px;
+    padding: 7px 16px; min-height: 0; box-sizing: border-box;
+    background-color: #e6e8ea;
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0) 55%),
+      repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0 1px, rgba(255, 255, 255, 0) 1px 5px),
+      linear-gradient(100deg,
+        rgba(49, 117, 156, 0.26) 0%, rgba(70, 137, 179, 0.22) 16%, rgba(127, 162, 68, 0.22) 34%,
+        rgba(158, 192, 105, 0.20) 48%, rgba(230, 190, 90, 0.24) 62%, rgba(240, 205, 140, 0.22) 74%,
+        rgba(190, 70, 85, 0.18) 88%, rgba(174, 31, 42, 0.20) 100%);
+  }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-title { font-size: 1.05rem; font-weight: 500; color: rgb(43, 47, 52); letter-spacing: 0.1em; text-transform: uppercase; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-trophy { width: 22px; height: 22px; flex: none; color: #2e698e; position: relative; top: -1px; }
+  html:has(.site-header--gift) .nav-drawer:has(.nav-drawer__gift-banner) > .nav-drawer__links { order: 1; }
+  html:has(.site-header--gift) .nav-drawer:has(.nav-drawer__gift-banner) > .nav-drawer__balance { order: 2; }
+  html:has(.site-header--gift) .nav-drawer:has(.nav-drawer__gift-banner) > .nav-drawer__header { order: 3; border-top: 1px solid rgba(0, 0, 0, 0.08); }
+}
+/* Place Order: icon on the right; while the order is being placed (after the
+   click) the diamond stays filled with the brand colours and turns slowly. */
+.order-mark { margin: -6px -4px -6px 0; }
+.order-mark--busy .order-mark__pinwheel { transform: rotate(45deg) scale(0.62); animation: order-mark-spin 1.4s linear infinite; }
+.order-mark--busy .order-mark__pinwheel polygon:nth-child(1) { fill: #ffe2a6; transition-delay: 0s; }
+.order-mark--busy .order-mark__pinwheel polygon:nth-child(2) { fill: #ae1f2a; transition-delay: 0.025s; }
+.order-mark--busy .order-mark__pinwheel polygon:nth-child(3) { fill: #d43950; transition-delay: 0.05s; }
+.order-mark--busy .order-mark__pinwheel polygon:nth-child(4) { fill: #9ec069; transition-delay: 0.075s; }
+.order-mark--busy .order-mark__pinwheel polygon:nth-child(5) { fill: #7fa244; transition-delay: 0.1s; }
+.order-mark--busy .order-mark__pinwheel polygon:nth-child(6) { fill: #4689b3; transition-delay: 0.125s; }
+.order-mark--busy .order-mark__pinwheel polygon:nth-child(7) { fill: #31759c; transition-delay: 0.15s; }
+.order-mark--busy .order-mark__pinwheel polygon:nth-child(8) { fill: #ffd25b; transition-delay: 0.175s; }
+.order-mark--busy .order-mark__glyph { opacity: 0; }
+@keyframes order-mark-spin { from { transform: rotate(45deg) scale(0.62); } to { transform: rotate(405deg) scale(0.62); } }
+@media (prefers-reduced-motion: reduce) { .order-mark--busy .order-mark__pinwheel { animation: none; } }
+/* Milestone Awards: Place Order a bit wider (more side padding). */
+html body .checkout-page--gift .cart-drawer__order-btn.btn.btn--primary { padding-left: 22px !important; padding-right: 20px !important; gap: 10px !important; }
+@media (max-width: 999px) {
+  /* Place Order lines up with the fields' left edge. */
+  html body .checkout-page--gift .cart-drawer__footer { padding-left: 20px !important; }
+}
+
+/* =====================================================================
+   Milestone Awards order success: squarer card, and a three-beat animation.
+     1. 0–0.6s   the MN diamond assembles (triangles fill, square -> diamond),
+                 then a white check draws in.
+     2. 0.85s    the diamond slides left as a gold trophy pops up beside it.
+     3. 1.25s    a burst of brand-colour sparkles around the trophy + a shine.
+   ===================================================================== */
+html body .order-confirm.order-confirm--gift { border-radius: 4px !important; }
+html body .order-confirm.order-confirm--gift .order-confirm__btn { border-radius: 3px !important; }
+.mo-anim { position: relative; width: 168px; height: 92px; margin: 0 auto 1.1rem; }
+.mo-diamond, .mo-trophy { position: absolute; top: 50%; left: 50%; width: 80px; height: 80px; margin: -40px 0 0 -40px; }
+.mo-diamond { animation: mo-slide-left 0.45s cubic-bezier(0.5, 0, 0.2, 1) 0.85s both; }
+.mo-diamond__pin { width: 100%; height: 100%; display: block; transform: rotate(0deg) scale(0.66); animation: mo-turn 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2)); }
+.mo-diamond__pin polygon { opacity: 0; animation: mo-tri 0.28s ease-out both; }
+.mo-diamond__pin polygon:nth-child(8) { animation-delay: 0.04s; }
+.mo-diamond__pin polygon:nth-child(1) { animation-delay: 0.09s; }
+.mo-diamond__pin polygon:nth-child(2) { animation-delay: 0.14s; }
+.mo-diamond__pin polygon:nth-child(3) { animation-delay: 0.19s; }
+.mo-diamond__pin polygon:nth-child(4) { animation-delay: 0.24s; }
+.mo-diamond__pin polygon:nth-child(5) { animation-delay: 0.29s; }
+.mo-diamond__pin polygon:nth-child(6) { animation-delay: 0.34s; }
+.mo-diamond__pin polygon:nth-child(7) { animation-delay: 0.39s; }
+.mo-diamond__check { position: absolute; top: 50%; left: 50%; width: 32px; height: 32px; margin: -16px 0 0 -16px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35)); }
+.mo-diamond__check path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: mo-draw 0.3s ease-out 0.6s forwards; }
+.mo-trophy { opacity: 0; transform: translate(40px, 18px) scale(0.35); animation: mo-trophy-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.95s forwards; overflow: hidden; }
+.mo-trophy svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 3px rgba(120, 80, 10, 0.3)); }
+.mo-shine { position: absolute; top: -20%; left: -60%; width: 40%; height: 140%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent); transform: skewX(-18deg); opacity: 0; animation: mo-shine 0.6s ease-in-out 1.5s both; mix-blend-mode: screen; }
+.mo-spark { position: absolute; top: 50%; left: calc(50% + 40px); width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; transform: rotate(45deg) scale(0); opacity: 0; }
+.mo-spark--1 { background: #ffd25b; --dx: -34px; --dy: -34px; animation: mo-spark 0.6s ease-out 1.25s both; }
+.mo-spark--2 { background: #31759c; --dx: 0px;  --dy: -46px; animation: mo-spark 0.6s ease-out 1.3s both; }
+.mo-spark--3 { background: #ae1f2a; --dx: 36px; --dy: -30px; animation: mo-spark 0.6s ease-out 1.27s both; }
+.mo-spark--4 { background: #9ec069; --dx: 44px; --dy: 6px;   animation: mo-spark 0.6s ease-out 1.33s both; }
+.mo-spark--5 { background: #4689b3; --dx: -42px; --dy: 4px;  animation: mo-spark 0.6s ease-out 1.31s both; }
+.mo-spark--6 { background: #d43950; --dx: 26px; --dy: 34px;  animation: mo-spark 0.6s ease-out 1.36s both; }
+@keyframes mo-tri { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mo-turn { from { transform: rotate(0deg) scale(0.66); } to { transform: rotate(45deg) scale(0.72); } }
+@keyframes mo-draw { to { stroke-dashoffset: 0; } }
+@keyframes mo-slide-left { to { transform: translateX(-40px); } }
+@keyframes mo-trophy-in { to { opacity: 1; transform: translate(40px, 0) scale(1); } }
+@keyframes mo-shine { 0% { opacity: 0; left: -60%; } 20% { opacity: 1; } 100% { opacity: 0; left: 120%; } }
+@keyframes mo-spark { 0% { opacity: 0; transform: translate(0, 0) rotate(45deg) scale(0.2); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(45deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .mo-diamond, .mo-diamond__pin, .mo-diamond__pin polygon, .mo-diamond__check path, .mo-trophy, .mo-shine, .mo-spark { animation-duration: 0.01s !important; animation-delay: 0s !important; }
+}
+/* Phones: the size range (and Men's / Women's beside it) a touch bigger
+   (~11.2–12.9px -> ~12.6–13.6px). The card's fit check still shrinks any line
+   that doesn't have the room, so only rows with space get the bigger text. */
+@media (max-width: 600px) {
+  html body .product-card .product-card__color-size-row .product-card__sizes,
+  html body .product-card .product-card__color-size-row .product-card__gender { font-size: clamp(0.74rem, 3.3vw, 0.8rem); }
+}
+
+/* Milestone Awards, phones + tablets: the lighter header from desktop (#f2f2f2,
+   no grey dot texture). The bars right under it — category tabs, the cart's
+   "Back to …" bar — take the band shade (#e6e7e9) so they stay distinct. */
+@media (max-width: 1024px) {
+  html:has(.site-header--gift) .site-header.site-header--gift,
+  html:has(.site-header--gift) .site-header.site-header--gift .site-header__inner {
+    background-color: #f2f2f2 !important;
+    background-image: none !important;
+  }
+  /* body:not(#cm) matches the ID-weight of the rule that set these to #f2f2f2. */
+  html:has(.site-header--gift) body:not(#cm) .home-catalog__header,
+  html:has(.site-header--gift) body:not(#cm) .home-catalog__tabs { background: #e6e7e9 !important; }
+  html:has(.site-header--gift) body:not(#cm) .home-catalog__header { box-shadow: 0 1px 0 #e6e7e9 !important; }
+  html:has(.site-header--gift) body:not(#cm) .cart-drawer__back-btn { background: #e6e7e9 !important; }
+  /* Selected tab: one clear step darker than the #e6e7e9 bar (it used the
+     same #e3e6e9 as before and disappeared into it). */
+  html:has(.site-header--gift) body:not(#cm) .home-catalog__tabs .apparel-titlebar__tab.active,
+  html:has(.site-header--gift) body:not(#cm) .home-catalog__tabs .apparel-titlebar__tab.active::before { background: #d4d8dd !important; }
+}
+
+/* Phones + tablets: no dark browser tap-highlight box on buttons and links
+   (the rule that turned it off only applied on desktop). Header icon buttons
+   (search, cart, menu) get a soft light press shade instead. */
+button, a, input, select, textarea, [role="button"] { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 600px) {
+  html body .site-header .cart-btn:active,
+  html body .site-header .hamburger-btn:active,
+  html body .site-header button[aria-label*="earch"]:active { background: rgba(0, 0, 0, 0.05) !important; border-radius: 4px; }
+}

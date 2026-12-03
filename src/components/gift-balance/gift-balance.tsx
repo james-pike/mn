@@ -35,6 +35,10 @@ export const GiftBalanceCheck = component$(() => {
         <input
           type="text"
           class="gift-balance__input"
+          spellcheck={false}
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="characters"
           value={code.value}
           placeholder={fr ? "N° de carte-cadeau" : "Gift Card #"}
           aria-label={fr ? "Code de la carte-cadeau" : "Gift card code"}
@@ -47,7 +51,8 @@ export const GiftBalanceCheck = component$(() => {
       {result.value && (result.value.ok ? (
         <div class="gift-balance__result">
           <span class="gift-balance__amount">${(result.value.balance ?? 0).toFixed(2)}</span>
-          <span class="gift-balance__label">{fr ? "disponible" : "available"}{result.value.name ? ` · ${result.value.name}` : ""}</span>
+          {/* The card holder's name (one line); "available" only for a card with no name. */}
+          <span class="gift-balance__label" title={result.value.name || undefined}>{result.value.name || (fr ? "disponible" : "available")}</span>
         </div>
       ) : (
         <div class="gift-balance__error">{fr ? "Carte introuvable ou inactive." : "Card not found or inactive."}</div>

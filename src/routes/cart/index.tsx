@@ -449,7 +449,7 @@ export default component$(() => {
   });
 
   return (
-    <div class={`modal-overlay checkout-page checkout-page--${loginType.value || "service"} ${onCheckoutRoute.value ? "checkout-page--step-details" : "checkout-page--step-cart"}`}>
+    <div class={`modal-overlay checkout-page checkout-page--${loginType.value || "service"} ${onCheckoutRoute.value || isGift ? "checkout-page--step-details" : "checkout-page--step-cart"}${isGift && !onCheckoutRoute.value ? " checkout-page--combined" : ""}`}>
       {/* Electrical (desktop): the branding panel stays on the left here too. */}
       {loginType.value === "electrical" && (
         <div class="home-catalog--electrical mn-checkout-panel">
@@ -591,13 +591,16 @@ export default component$(() => {
                         <label>{t("pay.gift.label", locale.value)}</label>
                         <input
                           type="text"
+                          spellcheck={false}
+                          autoComplete="off"
+                          autoCorrect="off"
+                          autoCapitalize="characters"
                           value={giftCode.value}
-                          placeholder={t("pay.gift.placeholder", locale.value)}
                           onInput$={(_, el) => { giftCode.value = el.value; giftBalance.value = null; giftError.value = ""; }}
                         />
                       </div>
                       <button type="button" class="btn checkout-modal__gift-apply" onClick$={checkGiftCard} disabled={giftChecking.value}>
-                        {giftChecking.value ? t("pay.gift.checking", locale.value) : t("pay.gift.apply", locale.value)}
+                        {giftChecking.value ? "…" : t("pay.gift.apply", locale.value)}
                       </button>
                     </div>
                     {/* Balance up top, in the right half beside the code row, once applied. */}
@@ -606,8 +609,11 @@ export default component$(() => {
                         {giftHolder.value && (empFirstName.value || empLastName.value) && (
                           <span class="checkout-modal__gift-bal-name">{`${empFirstName.value} ${empLastName.value}`.trim()}</span>
                         )}
-                        <span class="checkout-modal__gift-bal-amt">${giftBalance.value.toFixed(2)}</span>
-                        <span class="checkout-modal__gift-bal-label">{locale.value === "fr" ? "solde de la carte" : "card balance"}</span>
+                        {/* "BALANCE $200.00": label first. */}
+                        <span class="checkout-modal__gift-bal-figure">
+                          <span class="checkout-modal__gift-bal-label">{locale.value === "fr" ? "solde" : "balance"}</span>
+                          <span class="checkout-modal__gift-bal-amt">${giftBalance.value.toFixed(2)}</span>
+                        </span>
                       </div>
                     )}
                     {giftError.value && <div class="checkout-modal__gift-msg checkout-modal__gift-msg--err">{giftError.value}</div>}
@@ -647,6 +653,11 @@ export default component$(() => {
                   <input type="tel" value={empPhone.value} onInput$={(_, el) => { empPhone.value = el.value; formError.value = ""; delete fe.phone; }} />
                 </div>
                 </div>
+                {/* "Please enter required fields": a small line under Email/Phone (the
+                    fields themselves are outlined red), not a banner at the bottom. */}
+                {formError.value === t("cart.error.required", locale.value) && (
+                  <div class="checkout-modal__req-msg" role="alert">{formError.value}</div>
+                )}
                   <div class="checkout-modal__field checkout-modal__field--shipto">
                     <label>{locale.value === "fr" ? "Livrer à" : "Ship to"}</label>
                     <div class="checkout-modal__shipto">
@@ -716,6 +727,11 @@ export default component$(() => {
                   <input type="tel" value={empPhone.value} onInput$={(_, el) => { empPhone.value = el.value; formError.value = ""; delete fe.phone; }} />
                 </div>
                 </div>
+                {/* "Please enter required fields": a small line under Email/Phone (the
+                    fields themselves are outlined red), not a banner at the bottom. */}
+                {formError.value === t("cart.error.required", locale.value) && (
+                  <div class="checkout-modal__req-msg" role="alert">{formError.value}</div>
+                )}
                 </>
                 )}
               </div>
@@ -792,7 +808,7 @@ export default component$(() => {
               )
               )}
             </div>
-            {formError.value && (
+            {formError.value && formError.value !== t("cart.error.required", locale.value) && (
               <div class="cart-drawer__error" role="alert">{formError.value}</div>
             )}
             {kitMissing(loginType.value, cart.items.map((i: any) => i.sku)).length > 0 && (
@@ -812,6 +828,8 @@ export default component$(() => {
                 {t("cart.checkout", locale.value)}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
               </Link>
+              {/* Milestone Awards: no Place Order button until a gift card is applied. */}
+              {!(isGift && giftBalance.value == null) && (
               <button
                 class={`btn btn--primary cart-drawer__order-btn ${!canPlaceOrder.value ? "cart-drawer__order-btn--disabled" : ""}`}
                 disabled={!canTryOrder.value || submitting.value}
@@ -820,16 +838,43 @@ export default component$(() => {
               >
                 {submitting.value ? (
                   <>
-                    <span class="btn-spinner" aria-hidden="true" />
                     {t("cart.placing", locale.value)}
+                    <span class="order-mark order-mark--busy" aria-hidden="true">
+                      <svg class="order-mark__pinwheel" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="50,50 50,0 100,0" />
+                        <polygon points="50,50 100,0 100,50" />
+                        <polygon points="50,50 100,50 100,100" />
+                        <polygon points="50,50 100,100 50,100" />
+                        <polygon points="50,50 50,100 0,100" />
+                        <polygon points="50,50 0,100 0,50" />
+                        <polygon points="50,50 0,50 0,0" />
+                        <polygon points="50,50 0,0 50,0" />
+                      </svg>
+                      <svg class="order-mark__glyph" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                    </span>
                   </>
                 ) : (
                   <>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
                     {isGift && goesToCard.value ? t("cart.continuepayment", locale.value) : t("cart.createorder", locale.value)}
+                    {/* Modern Niagara diamond: the brand colours fill in and the square
+                        turns into a diamond on hover / press (moved here from Add to Cart). */}
+                    <span class="order-mark" aria-hidden="true">
+                      <svg class="order-mark__pinwheel" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="50,50 50,0 100,0" />
+                        <polygon points="50,50 100,0 100,50" />
+                        <polygon points="50,50 100,50 100,100" />
+                        <polygon points="50,50 100,100 50,100" />
+                        <polygon points="50,50 50,100 0,100" />
+                        <polygon points="50,50 0,100 0,50" />
+                        <polygon points="50,50 0,50 0,0" />
+                        <polygon points="50,50 0,0 50,0" />
+                      </svg>
+                      <svg class="order-mark__glyph" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                    </span>
                   </>
                 )}
               </button>
+              )}
             </div>
           </>
         )}
@@ -838,7 +883,53 @@ export default component$(() => {
       {/* Order confirmation — same design as the old in-layout modal. */}
       <Modal.Root bind:show={orderSubmitted}>
         <Modal.Panel class="modal-overlay order-confirm-panel">
-          <div class="modal order-confirm">
+          <div class={`modal order-confirm${isGift ? " order-confirm--gift" : ""}`}>
+            {/* Milestone Awards: three beats — the MN diamond assembles and gets
+                its check, slides aside as a gold trophy pops up, then a burst of
+                brand-colour sparkles. */}
+            {isGift ? (
+            <div class="mo-anim" aria-hidden="true">
+              <div class="mo-diamond">
+                <svg class="mo-diamond__pin" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="50,50 50,0 100,0" fill="#ffe2a6" />
+                  <polygon points="50,50 100,0 100,50" fill="#ae1f2a" />
+                  <polygon points="50,50 100,50 100,100" fill="#d43950" />
+                  <polygon points="50,50 100,100 50,100" fill="#9ec069" />
+                  <polygon points="50,50 50,100 0,100" fill="#7fa244" />
+                  <polygon points="50,50 0,100 0,50" fill="#4689b3" />
+                  <polygon points="50,50 0,50 0,0" fill="#31759c" />
+                  <polygon points="50,50 0,0 50,0" fill="#ffd25b" />
+                </svg>
+                <svg class="mo-diamond__check" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+              </div>
+              <div class="mo-trophy">
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="mo-gold" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#ffe58a" />
+                      <stop offset="0.45" stop-color="#f6c33b" />
+                      <stop offset="1" stop-color="#d99a12" />
+                    </linearGradient>
+                    <linearGradient id="mo-gold-dark" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#e2a91f" />
+                      <stop offset="1" stop-color="#b97d0b" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M16 12H8.5a2 2 0 0 0-2 2.2C7.3 22 11 27 18.5 28.5" fill="none" stroke="url(#mo-gold-dark)" stroke-width="4" stroke-linecap="round" />
+                  <path d="M48 12h7.5a2 2 0 0 1 2 2.2C56.7 22 53 27 45.5 28.5" fill="none" stroke="url(#mo-gold-dark)" stroke-width="4" stroke-linecap="round" />
+                  <path d="M15 8h34v14c0 10-7.6 17-17 17S15 32 15 22Z" fill="url(#mo-gold)" />
+                  <path d="M21 12h4v10c0 5 2 8.5 5 10.5-5.5-.5-9-5-9-10.5Z" fill="#fff" opacity="0.45" />
+                  <rect x="28" y="38" width="8" height="9" fill="url(#mo-gold-dark)" />
+                  <path d="M22 47h20l2 5H20Z" fill="url(#mo-gold)" />
+                  <rect x="17" y="52" width="30" height="6" rx="1.5" fill="#5b3a1a" />
+                  <rect x="25" y="54" width="14" height="2" rx="1" fill="#f6c33b" />
+                </svg>
+                <i class="mo-shine" />
+              </div>
+              <span class="mo-spark mo-spark--1" /><span class="mo-spark mo-spark--2" /><span class="mo-spark mo-spark--3" />
+              <span class="mo-spark mo-spark--4" /><span class="mo-spark mo-spark--5" /><span class="mo-spark mo-spark--6" />
+            </div>
+            ) : (
             <div class="order-confirm__badge" aria-hidden="true">
               <svg class="order-confirm__pinwheel" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                 <polygon points="50,50 50,0 100,0" fill="#ffe2a6" />
@@ -852,6 +943,7 @@ export default component$(() => {
               </svg>
               <svg class="order-confirm__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
             </div>
+            )}
             {/* As CM: the order number as the title ("Order #MN-12"), then one
                 sentence — every portal. */}
             <h2 class="order-confirm__title">
