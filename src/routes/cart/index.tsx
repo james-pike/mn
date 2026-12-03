@@ -431,14 +431,14 @@ export default component$(() => {
     cleanup(() => { ro.disconnect(); window.removeEventListener("resize", set); });
   });
 
-  // Electrical: clicking anywhere outside the order-success card closes it —
-  // the same as Home (back to the kit, with the now-empty cart).
+  // Every portal: clicking (or tapping) anywhere outside the order-success card
+  // closes it — the same as Home (back to the shop, with the now-empty cart).
   // A capture-phase window listener, because the modal stops click
   // propagation on its own (full-screen) dialog element.
   // eslint-disable-next-line qwik/no-use-visible-task
   useVisibleTask$(({ track, cleanup }) => {
     track(() => orderSubmitted.value);
-    if (!orderSubmitted.value || loginType.value !== "electrical") return;
+    if (!orderSubmitted.value) return;
     const onClick = (e: MouseEvent) => {
       const t = e.target as HTMLElement;
       if (!t.closest("dialog") || t.closest(".order-confirm")) return;

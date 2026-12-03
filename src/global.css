@@ -36507,3 +36507,29 @@ button, a, input, select, textarea, [role="button"] { -webkit-tap-highlight-colo
   html body .site-header .hamburger-btn:active,
   html body .site-header button[aria-label*="earch"]:active { background: rgba(0, 0, 0, 0.05) !important; border-radius: 4px; }
 }
+
+/* Milestone Awards success, combined: the MN diamond assembles (and gets its
+   check), then a gold trophy rises up BEHIND it and the diamond shrinks onto
+   the trophy's cup as its emblem (the check fades as it settles); then the
+   sparkle burst + shine. Replaces the side-by-side layout. */
+html body .mo-anim { width: 120px; height: 104px; }
+html body .mo-diamond { z-index: 2; animation: mo-to-emblem 0.5s cubic-bezier(0.5, 0, 0.2, 1) 0.95s both; }
+html body .mo-trophy { z-index: 1; width: 96px; height: 96px; margin: -48px 0 0 -48px; transform: translate(0, 22px) scale(0.3); animation: mo-trophy-rise 0.55s cubic-bezier(0.34, 1.5, 0.64, 1) 0.9s forwards; }
+html body .mo-trophy svg path[fill="#fff"] { display: none; }
+html body .mo-diamond__check { animation: mo-check-out 0.25s ease-in 1s forwards; }
+html body .mo-spark { left: 50%; }
+@keyframes mo-to-emblem { to { transform: translate(0, -15px) scale(0.42); } }
+@keyframes mo-trophy-rise { to { opacity: 1; transform: translate(0, 0) scale(1); } }
+@keyframes mo-check-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html body .mo-diamond, html body .mo-trophy, html body .mo-diamond__check { animation-duration: 0.01s !important; animation-delay: 0s !important; }
+}
+
+/* Add to Cart, phones + tablets (every portal): pressed / tapped colour the same
+   deeper blue as desktop (#375f79). The mobile rules used --ce-green-dark,
+   which this theme sets to a dull grey-blue (#4c626d). */
+@media (max-width: 1024px) {
+  html body .product-modal__add.btn--primary:hover,
+  html body .product-modal__add.btn--primary:active,
+  html body .product-modal__add.btn--primary:focus-visible { background: #375f79 !important; }
+}

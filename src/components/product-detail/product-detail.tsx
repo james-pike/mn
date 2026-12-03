@@ -317,7 +317,9 @@ const RelatedCard = component$<{
         ) : (
           <div class="product-card__color-size-row">
             {dots.length > 0 && (
-              <div class="product-card__colors">
+              /* Same as the catalog card: "--svc" = 3 dots on phones (CSS hides
+                 the 4th + 5th) with the "+" chip shown when there are more. */
+              <div class="product-card__colors product-card__colors--svc">
                 {dots.map((c) => (
                   <span
                     key={c}
@@ -349,9 +351,11 @@ const RelatedCard = component$<{
                     }}
                   />
                 ))}
-                {extra > 0 && (
+                {extra > 0 ? (
                   <span class="product-card__color-more" aria-label={`+${extra} more colours`}>{loginTypeCard.value === "gift" ? "+" : `+${extra}`}</span>
-                )}
+                ) : all.length > 3 ? (
+                  <span class={`product-card__color-more product-card__color-more--phone${all.length > 4 ? " product-card__color-more--tab" : ""}`} aria-label="More colours">+</span>
+                ) : null}
                 {(hoverColorName.value || singleName || pickedColorName.value) && (
                   <span ref={colorNameRef} class={`product-card__color-name${singleName ? "" : " product-card__color-name--overlay"}`}>{hoverColorName.value || singleName || pickedColorName.value}</span>
                 )}
