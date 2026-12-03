@@ -106,6 +106,7 @@ export const onPost: RequestHandler = async ({ request, env, json }) => {
     const staffAddresses = (env.get("ORDER_NOTIFY_TO") || env.get("VITE_ORDER_NOTIFY_TO") || "cs@safetyhouse.ca")
       .split(",").map((a) => a.trim()).filter(Boolean);
     const emailData: OrderEmailData = {
+      milestone: orderVendor === "modernniagara-gift",
       orderNumber: m.order_number || "",
       date: m.date || "",
       employee: {

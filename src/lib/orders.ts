@@ -47,6 +47,9 @@ export interface OrderEmailData {
     po?: string;
   };
   items: OrderItem[];
+  /** Milestone Awards (gift portal) order: "MILESTONE AWARDS" in the banner
+   *  (like the site footer) and a "Milestone Awards Order" subject. */
+  milestone?: boolean;
   /** Price-free email (Electrical portal): no per-line totals, subtotal, tax or total. */
   hidePrices?: boolean;
   subtotal: number;
@@ -124,12 +127,15 @@ export function buildOrderEmailHtml(o: OrderEmailData): string {
                   ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
                       <td style="vertical-align:middle;padding-right:12px"><img src="${o.logoUrl}" width="46" height="46" alt="Modern Niagara" style="display:block;width:46px;height:46px;border:0" /></td>
                       <td style="vertical-align:middle;font-family:sans-serif">
-                        <div style="color:#fff;font-size:15px;font-weight:700;letter-spacing:0.02em;line-height:1.15">MODERN NIAGARA</div>
+                        ${o.milestone
+                          ? `<div style="color:#fff;font-size:18px;font-weight:600;letter-spacing:0.04em;line-height:1.15">MILESTONE</div>
+                        <div style="color:#fff;font-size:18px;font-weight:600;letter-spacing:0.04em;line-height:1.15">AWARDS<img src="${(() => { try { return new URL(o.logoUrl || "").origin; } catch { return ""; } })()}/email/trophy-white.png" width="17" height="17" alt="" style="display:inline-block;width:17px;height:17px;border:0;margin-left:6px;vertical-align:-2px" /></div>`
+                          : `<div style="color:#fff;font-size:15px;font-weight:700;letter-spacing:0.02em;line-height:1.15">MODERN NIAGARA</div>
                         <div style="color:#fff;font-size:15px;font-weight:600;letter-spacing:0.02em;line-height:1.15">BUILDING SERVICES</div>
-                        <div style="color:#cfe0ec;font-size:15px;font-weight:500;letter-spacing:0.16em;line-height:1.15">APPAREL</div>
+                        <div style="color:#cfe0ec;font-size:15px;font-weight:500;letter-spacing:0.16em;line-height:1.15">APPAREL</div>`}
                       </td>
                     </tr></table>`
-                  : `<h1 style="color:#fff;margin:0;font-size:20px">Modern Niagara Building Services Apparel</h1>`}
+                  : `<h1 style="color:#fff;margin:0;font-size:20px">${o.milestone ? "Milestone Awards" : "Modern Niagara Building Services Apparel"}</h1>`}
               </td>
               ${o.orderNumber ? `<td align="right" style="vertical-align:middle;text-align:right;white-space:nowrap;padding-left:12px">
                 <p style="color:#ffffff;margin:0;font-size:19px;font-weight:700;letter-spacing:0.03em">Order #${esc(o.orderNumber)}</p>
@@ -207,7 +213,7 @@ export async function sendConfirmationEmail(cfg: SendEmailConfig, o: OrderEmailD
       from: cfg.from,
       to: toAddresses,
       ...(bccAddresses.length ? { bcc: bccAddresses } : {}),
-      subject: `${o.orderNumber ? `#${o.orderNumber} — ` : ""}MNBS Apparel Order — ${o.employee.name} — ${o.date}`,
+      subject: `${o.orderNumber ? `#${o.orderNumber} — ` : ""}${o.milestone ? "Milestone Awards Order" : "MNBS Apparel Order"} — ${o.employee.name} — ${o.date}`,
       html: buildOrderEmailHtml(o),
     }, cfg.dedupeKey ? { idempotencyKey: `order-confirmation/${cfg.dedupeKey}` } : undefined);
   } catch (err) {

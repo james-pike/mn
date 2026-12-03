@@ -37103,3 +37103,24 @@ html body .site-header.site-header--mn .logout-btn:focus-visible svg * { stroke:
 html body .site-header.site-header--mn .logout-btn:hover svg *,
 html body .site-header.site-header--mn .logout-btn:active svg *,
 html body .site-header.site-header--mn .logout-btn:focus-visible svg * { stroke: #ffffff !important; color: #ffffff !important; }
+
+/* Card-payment success page (/checkout/success), every portal but Electrical:
+   no outline / shadow of its own on the content area (it drew a darker box
+   that didn't line up with the header) — the page's single side line handles
+   the edges. Milestone Awards gets the order-success card. */
+html:has(.site-header--mn) body .checkout-result { box-shadow: none !important; border: 0 !important; }
+html body .checkout-result--gift { display: flex; align-items: flex-start; justify-content: center; }
+html body .checkout-result--gift .checkout-result__card.order-confirm {
+  background: #ffffff !important; border: 1px solid #e3e4e6 !important; border-radius: 2px !important;
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.22) !important; max-width: 400px !important; width: 100% !important;
+  padding: 2.4rem 2rem 2rem !important; text-align: center; display: flex; flex-direction: column; align-items: center;
+}
+html body .checkout-result--gift .order-confirm__title { font-size: 1.6rem !important; margin: 0 0 0.5rem !important; }
+html body .checkout-result__test { font-size: 0.85rem !important; color: #6b7280 !important; margin-top: 0.25rem !important; }
+/* The button: a solid site-blue button (it rendered washed out / grey). */
+html body .checkout-result .order-confirm__btn.btn.btn--primary {
+  background: #2e698e !important; color: #ffffff !important; border: 0 !important; opacity: 1 !important; filter: none !important;
+  border-radius: 2px !important; padding: 12px 34px !important; margin-top: 0.75rem !important; text-shadow: none !important;
+  box-shadow: 0 4px 14px -6px rgba(46, 105, 142, 0.5) !important;
+}
+html body .checkout-result .order-confirm__btn.btn.btn--primary:hover { background: #375f79 !important; }

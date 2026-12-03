@@ -3,10 +3,13 @@
  * successful Checkout. The webhook is what actually finalizes the order; this
  * page just confirms to the customer and clears their cart.
  */
-import { component$, useVisibleTask$ } from "@builder.io/qwik";
+import { component$, useVisibleTask$, useContext } from "@builder.io/qwik";
 import { routeLoader$, Link } from "@builder.io/qwik-city";
 import type { DocumentHead } from "@builder.io/qwik-city";
 import { retrieveCheckoutSession } from "../../../lib/stripe";
+import { LoginTypeContext } from "../../layout";
+import { LocaleContext } from "../../../i18n";
+import { MilestoneBadge } from "../../../components/milestone-badge/milestone-badge";
 
 export const useSession = routeLoader$(async ({ query, env }) => {
   const sessionId = query.get("session_id") || "";
@@ -46,6 +49,36 @@ export default component$(() => {
     } catch { /* ignore */ }
   });
 
+  const loginType = useContext(LoginTypeContext);
+  const locale = useContext(LocaleContext);
+  const fr = locale.value === "fr";
+  const testCard = "testCard" in session.value ? session.value.testCard : 0;
+  const testNote = testCard ? (
+    <p class="checkout-result__text checkout-result__test">
+      Test order (TEST-SELF): card payment of ${testCard.toFixed(2)} simulated — nothing was charged or saved.
+    </p>
+  ) : null;
+
+  // Milestone Awards: the same card as the order success window — diamond +
+  // sketched trophy, "Order Success!", the order # in the message, Home.
+  if (loginType.value === "gift") {
+    return (
+      <div class="checkout-result checkout-result--gift">
+        <div class="modal order-confirm order-confirm--gift checkout-result__card">
+          <MilestoneBadge />
+          <h1 class="order-confirm__title">{fr ? "Commande réussie !" : "Order Success!"}</h1>
+          <p class="order-confirm__text order-confirm__text--gift">
+            {fr ? "Votre récompense d’étape" : "Your Milestone Award"}
+            {session.value.orderNumber && <> <strong class="order-confirm__num">#{session.value.orderNumber}</strong></>}
+            {fr ? " est en traitement et vous recevrez un courriel de confirmation de commande." : " is processing and you will receive an order confirmation email."}
+          </p>
+          {testNote}
+          <a href="/" class="btn btn--primary order-confirm__btn">{fr ? "Accueil" : "Home"}</a>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div class="checkout-result">
       <div class="checkout-result__card">
@@ -58,12 +91,8 @@ export default component$(() => {
             ? `Order ${session.value.orderNumber} has been confirmed and sent for processing.`
             : "It has been confirmed and sent for processing."}
         </p>
-        {"testCard" in session.value && session.value.testCard ? (
-          <p class="checkout-result__text" style="font-size:0.9rem;color:#6b7280;">
-            Test order (TEST-SELF): card payment of ${session.value.testCard.toFixed(2)} simulated — nothing was charged or saved.
-          </p>
-        ) : null}
-        <Link href="/" class="btn btn--primary">Continue</Link>
+        {testNote}
+        <a href="/" class="btn btn--primary order-confirm__btn">Continue</a>
       </div>
     </div>
   );

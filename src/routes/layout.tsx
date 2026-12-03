@@ -310,7 +310,7 @@ export const useSubmitOrder = routeAction$(
         await sendConfirmationEmail(
           { apiKey, from: env.get("RESEND_FROM") || env.get("VITE_RESEND_FROM") || "MNBS <onboarding@resend.dev>", staffAddresses: [] },
           {
-            orderNumber: testNo, date, logoUrl: `${origin}/favicon-512.png`,
+            orderNumber: testNo, date, logoUrl: `${origin}/favicon-512.png`, milestone: true,
             employee: {
               name: employee.name, email: employee.email, phone: employee.phone, department: employee.department,
               provinceName: PROVINCE_NAMES[province] || province, provinceCode: province,
@@ -478,7 +478,7 @@ export const useSubmitOrder = routeAction$(
     // Build the confirmation-email payload once (used by the no-card path and
     // the dev simulated-card path).
     const buildEmailData = (): OrderEmailData => ({
-      orderNumber, date, logoUrl: emailLogoUrl,
+      orderNumber, date, logoUrl: emailLogoUrl, milestone: lt === "gift",
       employee: {
         name: employee.name, email: employee.email, phone: employee.phone,
         department: employee.department, provinceName, provinceCode: province,
