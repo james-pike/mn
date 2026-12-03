@@ -73,15 +73,28 @@ export function esc(s: string | undefined | null): string {
     .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
 }
 
+// Product names carry their colour as a suffix ("… T-Shirt - Navy"); the
+// Details column already shows the colour, so drop the suffix from the name.
+function nameWithoutColor(name: string, colorLabel: string): string {
+  const m = name.match(/^(.*\S)\s+[-–]\s+([^-–]+)$/);
+  if (!m || !colorLabel) return name;
+  // Loose match: the suffix and the colour label can differ slightly
+  // ("Dark Khaki" vs "Khaki", "Brown" vs "Carhartt Brown").
+  const suffix = m[2].trim().toLowerCase();
+  const label = colorLabel.trim().toLowerCase();
+  return suffix.includes(label) || label.includes(suffix) ? m[1] : name;
+}
+
 export function buildOrderEmailHtml(o: OrderEmailData): string {
-  const itemRows = o.items.map((i) =>
-    `<tr>
-      <td style="padding:6px 12px;border-bottom:1px solid #eee">${esc(i.name)}${i.code ? ` <span style="color:#999;font-size:12px">${esc(i.code)}</span>` : i.sku ? ` <span style="color:#999;font-size:12px">(${esc(i.sku)})</span>` : ""}${i.logoPosition ? `<br><span style="color:#999;font-size:12px">Logo: ${esc(i.logoPosition)}${i.logoStyle ? ` · ${esc(i.logoStyle)}` : ""}</span>` : ""}</td>
-      <td style="padding:6px 12px;border-bottom:1px solid #eee">${i.color ? esc(i.color.startsWith("#") ? colorName(i.color) : i.color) + " / " : ""}${esc(i.size)}</td>
+  const itemRows = o.items.map((i) => {
+    const colorLabelText = i.color ? (i.color.startsWith("#") ? colorName(i.color) : i.color) : "";
+    return `<tr>
+      <td style="padding:6px 12px;border-bottom:1px solid #eee">${esc(nameWithoutColor(i.name, colorLabelText))}${i.code ? ` <span style="color:#000;font-weight:600;font-size:14px">${esc(i.code)}</span>` : i.sku ? ` <span style="color:#000;font-weight:600;font-size:14px">(${esc(i.sku)})</span>` : ""}${i.logoPosition ? `<br><span style="color:#999;font-size:12px">Logo: ${esc(i.logoPosition)}${i.logoStyle ? ` · ${esc(i.logoStyle)}` : ""}</span>` : ""}</td>
+      <td style="padding:6px 12px;border-bottom:1px solid #eee">${colorLabelText ? esc(colorLabelText) + " / " : ""}${esc(i.size)}</td>
       <td style="padding:6px 12px;border-bottom:1px solid #eee;text-align:center">${i.quantity}</td>
       ${o.hidePrices ? "" : `<td style="padding:6px 12px;border-bottom:1px solid #eee;text-align:right">$${(((Number(i.price) || 0) * i.quantity)).toFixed(2)}</td>`}
-    </tr>`
-  ).join("");
+    </tr>`;
+  }).join("");
 
   // Payment split rows (gift card / card), shown only when relevant.
   const payRows: string[] = [];
