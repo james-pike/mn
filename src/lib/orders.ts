@@ -89,7 +89,7 @@ export function buildOrderEmailHtml(o: OrderEmailData): string {
   const itemRows = o.items.map((i) => {
     const colorLabelText = i.color ? (i.color.startsWith("#") ? colorName(i.color) : i.color) : "";
     return `<tr>
-      <td style="padding:6px 12px;border-bottom:1px solid #eee">${esc(nameWithoutColor(i.name, colorLabelText))}${i.code ? ` <span style="color:#000;font-weight:600;font-size:14px">${esc(i.code)}</span>` : i.sku ? ` <span style="color:#000;font-weight:600;font-size:14px">(${esc(i.sku)})</span>` : ""}${i.logoPosition ? `<br><span style="color:#999;font-size:12px">Logo: ${esc(i.logoPosition)}${i.logoStyle ? ` · ${esc(i.logoStyle)}` : ""}</span>` : ""}</td>
+      <td style="padding:6px 12px;border-bottom:1px solid #eee">${esc(nameWithoutColor(i.name, colorLabelText))}${i.code ? ` <span style="color:#000;font-weight:600;font-size:16px;white-space:nowrap">${esc(i.code)}</span>` : i.sku ? ` <span style="color:#000;font-weight:600;font-size:16px;white-space:nowrap">(${esc(i.sku)})</span>` : ""}${i.logoPosition ? `<br><span style="color:#999;font-size:12px">Logo: ${esc(i.logoPosition)}${i.logoStyle ? ` · ${esc(i.logoStyle)}` : ""}</span>` : ""}</td>
       <td style="padding:6px 12px;border-bottom:1px solid #eee">${colorLabelText ? esc(colorLabelText) + " / " : ""}${esc(i.size)}</td>
       <td style="padding:6px 12px;border-bottom:1px solid #eee;text-align:center">${i.quantity}</td>
       ${o.hidePrices ? "" : `<td style="padding:6px 12px;border-bottom:1px solid #eee;text-align:right">$${(((Number(i.price) || 0) * i.quantity)).toFixed(2)}</td>`}
