@@ -414,6 +414,48 @@ export default component$(() => {
 
   const isEmpty = cartHydrated.value && cart.items.length === 0;
 
+  // Desktop (every portal): when the checkout card's content is taller than the
+  // card (short or zoomed-in windows), shrink the card's contents just enough to
+  // fit — no scrolling. Uses CSS zoom on the card's children (the card keeps its
+  // own size/position); never below 55%. Re-fits on resize and whenever the
+  // content changes (gift card applied, errors shown, items added/removed).
+  // eslint-disable-next-line qwik/no-use-visible-task
+  useVisibleTask$(({ cleanup }) => {
+    let raf = 0;
+    const fit = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const dr = document.querySelector(".checkout-page .drawer.cart-drawer") as HTMLElement | null;
+        if (!dr) return;
+        const kids = [...dr.children] as HTMLElement[];
+        kids.forEach((k) => { k.style.removeProperty("zoom"); });
+        if (window.innerWidth < 1000 || dr.querySelector(":scope > .cart-drawer__empty")) return;
+        // Shrinking re-flows the text, so re-measure and tighten a few times.
+        let z = 1;
+        for (let i = 0; i < 8; i++) {
+          const avail = dr.clientHeight, need = dr.scrollHeight;
+          if (need <= avail + 1) break;
+          z = Math.max(0.55, Math.floor(z * (avail / need) * 1000) / 1000 - 0.004);
+          kids.forEach((k) => { k.style.setProperty("zoom", String(z)); });
+          if (z <= 0.55) break;
+        }
+      });
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    const watch = () => {
+      ro.disconnect();
+      const dr = document.querySelector(".checkout-page .drawer.cart-drawer");
+      if (dr) { ro.observe(dr); [...dr.children].forEach((k) => ro.observe(k)); }
+    };
+    watch();
+    const mo = new MutationObserver(() => { watch(); fit(); });
+    const root = document.querySelector(".checkout-page");
+    if (root) mo.observe(root, { childList: true, subtree: true });
+    window.addEventListener("resize", fit);
+    cleanup(() => { ro.disconnect(); mo.disconnect(); cancelAnimationFrame(raf); window.removeEventListener("resize", fit); });
+  });
+
   // Electrical, tablets + phones: the checkout starts exactly where the header
   // ends (the header height differs by device), so nothing hides under it.
   // eslint-disable-next-line qwik/no-use-visible-task
@@ -429,6 +471,23 @@ export default component$(() => {
     if (h) ro.observe(h);
     window.addEventListener("resize", set);
     cleanup(() => { ro.disconnect(); window.removeEventListener("resize", set); });
+  });
+
+  // Empty cart: clicking (or tapping) anywhere outside the "Your cart is empty"
+  // box goes back to the shop, like the old cart drawer's click-away. The header
+  // (its own buttons) is left alone.
+  // eslint-disable-next-line qwik/no-use-visible-task
+  useVisibleTask$(({ track, cleanup }) => {
+    const empty = track(() => cartHydrated.value && cart.items.length === 0);
+    track(() => orderSubmitted.value);
+    if (!empty || orderSubmitted.value) return;
+    const onClick = (e: MouseEvent) => {
+      const t = e.target as HTMLElement;
+      if (!t.closest(".checkout-page") || t.closest(".cart-drawer__empty") || t.closest(".site-header")) return;
+      nav("/");
+    };
+    window.addEventListener("click", onClick, true);
+    cleanup(() => window.removeEventListener("click", onClick, true));
   });
 
   // Every portal: clicking (or tapping) anywhere outside the order-success card
@@ -475,7 +534,7 @@ export default component$(() => {
         {isEmpty ? (
           <div class="cart-drawer__empty">
             <p>{t("cart.empty", locale.value)}</p>
-            <Link href="/" class="cart-drawer__back-link">{t(loginType.value === "electrical" ? "cart.backtokit" : "cart.backtoapparel", locale.value)}</Link>
+            <Link href="/" class="cart-drawer__back-link">{isGift ? (locale.value === "fr" ? "Retour aux récompenses" : "Back to Awards") : t(loginType.value === "electrical" ? "cart.backtokit" : "cart.backtoapparel", locale.value)}</Link>
           </div>
         ) : (
           <>
@@ -902,30 +961,28 @@ export default component$(() => {
                 </svg>
                 <svg class="mo-diamond__check" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
               </div>
-              <div class="mo-trophy">
-                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="mo-gold" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stop-color="#ffe58a" />
-                      <stop offset="0.45" stop-color="#f6c33b" />
-                      <stop offset="1" stop-color="#d99a12" />
-                    </linearGradient>
-                    <linearGradient id="mo-gold-dark" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#e2a91f" />
-                      <stop offset="1" stop-color="#b97d0b" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M16 12H8.5a2 2 0 0 0-2 2.2C7.3 22 11 27 18.5 28.5" fill="none" stroke="url(#mo-gold-dark)" stroke-width="4" stroke-linecap="round" />
-                  <path d="M48 12h7.5a2 2 0 0 1 2 2.2C56.7 22 53 27 45.5 28.5" fill="none" stroke="url(#mo-gold-dark)" stroke-width="4" stroke-linecap="round" />
-                  <path d="M15 8h34v14c0 10-7.6 17-17 17S15 32 15 22Z" fill="url(#mo-gold)" />
-                  <path d="M21 12h4v10c0 5 2 8.5 5 10.5-5.5-.5-9-5-9-10.5Z" fill="#fff" opacity="0.45" />
-                  <rect x="28" y="38" width="8" height="9" fill="url(#mo-gold-dark)" />
-                  <path d="M22 47h20l2 5H20Z" fill="url(#mo-gold)" />
-                  <rect x="17" y="52" width="30" height="6" rx="1.5" fill="#5b3a1a" />
-                  <rect x="25" y="54" width="14" height="2" rx="1" fill="#f6c33b" />
-                </svg>
-                <i class="mo-shine" />
-              </div>
+              {/* Hand-drawn trophy, sketched in white inside the diamond: a main
+                  pen line plus a lighter, slightly offset second pass. */}
+              <svg class="mo-sketch" viewBox="0 0 48 48" fill="none" stroke="url(#mo-sketch-silver)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <defs>
+                  <linearGradient id="mo-sketch-silver" x1="0" y1="0" x2="0.6" y2="1">
+                    <stop offset="0" stop-color="#ffffff" />
+                    <stop offset="0.45" stop-color="#dfe3e7" />
+                    <stop offset="1" stop-color="#a7aeb5" />
+                  </linearGradient>
+                </defs>
+                <g class="mo-sketch__main" stroke-width="2.4">
+                  <path pathLength="1" d="M14.5 9.2c6.2-.4 12.6-.5 19 .1-.2 6.4-.9 11.6-3.4 14.9-1.9 2.6-4.1 3.9-6.3 4-2.4-.1-4.6-1.4-6.5-4.1-2.3-3.3-2.9-8.6-2.8-14.9Z" />
+                  <path pathLength="1" d="M14.6 12.4c-3-.4-5.3.4-5.5 2.8-.2 3 2.6 5.6 6.8 6.4" />
+                  <path pathLength="1" d="M33.4 12.4c3-.3 5.2.5 5.4 2.9.1 3-2.7 5.5-6.9 6.3" />
+                  <path pathLength="1" d="M22 28.4c.1 2.4-.2 4.6-.7 6.3M26.1 28.3c-.1 2.5.2 4.7.8 6.4" />
+                  <path pathLength="1" d="M17.6 35.1c4.3-.5 8.6-.5 12.9.1M16.4 39.6c5.1-.4 10.1-.3 15.2.2" />
+                </g>
+                <g class="mo-sketch__ghost" stroke-width="1.1" opacity="0.55">
+                  <path pathLength="1" d="M15.3 9.9c5.9-.2 11.7-.2 17.6.3-.4 5.6-1.2 10.4-3.7 13.4" />
+                  <path pathLength="1" d="M17.1 40.3c4.6.2 9.2.2 13.8-.3" />
+                </g>
+              </svg>
               <span class="mo-spark mo-spark--1" /><span class="mo-spark mo-spark--2" /><span class="mo-spark mo-spark--3" />
               <span class="mo-spark mo-spark--4" /><span class="mo-spark mo-spark--5" /><span class="mo-spark mo-spark--6" />
             </div>
@@ -946,10 +1003,26 @@ export default component$(() => {
             )}
             {/* As CM: the order number as the title ("Order #MN-12"), then one
                 sentence — every portal. */}
-            <h2 class="order-confirm__title">
-              {orderNum.value ? `${locale.value === "fr" ? "Commande" : "Order"} #${orderNum.value}` : t("order.title.electrical", locale.value)}
-            </h2>
-            <p class="order-confirm__text">{t("order.text.electrical", locale.value)}</p>
+            {isGift ? (
+              <>
+                <h2 class="order-confirm__title">{locale.value === "fr" ? "Commande réussie !" : "Order Success!"}</h2>
+                {/* The order number sits in the sentence, right after "Your Milestone Award". */}
+                <p class="order-confirm__text order-confirm__text--gift">
+                  {locale.value === "fr" ? "Votre récompense d’étape" : "Your Milestone Award"}
+                  {orderNum.value && <> <strong class="order-confirm__num">#{orderNum.value}</strong></>}
+                  {locale.value === "fr"
+                    ? " est en traitement et vous recevrez un courriel de confirmation de commande."
+                    : " is processing and you will receive an order confirmation email."}
+                </p>
+              </>
+            ) : (
+              <>
+                <h2 class="order-confirm__title">
+                  {orderNum.value ? `${locale.value === "fr" ? "Commande" : "Order"} #${orderNum.value}` : t("order.title.electrical", locale.value)}
+                </h2>
+                <p class="order-confirm__text">{t("order.text.electrical", locale.value)}</p>
+              </>
+            )}
             {/* Plain <a> (full page load) so the app re-mounts and every signal
                 (cart, this modal flag) resets cleanly. */}
             <a href="/" class="btn btn--primary order-confirm__btn">{t("order.continue", locale.value)}</a>

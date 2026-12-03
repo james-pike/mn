@@ -1064,6 +1064,50 @@ export default component$(() => {
   });
 
 
+  // Milestone Awards, desktop: ONE pair of 1px side lines for the whole page
+  // column (header, bars, content, cart card, footer). Drawn by a single fixed
+  // layer (html::after in global.css) positioned from the header box's real
+  // edges, so the line is identical at every zoom level — instead of each piece
+  // drawing its own edge (they overlapped / rounded differently at some zooms).
+  // eslint-disable-next-line qwik/no-use-visible-task
+  useVisibleTask$(({ cleanup }) => {
+    const root = document.documentElement;
+    const set = () => {
+      const h = document.querySelector(".site-header--gift .site-header__inner") as HTMLElement | null;
+      if (!h || window.innerWidth < 1025) { root.style.removeProperty("--mn-frame-l"); root.style.removeProperty("--mn-frame-w"); return; }
+      const r = h.getBoundingClientRect();
+      root.style.setProperty("--mn-frame-l", `${r.left}px`);
+      root.style.setProperty("--mn-frame-w", `${r.width}px`);
+      // Height: down to the end of the page's content (footer, or the cart card
+      // when the footer is hidden) — not past it into empty space.
+      let bottom = r.bottom + window.scrollY;
+      let lastIsFooter = false;
+      for (const sel of [".site-footer", ".checkout-page .drawer.cart-drawer", ".home-catalog__inner"]) {
+        const e = document.querySelector(sel) as HTMLElement | null;
+        if (!e || getComputedStyle(e).visibility === "hidden") continue;
+        const b = e.getBoundingClientRect();
+        if (b.height <= 0) continue;
+        const end = b.bottom + (getComputedStyle(e).position === "fixed" ? 0 : window.scrollY);
+        // whichever piece reaches lowest ends the page
+        if (end > bottom + 0.5) { bottom = end; lastIsFooter = sel === ".site-footer"; }
+        else if (sel === ".site-footer" && Math.abs(end - bottom) <= 0.5) lastIsFooter = true;
+      }
+      root.style.setProperty("--mn-frame-h", `${Math.round(bottom)}px`);
+      // The footer closes the page itself (its colour strip); anything else (the
+      // cart card) gets the frame's bottom line so the edge wraps around.
+      root.classList.toggle("mn-frame-closed", !lastIsFooter);
+    };
+    set();
+    const ro = new ResizeObserver(set);
+    const h = document.querySelector(".site-header");
+    if (h) ro.observe(h);
+    ro.observe(document.body);
+    // Page content changes (route changes, cart card resizing) move the bottom.
+    const mo = new MutationObserver(() => requestAnimationFrame(set));
+    mo.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("resize", set);
+    cleanup(() => { ro.disconnect(); mo.disconnect(); window.removeEventListener("resize", set); });
+  }, { strategy: "document-ready" });
   // Listen for open-cart events from child pages
   // eslint-disable-next-line qwik/no-use-visible-task
   useVisibleTask$(({ cleanup }) => {
@@ -1861,8 +1905,10 @@ export default component$(() => {
                 (Home / language / logout move to the bottom, via CSS order). */}
             {loginType.value === "gift" && (
               <div class="nav-drawer__gift-banner">
-                <span class="nav-drawer__gift-banner-title">{locale.value === "fr" ? "Récompenses d’étape" : "Milestone Awards"}</span>
-                <svg class="nav-drawer__gift-banner-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                {/* The banner is the Home link; FR and Logout sit on its right. */}
+                <Link href="/" class="nav-drawer__gift-banner-home" onClick$={() => { menuOpen.value = false; requestAnimationFrame(() => window.scrollTo(0, 0)); }}>
+                  <span class="nav-drawer__gift-banner-title">{locale.value === "fr" ? "Récompenses d’étape" : "Milestone Awards"}</span>
+                  <svg class="nav-drawer__gift-banner-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
                   <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
                   <path d="M4 22h16" />
@@ -1870,6 +1916,16 @@ export default component$(() => {
                   <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
                   <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
                 </svg>
+                </Link>
+                <button type="button" class="nav-drawer__gift-banner-btn" onClick$={toggleLocale} aria-label="Toggle language">
+                  <span>{locale.value === "en" ? "FR" : "EN"}</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </button>
+                <form method="post" action="/logout/" class="nav-drawer__gift-banner-form">
+                  <button type="submit" class="nav-drawer__gift-banner-btn" aria-label={t("login.logout", locale.value)} title={t("login.logout", locale.value)}>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                  </button>
+                </form>
               </div>
             )}
             <div class="nav-drawer__header">

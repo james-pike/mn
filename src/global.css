@@ -36533,3 +36533,359 @@ html body .mo-spark { left: 50%; }
   html body .product-modal__add.btn--primary:active,
   html body .product-modal__add.btn--primary:focus-visible { background: #375f79 !important; }
 }
+
+/* Milestone Awards product page, phones + tablets: the brand tab from the
+   product cards carries over — on the photo's bottom-left, the info area's
+   grey so it rises out of it, with the brand dropped from the title below.
+   Nike shows its swoosh before the name. Desktop keeps the full title. */
+.pdp-brand-chip, .pdp-name--short { display: none; }
+@media (max-width: 999px) {
+  html:has(.site-header--gift) .pdp-brand-chip {
+    position: absolute; left: 0; bottom: 0; z-index: 3; pointer-events: none; /* flush to the photo's left edge */
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 13px 4px 12px; border-radius: 0 3px 0 0;
+    background: #e9e9e8;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+    color: #4b5057; line-height: 1.3;
+  }
+  html:has(.site-header--gift) .pdp-brand-chip { border-radius: 3px 3px 0 0; min-height: 30px; box-sizing: border-box; padding-top: 5px; padding-bottom: 4px; }
+  html:has(.site-header--gift) .pdp-brand-chip__logo { display: block; flex: none; object-fit: contain; }
+  html:has(.site-header--gift) .pdp-brand-chip--columbia, html:has(.site-header--gift) .pdp-brand-chip--adidas,
+  html:has(.site-header--gift) .pdp-brand-chip--tnf, html:has(.site-header--gift) .pdp-brand-chip--herschel { padding-left: 11px; padding-right: 11px; }
+  html:has(.site-header--gift) .pdp-name--full { display: none; }
+  html:has(.site-header--gift) .pdp-name--short { display: inline; }
+}
+
+/* Milestone Awards product page tab: runs to the photo's left edge (no white
+   strip beside it); its logo/name stay where they were (8px more padding),
+   square on the left, rounded top-right. */
+@media (max-width: 999px) {
+  html:has(.site-header--gift) .pdp-brand-chip { border-radius: 0 3px 0 0 !important; padding-left: 13px !important; }
+  html:has(.site-header--gift) .pdp-brand-chip--columbia, html:has(.site-header--gift) .pdp-brand-chip--adidas,
+  html:has(.site-header--gift) .pdp-brand-chip--tnf, html:has(.site-header--gift) .pdp-brand-chip--herschel { padding-left: 12px !important; }
+}
+
+/* Milestone Awards product page, phones + tablets: the info area (and the brand
+   tab rising out of it) in the header's lighter #f2f2f2 (was #e9e9e8, a step
+   darker since the header was lightened). The breadcrumb bar under the header
+   takes the band shade (#e6e7e9) like the home tabs, so it doesn't merge in. */
+@media (max-width: 999px) {
+  html:has(.site-header--gift) body:not(#cm) .product-modal__details { background: #f2f2f2 !important; padding-top: 12px !important; }
+  html:has(.site-header--gift) body:not(#cm) .pdp-brand-chip { background: #f2f2f2 !important; }
+  html:has(.site-header--gift) body:not(#cm) .pdp-breadcrumb { background: #e6e7e9 !important; }
+}
+
+/* =====================================================================
+   Milestone Awards product page, phones + tablets — design pass.
+   Title / price / options lead; description reads as one quiet column;
+   Quantity sits right under Colour; sections share the 17px left edge.
+   ===================================================================== */
+@media (max-width: 999px) {
+  /* Material: a quiet spec line under the price. */
+  html:has(.site-header--gift) body:not(#cm) .product-modal__material { font-size: 0.86rem !important; color: #5b6168 !important; line-height: 1.45 !important; margin-top: 2px !important; }
+  html:has(.site-header--gift) body:not(#cm) .product-modal__material strong,
+  html:has(.site-header--gift) body:not(#cm) .product-modal__material b { color: #3d4248 !important; }
+  /* Description: one column, quieter, tighter bullets; a divider before the options. */
+  html:has(.site-header--gift) body:not(#cm) .product-modal__details-list {
+    column-count: 1 !important; columns: auto 1 !important; display: block !important;
+    font-size: 0.9rem !important; color: #3d4248 !important; line-height: 1.45 !important;
+    margin: 10px 0 0 !important; padding: 0 0 16px 18px !important;
+    border-bottom: 1px solid #e0e1e3 !important;
+  }
+  html:has(.site-header--gift) body:not(#cm) .product-modal__details-list li { margin: 0 0 3px !important; break-inside: avoid; }
+  html:has(.site-header--gift) body:not(#cm) .product-modal__details-list li::marker { color: #9aa0a6; }
+  html:has(.site-header--gift) body:not(#cm) .product-modal__details-list + .product-modal__field { margin-top: 16px !important; }
+  /* Colour, then Quantity right under it (was pinned to the far right). */
+  html:has(.site-header--gift) body:not(#cm) .product-modal__color-qty-row { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 14px !important; }
+  html:has(.site-header--gift) body:not(#cm) .product-modal__color-qty-row > .product-modal__field { width: 100% !important; margin: 0 !important; }
+  html:has(.site-header--gift) body:not(#cm) .product-modal__color-qty-row > .product-modal__qty-group { width: auto !important; align-self: flex-start !important; }
+  /* "More …" section: heading on the page's 17px edge, room above. */
+  /* "More …": its own band in the tabs' shade (#e6e7e9), the lighter cards on
+     it, 14px in from both edges (the cards used to touch the screen edge with
+     an empty white area beside them). */
+  html:has(.site-header--gift) body:not(#cm) .related-items { background: #e6e7e9 !important; padding: 0 0 22px !important; margin-top: 0 !important; }
+  /* The band runs down to the footer (no white page below it). */
+  html:has(.site-header--gift) body:not(#cm):has(.product-detail) .apparel-page,
+  html:has(.site-header--gift) body:not(#cm):has(.product-detail) .home-catalog__pdp-main { background: #e6e7e9 !important; }
+  /* Room for the price beside the card title's first line (the grid cards
+     measure it; carousel cards get a fixed allowance). */
+  html:has(.site-header--gift) body:not(#cm) .related-carousel .product-card { --pw: 44px; }
+  html:has(.site-header--gift) body:not(#cm) .related-items__title { padding: 18px 14px 10px !important; margin: 0 !important; font-size: 1.05rem !important; }
+  html:has(.site-header--gift) body:not(#cm) .related-carousel { padding: 0 14px !important; box-sizing: border-box !important; }
+}
+
+/* Phones + tablets: the coloured strip along the bottom of the footer 3px, as
+   on desktop (was 6px on phones, ~5px on tablets with an extra shadow). */
+@media (max-width: 999px) {
+  html body .site-footer::after { height: 3px !important; }
+  html body .site-footer { box-shadow: none !important; }
+}
+
+/* Milestone Awards success, v3: smaller, and the trophy is a hand-drawn white
+   line sketch that draws itself INSIDE the diamond (the diamond keeps its
+   size). Beats: diamond assembles + check (0–0.9s) -> check fades, the sketch
+   draws in stroke by stroke (1.0–1.9s) -> sparkles around the diamond. */
+html body .mo-anim { width: 92px; height: 92px; }
+html body .mo-diamond { width: 92px; height: 92px; margin: -46px 0 0 -46px; animation: none !important; transform: none !important; }
+html body .mo-diamond__check { animation: mo-check-out 0.25s ease-in 0.95s forwards !important; }
+html body .mo-sketch { position: absolute; top: 50%; left: 50%; width: 50px; height: 50px; margin: -26px 0 0 -25px; z-index: 3; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); overflow: visible; }
+html body .mo-sketch path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+html body .mo-sketch__main path:nth-child(1) { animation: mo-ink 0.45s ease-out 1.05s forwards; }
+html body .mo-sketch__main path:nth-child(2) { animation: mo-ink 0.2s ease-out 1.42s forwards; }
+html body .mo-sketch__main path:nth-child(3) { animation: mo-ink 0.2s ease-out 1.52s forwards; }
+html body .mo-sketch__main path:nth-child(4) { animation: mo-ink 0.18s ease-out 1.64s forwards; }
+html body .mo-sketch__main path:nth-child(5) { animation: mo-ink 0.24s ease-out 1.74s forwards; }
+html body .mo-sketch__ghost path:nth-child(1) { animation: mo-ink 0.35s ease-out 1.25s forwards; }
+html body .mo-sketch__ghost path:nth-child(2) { animation: mo-ink 0.2s ease-out 1.9s forwards; }
+html body .mo-spark { left: 50%; top: 50%; animation-delay: 2s !important; }
+@keyframes mo-ink { 0% { opacity: 1; stroke-dashoffset: 1; } 100% { opacity: 1; stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html body .mo-sketch path { animation-duration: 0.01s !important; animation-delay: 0s !important; }
+}
+
+/* Sketched trophy: a bit larger (50px) and a heavier pen (2.4 -> 3.1, ghost 1.1 -> 1.5). */
+html body .mo-sketch__main { stroke-width: 3.1px; }
+html body .mo-sketch__ghost { stroke-width: 1.5px; }
+
+/* Milestone Awards, phones + tablets: the First / Last Name fields are hidden
+   when the gift card filled them in (read-only) — the name already shows by the
+   card balance. A card without a name still shows the fields to type into. */
+@media (max-width: 999px) {
+  html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(> input.checkout-modal__input--locked) { display: none !important; }
+}
+
+/* Sketched trophy v2: gold ink (with a soft dark edge so it reads on every
+   triangle colour), larger + heavier, and it draws in right after the diamond
+   assembles — no check beat in between. */
+html body .mo-diamond__check { display: none !important; }
+html body .mo-sketch { width: 56px; height: 56px; margin: -29px 0 0 -28px; filter: drop-shadow(0 0 0.8px rgba(70, 45, 0, 0.9)) drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); }
+html body .mo-sketch__main { stroke-width: 3.6px; }
+html body .mo-sketch__ghost { stroke-width: 1.7px; opacity: 0.7; }
+html body .mo-sketch__main path:nth-child(1) { animation: mo-ink 0.42s ease-out 0.55s forwards; }
+html body .mo-sketch__main path:nth-child(2) { animation: mo-ink 0.18s ease-out 0.9s forwards; }
+html body .mo-sketch__main path:nth-child(3) { animation: mo-ink 0.18s ease-out 1s forwards; }
+html body .mo-sketch__main path:nth-child(4) { animation: mo-ink 0.16s ease-out 1.1s forwards; }
+html body .mo-sketch__main path:nth-child(5) { animation: mo-ink 0.22s ease-out 1.18s forwards; }
+html body .mo-sketch__ghost path:nth-child(1) { animation: mo-ink 0.3s ease-out 0.75s forwards; }
+html body .mo-sketch__ghost path:nth-child(2) { animation: mo-ink 0.18s ease-out 1.32s forwards; }
+html body .mo-spark { animation-delay: 1.4s !important; }
+
+/* Milestone Awards success window: squarer still (2px corners on the card and
+   the Home button, including the button's outer ring). */
+html body .order-confirm.order-confirm--gift { border-radius: 2px !important; }
+html body .order-confirm.order-confirm--gift .order-confirm__btn,
+html body .order-confirm.order-confirm--gift .order-confirm__btn::before,
+html body .order-confirm.order-confirm--gift .order-confirm__btn::after { border-radius: 2px !important; }
+html body .order-confirm.order-confirm--gift .order-confirm__btn:focus-visible { outline-offset: 2px; }
+
+/* Success window, touch screens: no focus ring on Home (the window focuses it on
+   open, which drew a rounded double border round the button on phones).
+   Keyboard users on desktop keep the outline. */
+@media (hover: none) {
+  html body .order-confirm .order-confirm__btn:focus { outline: none !important; }
+}
+
+/* Phone menu: the MILESTONE AWARDS banner's colour wash muted (~40% softer). */
+@media (max-width: 999px) {
+  html:has(.site-header--gift) .nav-drawer__gift-banner {
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0) 55%),
+      repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0 1px, rgba(255, 255, 255, 0) 1px 5px),
+      linear-gradient(100deg,
+        rgba(49, 117, 156, 0.15) 0%, rgba(70, 137, 179, 0.13) 16%, rgba(127, 162, 68, 0.13) 34%,
+        rgba(158, 192, 105, 0.12) 48%, rgba(230, 190, 90, 0.14) 62%, rgba(240, 205, 140, 0.13) 74%,
+        rgba(190, 70, 85, 0.10) 88%, rgba(174, 31, 42, 0.11) 100%) !important;
+  }
+}
+
+/* Sketched trophy v3: silver ink, and it draws in fast — starts as the diamond
+   finishes (0.4s) and is done by ~0.8s. */
+html body .mo-sketch { filter: drop-shadow(0 0 0.8px rgba(30, 36, 44, 0.85)) drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); }
+html body .mo-sketch__main path:nth-child(1) { animation: mo-ink 0.2s ease-out 0.4s forwards !important; }
+html body .mo-sketch__main path:nth-child(2) { animation: mo-ink 0.1s ease-out 0.55s forwards !important; }
+html body .mo-sketch__main path:nth-child(3) { animation: mo-ink 0.1s ease-out 0.6s forwards !important; }
+html body .mo-sketch__main path:nth-child(4) { animation: mo-ink 0.09s ease-out 0.66s forwards !important; }
+html body .mo-sketch__main path:nth-child(5) { animation: mo-ink 0.12s ease-out 0.7s forwards !important; }
+html body .mo-sketch__ghost path:nth-child(1) { animation: mo-ink 0.16s ease-out 0.5s forwards !important; }
+html body .mo-sketch__ghost path:nth-child(2) { animation: mo-ink 0.1s ease-out 0.78s forwards !important; }
+html body .mo-spark { animation-delay: 0.85s !important; }
+/* Milestone Awards success: "Order Success!" title, then the order number as a
+   larger subtitle line, then the message. Home button narrower. */
+html body .order-confirm--gift .order-confirm__order-line { margin: 2px 0 8px; font-size: 1.2rem; font-weight: 600; color: #2e698e; letter-spacing: 0.01em; }
+html body .order-confirm--gift .order-confirm__btn { padding-left: 34px !important; padding-right: 34px !important; min-width: 0 !important; width: auto !important; }
+
+/* Milestone Awards empty cart: no white frame around the box (it now runs edge
+   to edge under the header in the site grey), and less padding inside. */
+html body .checkout-page--gift .drawer.cart-drawer:has(> .cart-drawer__empty) { padding: 0 !important; margin: 0 !important; background: #f2f2f2 !important; box-shadow: none !important; border: 0 !important; }
+html body .checkout-page--gift .cart-drawer__empty { margin: 0 !important; padding: 30px 20px 32px !important; background: #f2f2f2 !important; border-radius: 0 !important; box-shadow: none !important; }
+html body .checkout-page--gift .cart-drawer__empty p { margin: 0 0 10px !important; }
+html body .checkout-page--gift .cart-drawer__empty { border-top: 1px solid #e0e1e3 !important; }
+
+/* Milestone Awards phone menu, one bar: the banner is the Home link, with FR and
+   Logout on its right; the separate Home / FR / Logout bar is gone. Title back
+   to 0.06em tracking. */
+@media (max-width: 999px) {
+  html:has(.site-header--gift) .nav-drawer:has(.nav-drawer__gift-banner) > .nav-drawer__header { display: none !important; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner { gap: 4px !important; padding-right: 8px !important; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-home { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; text-decoration: none; color: inherit; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-title { letter-spacing: 0.06em !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-form { margin: 0; display: flex; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-btn {
+    display: inline-flex; align-items: center; gap: 5px; flex: none;
+    height: 32px; padding: 0 8px; border: 0; border-radius: 3px; background: none; cursor: pointer;
+    font: inherit; font-size: 0.92rem; font-weight: 600; letter-spacing: 0.04em; color: rgb(43, 47, 52);
+  }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-btn:active { background: rgba(0, 0, 0, 0.06); }
+}
+/* Sketched trophy: a bit larger again (56 -> 64px). */
+html body .mo-sketch { width: 64px !important; height: 64px !important; margin: -33px 0 0 -32px !important; }
+/* Success v4: the message a size up with the order # inline (blue, bold);
+   trophy back down a touch (58px) and drawn in quicker (0.3s -> ~0.62s). */
+html body .order-confirm--gift .order-confirm__text--gift { font-size: 1.12rem !important; line-height: 1.5 !important; }
+html body .order-confirm--gift .order-confirm__num { color: #2e698e; font-weight: 700; white-space: nowrap; }
+html body .mo-sketch { width: 58px !important; height: 58px !important; margin: -30px 0 0 -29px !important; }
+html body .mo-sketch__main path:nth-child(1) { animation: mo-ink 0.15s ease-out 0.3s forwards !important; }
+html body .mo-sketch__main path:nth-child(2) { animation: mo-ink 0.08s ease-out 0.42s forwards !important; }
+html body .mo-sketch__main path:nth-child(3) { animation: mo-ink 0.08s ease-out 0.46s forwards !important; }
+html body .mo-sketch__main path:nth-child(4) { animation: mo-ink 0.07s ease-out 0.51s forwards !important; }
+html body .mo-sketch__main path:nth-child(5) { animation: mo-ink 0.09s ease-out 0.54s forwards !important; }
+html body .mo-sketch__ghost path:nth-child(1) { animation: mo-ink 0.12s ease-out 0.38s forwards !important; }
+html body .mo-sketch__ghost path:nth-child(2) { animation: mo-ink 0.08s ease-out 0.6s forwards !important; }
+html body .mo-spark { animation-delay: 0.65s !important; }
+
+/* Desktop sidebar MILESTONE AWARDS banner: the colour wash muted to match the
+   phone menu (~40% softer). */
+@media (min-width: 1000px) {
+  html:has(.site-header--gift) .home-catalog__filters .home-catalog__catnav-head {
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0) 55%),
+      repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0 1px, rgba(255, 255, 255, 0) 1px 5px),
+      linear-gradient(100deg,
+        rgba(49, 117, 156, 0.15) 0%, rgba(70, 137, 179, 0.13) 16%, rgba(127, 162, 68, 0.13) 34%,
+        rgba(158, 192, 105, 0.12) 48%, rgba(230, 190, 90, 0.14) 62%, rgba(240, 205, 140, 0.13) 74%,
+        rgba(190, 70, 85, 0.10) 88%, rgba(174, 31, 42, 0.11) 100%) !important;
+  }
+}
+
+/* Milestone Awards, desktop: header without the side borders (its 1px outline
+   drew thin lines down the left/right edges) — a bottom edge + soft shadow only. */
+@media (min-width: 1000px) {
+  html:has(.site-header--gift) body .site-header.site-header--gift .site-header__inner {
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1), 0 6px 12px -8px rgba(0, 0, 0, 0.12) !important;
+  }
+  /* Empty cart: attached right under the header, the header's width, with the
+     thin divider line between them and no side borders. */
+  html body .checkout-page--gift .cart-drawer__empty { padding: 34px 28px 36px !important; border-left: 0 !important; border-right: 0 !important; box-shadow: none !important; }
+  html body .checkout-page--gift .cart-drawer__empty p { font-size: 1.05rem !important; color: #2b2f34 !important; }
+}
+@media (min-width: 1000px) {
+  /* Empty cart page has no content, so the footer sat right under the header
+     (and showed through around the box). */
+  html:has(.site-header--gift) body:has(.cart-drawer__empty) .site-footer { visibility: hidden !important; }
+}
+@media (min-width: 1000px) {
+  /* The header overlaps the box's top 3px — start the box at the header's edge so the divider shows. */
+  html body .checkout-page--gift .drawer.cart-drawer:has(> .cart-drawer__empty) { margin-top: 3px !important; }
+}
+
+/* Cart / checkout, desktop: when the card's content is taller than the space
+   (zoomed in, short windows), scroll inside the card instead of clipping it —
+   the card has a max-height but its overflow was visible, so Place Order could
+   end up off-screen with no way to reach it. Every portal. */
+@media (min-width: 1000px) {
+  /* Safety net only: the card's contents are scaled to fit (see the cart route),
+     so this scrolls only if even the 62% floor can't fit. */
+  html body .checkout-page .drawer.cart-drawer { overflow-y: auto !important; overscroll-behavior: contain; scrollbar-width: thin; }
+}
+
+/* Milestone Awards: the First / Last Name fields hidden on desktop too when the
+   gift card filled them in (read-only) — the name shows by the card balance. */
+html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(> input.checkout-modal__input--locked) { display: none !important; }
+html body .checkout-page--gift .checkout-modal__form .checkout-modal__row:not(:has(.checkout-modal__field:not(:has(> input.checkout-modal__input--locked)))) { display: none !important; }
+
+/* Milestone Awards, desktop: one consistent, light 1px edge — the header has the
+   same thin outline as the product column it lines up with (the header had no
+   side edges, then the column's darker line appeared beside it on scroll). */
+@media (min-width: 1000px) {
+  html:has(.site-header--gift) body .site-header.site-header--gift .site-header__inner {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 6px 12px -8px rgba(0, 0, 0, 0.12) !important;
+  }
+  html:has(.site-header--gift) body .home-catalog__inner { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08) !important; }
+}
+
+/* Desktop, every portal: the header box centred like the content under it. Its
+   width is capped (--site-max) but two older rules forced its side margins to 0,
+   so between ~1500 and ~1600px wide it sat flush left while the product column
+   and cart card were centred. */
+@media (min-width: 1025px) {
+  html body .site-header .site-header__inner { margin-left: auto !important; margin-right: auto !important; }
+}
+
+/* =====================================================================
+   Milestone Awards, desktop: one consistent side edge on every stacked piece
+   (header, product area / sidebar column, cart card, footer). Each draws ONLY
+   a 1px hairline on its left and right (same 9% shade), so the pieces stack
+   into one continuous edge with no overlapping rings; one hairline under the
+   header and one above the footer; no drop shadows.
+   ===================================================================== */
+@media (min-width: 1025px) {
+  html:has(.site-header--gift) body .site-header.site-header--gift .site-header__inner {
+    box-shadow: -1px 0 0 0 rgba(0, 0, 0, 0.09), 1px 0 0 0 rgba(0, 0, 0, 0.09), 0 1px 0 0 rgba(0, 0, 0, 0.09) !important;
+  }
+  html:has(.site-header--gift) body .home-catalog__inner,
+  html:has(.site-header--gift) body .checkout-page .drawer.cart-drawer {
+    box-shadow: -1px 0 0 0 rgba(0, 0, 0, 0.09), 1px 0 0 0 rgba(0, 0, 0, 0.09) !important;
+  }
+  html:has(.site-header--gift) body .site-footer {
+    box-shadow: -1px 0 0 0 rgba(0, 0, 0, 0.09), 1px 0 0 0 rgba(0, 0, 0, 0.09), 0 -1px 0 0 rgba(0, 0, 0, 0.09) !important;
+  }
+}
+/* Milestone Awards, desktop: "← Back to Awards" (cart bar + empty cart link) a size larger. */
+@media (min-width: 1000px) {
+  html:has(.site-header--gift) body .checkout-page .cart-drawer__back-btn { font-size: 1rem !important; }
+  html:has(.site-header--gift) body .checkout-page .cart-drawer__back-btn svg { width: 17px !important; height: 17px !important; }
+  html:has(.site-header--gift) body .checkout-page .cart-drawer__back-link { font-size: 1.05rem !important; }
+}
+
+/* =====================================================================
+   Milestone Awards, desktop: the column's side lines drawn ONCE — a fixed,
+   full-height 1px line on each side of the page column (position from the
+   header's real edges, set by the layout). The stacked pieces draw no side
+   edges of their own any more (only the hairline under the header and the one
+   above the footer), so nothing doubles up or mis-rounds at any zoom level.
+   ===================================================================== */
+@media (min-width: 1025px) {
+  html:has(.site-header--gift)::after {
+    /* Absolute on the page (scrolls with it), from the top down to the end of
+       the content; one solid grey so it reads the same over light and darker bars. */
+    content: ""; position: absolute; top: 0; height: var(--mn-frame-h, 0px); z-index: 10050; pointer-events: none;
+    left: var(--mn-frame-l, -10px); width: var(--mn-frame-w, 0px); box-sizing: border-box;
+    border-left: 1px solid #dadbdd; border-right: 1px solid #dadbdd;
+  }
+  html:has(.site-header--gift) body .site-header.site-header--gift .site-header__inner { box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.09) !important; }
+  html:has(.site-header--gift) body .home-catalog__inner,
+  html:has(.site-header--gift) body .checkout-page .drawer.cart-drawer { box-shadow: none !important; }
+  html:has(.site-header--gift) body .site-footer { box-shadow: 0 -1px 0 0 rgba(0, 0, 0, 0.09) !important; }
+}
+
+/* Milestone Awards header: the logout button the header's own colour (it had a
+   5% grey tint, matching the bar below), and on hover / press / keyboard focus
+   it lights up in the MN logo's two reds, split diagonally, white icon — as on
+   the Electrical FR kit. */
+html body .site-header.site-header--gift .logout-btn,
+html body .site-header.site-header--gift .logout-form { background: #f2f2f2 !important; }
+html body .site-header.site-header--gift .logout-btn:hover,
+html body .site-header.site-header--gift .logout-btn:active,
+html body .site-header.site-header--gift .logout-btn:focus-visible {
+  background: linear-gradient(135deg, #d43950 0 50%, #ae1f2a 50% 100%) !important;
+  color: #ffffff !important;
+}
+html body .site-header.site-header--gift .logout-btn:hover svg,
+html body .site-header.site-header--gift .logout-btn:active svg,
+html body .site-header.site-header--gift .logout-btn:focus-visible svg { color: #ffffff !important; stroke: #ffffff !important; }
+html body .site-header.site-header--gift .logout-btn:hover svg *,
+html body .site-header.site-header--gift .logout-btn:active svg *,
+html body .site-header.site-header--gift .logout-btn:focus-visible svg * { stroke: #ffffff !important; color: #ffffff !important; }
+@media (min-width: 1025px) {
+  html.mn-frame-closed:has(.site-header--gift)::after { border-bottom: 1px solid #dadbdd; }
+}

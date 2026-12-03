@@ -188,6 +188,19 @@ interface ProductDetailPanelProps {
  * colour carried into the PDP via ?c=. In-frame overlay mode switches the panel
  * in place via onSelectSku$ instead of navigating (no colour handoff there).
  */
+// Milestone Awards product page: the brand tab's logo (official marks, from
+// Wikimedia Commons, in /public/brand-logos). Wordmark logos stand alone;
+// symbol marks (Nike swoosh, Carhartt "C") keep the brand name beside them.
+// w/h = the logo's display size in the tab (px).
+const PDP_BRAND_LOGOS: Record<string, { src: string; slug: string; withName: boolean; w: number; h: number }> = {
+  Nike: { src: "/brand-logos/nike.svg", slug: "nike", withName: true, w: 28, h: 10 },
+  Carhartt: { src: "/brand-logos/carhartt.svg", slug: "carhartt", withName: true, w: 20, h: 21 },
+  Adidas: { src: "/brand-logos/adidas.svg", slug: "adidas", withName: false, w: 32, h: 22 },
+  Columbia: { src: "/brand-logos/columbia.svg", slug: "columbia", withName: false, w: 88, h: 16 },
+  "The North Face": { src: "/brand-logos/tnf.svg", slug: "tnf", withName: false, w: 42, h: 19 },
+  Herschel: { src: "/brand-logos/herschel.svg", slug: "herschel", withName: false, w: 42, h: 37 },
+};
+
 const RelatedCard = component$<{
   item: (typeof allProducts)[number];
   inFrame: boolean;
@@ -1016,6 +1029,19 @@ export const ProductDetailPanel = component$<ProductDetailPanelProps>((props) =>
                   {t("product.specsheet.pdf", locale.value)}
                 </a>
               )}
+              {/* Milestone Awards (phones + tablets): the brand tab on the photo,
+                  rising out of the info area below — as on the product cards.
+                  Nike shows its swoosh beside the name. */}
+              {loginType.value === "gift" && brandOf(p) && (() => {
+                const brand = brandOf(p) as string;
+                const logo = PDP_BRAND_LOGOS[brand];
+                return (
+                  <span class={`pdp-brand-chip${logo ? ` pdp-brand-chip--${logo.slug}` : ""}`}>
+                    {logo && <img class="pdp-brand-chip__logo" src={logo.src} alt={logo.withName ? "" : brand} width={logo.w} height={logo.h} />}
+                    {(!logo || logo.withName) && <span>{brand}</span>}
+                  </span>
+                );
+              })()}
               {slideCount > 1 && (
                 <div class="product-carousel__indicators">
                   {Array.from({ length: slideCount }).map((_, i) => (
@@ -1052,7 +1078,15 @@ export const ProductDetailPanel = component$<ProductDetailPanelProps>((props) =>
             )}
           </div>
           <div class="product-modal__details">
-            <h2 class="product-modal__name">{p.name}</h2>
+            <h2 class="product-modal__name">
+              {loginType.value === "gift" && brandOf(p) ? (
+                <>
+                  {/* Phones/tablets drop the brand from the title (it's on the tab). */}
+                  <span class="pdp-name--full">{p.name}</span>
+                  <span class="pdp-name--short">{stripBrand(p.name, brandOf(p))}</span>
+                </>
+              ) : p.name}
+            </h2>
             {!hidePrice && (() => {
               // Tall fit costs more on some SKUs. The fit is either a Regular/Tall
               // variant toggle (getVariantMap) or a tall-suffixed size token.
