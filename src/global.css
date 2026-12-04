@@ -37240,3 +37240,17 @@ html body:not(#cm) .site-header .logout-btn:focus-visible {
   html:has(.site-header--gift) .nav-drawer__gift-banner-trophy { flex: none !important; }
   html:has(.site-header--gift) .nav-drawer__gift-banner-btn { height: 32px !important; line-height: 1 !important; flex: none !important; }
 }
+
+/* Login gate, tablets: the outer frame as thick as the gaps inside it (12px
+   between the panels and the photo) — top, bottom, left and right. */
+@media (min-width: 601px) and (max-width: 1024px) {
+  html body .login-overlay .login-modal.login-modal--split { padding: 11px !important; }
+}
+
+/* Phones + tablets: the "More …" carousel band a bit tighter — between the
+   old edge-to-edge look and the roomier 14px version. */
+@media (max-width: 999px) {
+  html:has(.site-header--gift) body:not(#cm) .related-items { padding-bottom: 14px !important; }
+  html:has(.site-header--gift) body:not(#cm) .related-items__title { padding: 12px 8px 7px !important; }
+  html:has(.site-header--gift) body:not(#cm) .related-carousel { padding: 0 8px !important; }
+}
