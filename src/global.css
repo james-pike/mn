@@ -37254,3 +37254,11 @@ html body:not(#cm) .site-header .logout-btn:focus-visible {
   html:has(.site-header--gift) body:not(#cm) .related-items__title { padding: 12px 8px 7px !important; }
   html:has(.site-header--gift) body:not(#cm) .related-carousel { padding: 0 8px !important; }
 }
+
+/* Login gate at 1000–1024px: an older rule for that range turned the panel
+   grid off (display: contents), so the gate fell into one column with an
+   oversized title and no photo. Keep the two-column tablet layout there too. */
+@media (min-width: 1000px) and (max-width: 1024px) {
+  html body .login-modal .login-modal__stack { display: grid !important; grid-template-columns: 1fr 1fr !important; }
+  html body .login-modal .login-card__cover { display: flex !important; }
+}
