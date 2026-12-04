@@ -243,11 +243,11 @@ export const useSubmitOrder = routeAction$(
     // no email, no charge. Never matches in a production build.
     if (data.giftCardCode && isDemoGiftCode(data.giftCardCode)) {
       console.warn("[demo gift card] Simulated order — nothing saved or sent.", { total });
-      return { success: true, orderNumber: "MN-DEMO" };
+      return { success: true, orderNumber: lt === "gift" ? "MS-DEMO" : "MN-DEMO" };
     }
     if (/^(1|true|yes)$/.test(testModeVal)) {
       console.warn("[ORDER_TEST_MODE] Skipping DB insert + email. Simulated order.", { vendor, total });
-      return { success: true, orderNumber: "MN-TEST" };
+      return { success: true, orderNumber: lt === "gift" ? "MS-TEST" : "MN-TEST" };
     }
 
     if (!tursoUrl || !tursoToken) {
@@ -303,7 +303,7 @@ export const useSubmitOrder = routeAction$(
     // Stripe had charged the rest; otherwise it shows the normal confirmation.
     const selfTestPo = (env.get("TEST_SELF_PO") || env.get("VITE_TEST_SELF_PO") || "TEST-SELF").trim().toUpperCase();
     if (lt === "gift" && (employee.po || "").trim().toUpperCase() === selfTestPo) {
-      const testNo = "MN-TEST";
+      const testNo = "MS-TEST";
       let origin = url.origin;
       try { let b = (env.get("SITE_URL") || url.origin || "").trim(); if (b && !/^https?:\/\//i.test(b)) b = "https://" + b; origin = new URL(b).origin; } catch { origin = url.origin; }
       if (apiKey && employee.email) {
@@ -437,12 +437,13 @@ export const useSubmitOrder = routeAction$(
           console.error("Could not flag unapproved Electrical name on order", orderId, err);
         }
       }
-      const seq = await db.execute({
-        sql: "SELECT COUNT(*) AS n FROM orders WHERE vendor LIKE 'modernniagara%' AND id <= ?",
-        args: [orderId as any],
-      });
+      // Milestone Awards orders have their own sequence (MS-1, MS-2, …); the
+      // other portals keep the shared MN sequence unchanged.
+      const seq = lt === "gift"
+        ? await db.execute({ sql: "SELECT COUNT(*) AS n FROM orders WHERE vendor = 'modernniagara-gift' AND id <= ?", args: [orderId as any] })
+        : await db.execute({ sql: "SELECT COUNT(*) AS n FROM orders WHERE vendor LIKE 'modernniagara%' AND id <= ?", args: [orderId as any] });
       const n = Number((seq.rows[0] as any)?.n) || Number(orderId);
-      orderNumber = `MN-${n}`;
+      orderNumber = `${lt === "gift" ? "MS" : "MN"}-${n}`;
     } catch (err) {
       console.error("Failed to save order to database:", err);
       return fail(500, { message: "Order could not be saved. Please try again." });

@@ -36303,7 +36303,7 @@ html body .checkout-page--gift .gift-line__meta { font-size: 0.92rem; }
   html:has(.site-header--gift) body .site-footer .site-footer__inner {
     display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: space-between !important; gap: 24px !important;
   }
-  html:has(.site-header--gift) body .site-footer .site-footer__balance { position: static !important; order: 1; flex: 0 1 260px !important; margin: 0 !important; }
+  html:has(.site-header--gift) body .site-footer .site-footer__balance { position: static !important; transform: none !important; align-self: center !important; order: 1; flex: 0 1 260px !important; margin: 0 !important; }
   html:has(.site-header--gift) body .site-footer .site-footer__col { order: 2; }
   html:has(.site-header--gift) body .site-footer .site-footer__brand--gift { order: 0; }
 }
@@ -37119,4 +37119,39 @@ html body .order-confirm.order-confirm--gift .order-confirm__btn.btn { animation
 @media (prefers-reduced-motion: reduce) {
   html body .order-confirm--gift, html body .order-confirm--gift *, html body .order-confirm--gift .mo-anim::before, html body .order-confirm--gift .mo-anim::after { animation-duration: 0.01s !important; animation-delay: 0s !important; }
   html body .order-confirm--gift .mo-anim::after { display: none; }
+}
+
+/* Login gate, tablets: the left column's panels get a clear edge (like the
+   photo's on the right), so the dark frame band reads on both sides — it
+   blended into the dark left panels. */
+@media (min-width: 601px) and (max-width: 1024px) {
+  html body .login-modal .login-card__cover,
+  html body .login-modal .login-modal__form {
+    border: 1px solid rgba(0, 0, 0, 0.42) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 2px 6px rgba(0, 0, 0, 0.22) !important;
+  }
+}
+
+/* Header cart button: no dark grey-navy box on tap/hover.
+   - Phones (icon-only button): pressing shows the same light grey shade as
+     the other header icons; the icon keeps its colour.
+   - Tablets/desktop (blue "My Cart" button): hover/press go a deeper brand
+     blue (#375f79), not the dull grey-blue.
+   - Touch screens: no sticky hover state after a tap. */
+@media (max-width: 600px) {
+  html body:not(#cm) .site-header .cart-btn:hover,
+  html body:not(#cm) .site-header .cart-btn:focus,
+  html body:not(#cm) .site-header .cart-btn:active {
+    background: transparent !important; box-shadow: none !important; color: inherit !important;
+  }
+  html body:not(#cm) .site-header .cart-btn:active { background: rgba(0, 0, 0, 0.05) !important; }
+}
+@media (min-width: 601px) {
+  html body:not(#cm) .site-header .cart-btn:hover,
+  html body:not(#cm) .site-header .cart-btn:active {
+    background: #375f79 !important; color: #ffffff !important;
+  }
+}
+@media (min-width: 601px) and (hover: none) {
+  html body:not(#cm) .site-header .cart-btn:hover:not(:active) { background: #2e698e !important; box-shadow: none !important; }
 }

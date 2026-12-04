@@ -60,12 +60,11 @@ export default component$(() => {
       <div class="checkout-result checkout-result--gift">
         <div class="modal order-confirm order-confirm--gift checkout-result__card">
           <MilestoneBadge />
-          <h1 class="order-confirm__title order-confirm__title--check">
-            {fr ? "Commande" : "Order"}{session.value.orderNumber ? ` #${session.value.orderNumber}` : ""}
-            <svg class="order-confirm__ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1f9d55" /><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </h1>
+          <h1 class="order-confirm__title">{fr ? "Commande réussie !" : "Order Success!"}</h1>
+          {/* The order number sits in the sentence, right after "Your Milestone Award". */}
           <p class="order-confirm__text order-confirm__text--gift">
             {fr ? "Votre récompense d’étape" : "Your Milestone Award"}
+            {session.value.orderNumber && <> <strong class="order-confirm__num">#{session.value.orderNumber}</strong></>}
             {fr ? " est en traitement et vous recevrez un courriel de confirmation de commande." : " is processing and you will receive an order confirmation email."}
           </p>
           <a href="/" class="btn btn--primary order-confirm__btn">{fr ? "Accueil" : "Home"}</a>

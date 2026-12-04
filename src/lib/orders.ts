@@ -236,7 +236,9 @@ export async function sendConfirmationEmail(cfg: SendEmailConfig, o: OrderEmailD
       from: cfg.from,
       to: toAddresses,
       ...(bccAddresses.length ? { bcc: bccAddresses } : {}),
-      subject: `${o.orderNumber ? `#${o.orderNumber} — ` : ""}${o.milestone ? "Milestone Awards Order" : "MNBS Apparel Order"} — ${o.employee.name} — ${o.date}`,
+      subject: o.milestone
+        ? `${o.orderNumber ? `Order #${o.orderNumber} — ` : ""}Milestone Awards — ${o.employee.name} — ${o.date}`
+        : `${o.orderNumber ? `#${o.orderNumber} — ` : ""}MNBS Apparel Order — ${o.employee.name} — ${o.date}`,
       html: buildOrderEmailHtml(o),
     }, cfg.dedupeKey ? { idempotencyKey: `order-confirmation/${cfg.dedupeKey}` } : undefined);
   } catch (err) {

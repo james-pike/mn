@@ -968,13 +968,11 @@ export default component$(() => {
                 sentence — every portal. */}
             {isGift ? (
               <>
-                {/* "Order #MN-42" with a green check beside it. */}
-                <h2 class="order-confirm__title order-confirm__title--check">
-                  {locale.value === "fr" ? "Commande" : "Order"}{orderNum.value ? ` #${orderNum.value}` : ""}
-                  <svg class="order-confirm__ok" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1f9d55" /><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                </h2>
+                <h2 class="order-confirm__title">{locale.value === "fr" ? "Commande réussie !" : "Order Success!"}</h2>
+                {/* The order number sits in the sentence, right after "Your Milestone Award". */}
                 <p class="order-confirm__text order-confirm__text--gift">
                   {locale.value === "fr" ? "Votre récompense d’étape" : "Your Milestone Award"}
+                  {orderNum.value && <> <strong class="order-confirm__num">#{orderNum.value}</strong></>}
                   {locale.value === "fr"
                     ? " est en traitement et vous recevrez un courriel de confirmation de commande."
                     : " is processing and you will receive an order confirmation email."}
