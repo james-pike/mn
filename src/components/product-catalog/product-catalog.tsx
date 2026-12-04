@@ -13,6 +13,14 @@ import { getLogoConfig } from "../../data/logo-placements";
 // Category list + glyphs live in a shared leaf module so the shell's menu drawer
 // uses the exact same source (see src/lib/categories.ts). Re-exported here for
 // any consumer that still imports them from the catalog.
+
+// Card titles are fitted once per (product, card width, price gap, layout) and
+// the result is remembered for the session, so re-showing a card — e.g. switching
+// categories in the sidebar — applies the exact final size immediately instead
+// of re-measuring (which could make titles visibly re-settle).
+type TitleFit = { fs: string; ls: string; ws: string; ov: string; long: boolean; wide: boolean; lines: string | null };
+const TITLE_FIT_CACHE = new Map<string, TitleFit>();
+
 export { CLOTHING_CATEGORIES, CATEGORY_ICONS };
 
 // FIT (gender) sidebar facet — shown on the desktop sidebar for the base template.
@@ -414,6 +422,43 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
   useVisibleTask$(({ cleanup }) => {
     const el = nameRef.value;
     if (!el) return;
+    const card = el.closest(".product-card") as HTMLElement | null;
+    // The price's width sets the gap beside the title's first line (--pw). Set it
+    // BEFORE measuring, so the first fit is already the final one.
+    const setPw = () => {
+      const pg = card?.querySelector(".product-card__price-group") as HTMLElement | null;
+      if (!card || !pg) return "";
+      const pw = `${pg.getBoundingClientRect().width}px`;
+      if (card.style.getPropertyValue("--pw") !== pw) card.style.setProperty("--pw", pw);
+      return pw;
+    };
+    const keyFor = (pw: string) => {
+      const w = card ? Math.round(card.getBoundingClientRect().width * 2) / 2 : 0;
+      const mode = window.innerWidth <= 400 ? "n" : window.innerWidth <= 600 ? "m" : window.innerWidth <= 999 ? "t" : "d";
+      return `${sku}|${w}|${pw}|${mode}`;
+    };
+    const snapshot = (): TitleFit => ({
+      fs: el.style.fontSize, ls: el.style.letterSpacing, ws: el.style.whiteSpace, ov: el.style.overflow,
+      long: el.classList.contains("product-card__name--long"),
+      wide: !!el.parentElement?.classList.contains("product-card__name-row--wide"),
+      lines: el.dataset.lines ?? null,
+    });
+    const apply = (f: TitleFit) => {
+      el.style.fontSize = f.fs; el.style.letterSpacing = f.ls; el.style.whiteSpace = f.ws; el.style.overflow = f.ov;
+      el.classList.toggle("product-card__name--long", f.long);
+      el.parentElement?.classList.toggle("product-card__name-row--wide", f.wide);
+      if (f.lines) el.dataset.lines = f.lines; else delete el.dataset.lines;
+      el.dataset.fitted = "1";
+    };
+    const fitCached = () => {
+      const pw = setPw();
+      const fontsReady = (document as any).fonts?.status === "loaded";
+      const key = keyFor(pw);
+      const hit = fontsReady ? TITLE_FIT_CACHE.get(key) : undefined;
+      if (hit) { apply(hit); return; }
+      fit();
+      if (fontsReady && card && card.getBoundingClientRect().width > 0) TITLE_FIT_CACHE.set(key, snapshot());
+    };
     const fit = () => {
       // Phones + tablet narrow (<=999px): titles wrap to (up to) two lines. One
       // that would spill onto a third line (and be cut off) shrinks a little
@@ -507,10 +552,10 @@ const ProductCard = component$<{ item: Product; sku: string; index: number }>(({
     };
     // Measure only after the grid has laid out and web fonts have loaded —
     // measuring too early reports no overflow and the title stays wrapped.
-    const run = () => requestAnimationFrame(() => requestAnimationFrame(fit));
+    const run = () => requestAnimationFrame(() => requestAnimationFrame(fitCached));
     // Fonts already loaded (e.g. switching category): size the title right away,
     // before the new cards paint, so there's no full-size frame first.
-    if ((document as any).fonts?.status === "loaded") fit();
+    if ((document as any).fonts?.status === "loaded") fitCached();
     run();
     if ((document as any).fonts?.ready) (document as any).fonts.ready.then(run);
     window.addEventListener("resize", run);
