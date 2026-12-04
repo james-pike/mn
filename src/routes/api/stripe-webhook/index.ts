@@ -17,7 +17,7 @@ import { sendConfirmationEmail } from "../../../lib/orders";
 import type { OrderEmailData, OrderItem, PaymentMethod } from "../../../lib/orders";
 import { deductGiftCard } from "../../../lib/giftcards";
 
-export const onPost: RequestHandler = async ({ request, env, json }) => {
+export const onPost: RequestHandler = async ({ request, env, json, url }) => {
   const secret = env.get("STRIPE_WEBHOOK_SECRET");
   const payload = await request.text();
   const sig = request.headers.get("stripe-signature");
@@ -105,8 +105,18 @@ export const onPost: RequestHandler = async ({ request, env, json }) => {
     const fromAddress = env.get("RESEND_FROM") || env.get("VITE_RESEND_FROM") || "MNBS <onboarding@resend.dev>";
     const staffAddresses = (env.get("ORDER_NOTIFY_TO") || env.get("VITE_ORDER_NOTIFY_TO") || "cs@safetyhouse.ca")
       .split(",").map((a) => a.trim()).filter(Boolean);
+    // Same banner logo as the checkout emails (the lockup needs the logo URL;
+    // without it the banner fell back to a one-line text heading).
+    const logoUrl = (() => {
+      let b = (env.get("SITE_URL") || url.origin || "").trim();
+      if (b && !/^https?:\/\//i.test(b)) b = "https://" + b;
+      let origin = url.origin;
+      try { origin = new URL(b).origin; } catch { origin = url.origin; }
+      return `${origin}/favicon-512.png`;
+    })();
     const emailData: OrderEmailData = {
       milestone: orderVendor === "modernniagara-gift",
+      logoUrl,
       orderNumber: m.order_number || "",
       date: m.date || "",
       employee: {

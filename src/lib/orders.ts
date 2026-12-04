@@ -159,6 +159,7 @@ export function buildOrderEmailHtml(o: OrderEmailData): string {
                   : `<h1 style="color:#fff;margin:0;font-size:20px">Modern Niagara Building Services Apparel</h1>`}
               </td>
               ${o.orderNumber ? `<td align="right" style="vertical-align:middle;text-align:right;white-space:nowrap;padding-left:12px">
+                ${o.milestone ? `<p style="color:#cfe0ec;margin:0 0 3px;font-size:15px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase">Milestone Awards</p>` : ""}
                 <p style="color:#ffffff;margin:0;font-size:19px;font-weight:600;letter-spacing:0.03em">Order #${esc(o.orderNumber)}</p>
               </td>` : ""}
             </tr></table>
