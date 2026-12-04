@@ -55,7 +55,7 @@ export const GiftBalanceCheck = component$(() => {
           <span class="gift-balance__label" title={result.value.name || undefined}>{result.value.name || (fr ? "disponible" : "available")}</span>
         </div>
       ) : (
-        <div class="gift-balance__error">{fr ? "Carte introuvable ou inactive." : "Card not found or inactive."}</div>
+        <div class="gift-balance__error">{fr ? "Carte introuvable." : "Card not found."}</div>
       ))}
     </div>
   );

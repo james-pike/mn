@@ -263,7 +263,7 @@ export const useSubmitOrder = routeAction$(
       if (!wantsGift) return fail(400, { message: "Pay with your gift card." });
       if (!data.giftCardCode) return fail(400, { message: "Enter your gift card number." });
       const holder = await getGiftCard(db, data.giftCardCode);
-      if (!holder || !holder.active) return fail(400, { message: "Gift card not found or inactive." });
+      if (!holder || !holder.active) return fail(400, { message: "Gift card not found." });
       const holderName = `${holder.firstName} ${holder.lastName}`.trim();
       if (holderName) employee.name = holderName;
       else if (!employee.name?.trim()) return fail(400, { message: "Enter your first and last name." });
@@ -278,7 +278,7 @@ export const useSubmitOrder = routeAction$(
       }
       const card = await getGiftCard(db, data.giftCardCode);
       if (!card || !card.active) {
-        return fail(400, { message: "Gift card not found or inactive." });
+        return fail(400, { message: "Gift card not found." });
       }
       giftAmount = giftContribution(card, total);
       giftCode = card.code;

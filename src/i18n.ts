@@ -201,7 +201,7 @@ const translations = {
   "pay.gift.checking": { en: "Checking…", fr: "Vérification…" },
   "pay.gift.enter": { en: "Enter a gift card code.", fr: "Entrez un code de carte-cadeau." },
   "pay.gift.check": { en: "Apply your gift card to check its balance first.", fr: "Appliquez d'abord votre carte-cadeau pour vérifier le solde." },
-  "pay.gift.invalid": { en: "Gift card not found or inactive.", fr: "Carte-cadeau introuvable ou inactive." },
+  "pay.gift.invalid": { en: "Gift card not found.", fr: "Carte-cadeau introuvable." },
   "pay.gift.balance": { en: "Gift card balance", fr: "Solde de la carte-cadeau" },
   "pay.gift.applied": { en: "Applied to this order", fr: "Appliqué à cette commande" },
   "pay.gift.balance.due": { en: "Balance due (card)", fr: "Solde dû (carte)" },
