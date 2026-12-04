@@ -898,7 +898,7 @@ export const ProductDetailPanel = component$<ProductDetailPanelProps>((props) =>
         </button>
       ) : (
         <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
-          <Link href="/" class="pdp-breadcrumb__link pdp-breadcrumb__back">
+          <Link href={loginType.value === "electrical" || loginType.value === "tech" ? "/" : "/#all"} class="pdp-breadcrumb__link pdp-breadcrumb__back">
             <svg class="pdp-breadcrumb__arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             <span>{backLabel}</span>
           </Link>
@@ -1071,7 +1071,7 @@ export const ProductDetailPanel = component$<ProductDetailPanelProps>((props) =>
             {/* Electrical (desktop): "Back to kit" sits right under the photo column
                 (the bottom breadcrumb bar is hidden there). */}
             {loginType.value === "electrical" && (
-              <Link href="/" class="pdp-back-under-image">
+              <Link href={loginType.value === "electrical" || loginType.value === "tech" ? "/" : "/#all"} class="pdp-back-under-image">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
                 <span>{backLabel}</span>
               </Link>

@@ -932,11 +932,15 @@ export const ProductCatalog = component$<{ class?: string }>(({ "class": cls }) 
       // is reachable by hash — the old hardcoded map omitted Polos/Sweaters, so
       // the breadcrumb crumb (#polos) found no match and fell back to All. Keyed
       // exactly the way the crumb builds its hash: lower-case, spaces → hyphens.
-      : Object.fromEntries(
-          [...CLOTHING_CATEGORIES, ...GIFT_CATEGORIES.filter((c) => !CLOTHING_CATEGORIES.includes(c))]
-            .filter((c) => c !== "All")
-            .map((c) => [c.toLowerCase().replace(/\s+/g, "-"), c])
-        );
+      : {
+          // "#all" (the product page's "Apparel" crumb): back to the All tab.
+          all: "All",
+          ...Object.fromEntries(
+            [...CLOTHING_CATEGORIES, ...GIFT_CATEGORIES.filter((c) => !CLOTHING_CATEGORIES.includes(c))]
+              .filter((c) => c !== "All")
+              .map((c) => [c.toLowerCase().replace(/\s+/g, "-"), c])
+          ),
+        };
 
   const baseProducts = useComputed$(() => {
     if (isElectrical.value) {

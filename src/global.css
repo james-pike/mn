@@ -37225,3 +37225,18 @@ html body:not(#cm) .site-header .logout-btn:focus-visible {
   background-color: #ae1f2a !important;
   color: #ffffff !important;
 }
+
+/* Narrow phones: the menu's MILESTONE AWARDS bar a little shorter (48 -> 42px)
+   and locked to that height — fixed box, fixed line-heights, no shrinking —
+   so opening a category or the search can't resize or nudge it. */
+@media (max-width: 400px) {
+  html:has(.site-header--gift) .nav-drawer__gift-banner {
+    height: 42px !important; min-height: 42px !important; max-height: 42px !important; box-sizing: border-box !important;
+    padding-top: 0 !important; padding-bottom: 0 !important; flex: none !important; flex-shrink: 0 !important;
+    align-items: center !important; overflow: hidden !important;
+  }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-home { height: 42px; align-items: center; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-title { line-height: 1 !important; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-trophy { flex: none !important; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-btn { height: 32px !important; line-height: 1 !important; flex: none !important; }
+}
