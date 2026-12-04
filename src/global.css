@@ -37155,3 +37155,59 @@ html body .order-confirm.order-confirm--gift .order-confirm__btn.btn { animation
 @media (min-width: 601px) and (hover: none) {
   html body:not(#cm) .site-header .cart-btn:hover:not(:active) { background: #2e698e !important; box-shadow: none !important; }
 }
+
+/* Phone/tablet menu banner: FR and Logout a size bigger, as outlined buttons
+   with more room between them (they were crammed into the right corner). */
+@media (max-width: 999px) {
+  html:has(.site-header--gift) .nav-drawer__gift-banner { gap: 8px !important; padding-right: 12px !important; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-home { margin-right: 4px; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-btn {
+    height: 36px !important; padding: 0 12px !important; gap: 6px !important; font-size: 1rem !important;
+    border: 1px solid rgba(43, 47, 52, 0.18) !important; border-radius: 4px !important; background: rgba(255, 255, 255, 0.45) !important;
+  }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-btn svg { width: 18px !important; height: 18px !important; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-form .nav-drawer__gift-banner-btn { width: 40px; padding: 0 !important; justify-content: center; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-btn:active { background: rgba(0, 0, 0, 0.06) !important; }
+}
+
+/* Phone footer (Milestone Awards): the lockup on the left and the email on the
+   right, vertically centred on one row (was stacked on two). */
+@media (max-width: 600px) {
+  html:has(.site-header--gift) body .site-footer .site-footer__inner {
+    flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important;
+    justify-content: space-between !important; gap: 10px !important; padding-left: 14px !important; padding-right: 14px !important;
+  }
+  html:has(.site-header--gift) body .site-footer .site-footer__brand { flex: none !important; margin: 0 !important; order: 0 !important; }
+  html:has(.site-header--gift) body .site-footer .site-footer__col { flex: 0 1 auto !important; width: auto !important; min-width: 0 !important; margin: 0 !important; order: 1 !important; display: flex !important; justify-content: flex-end !important; }
+  html:has(.site-header--gift) body .site-footer .site-footer__contact-block { margin: 0 !important; text-align: right !important; white-space: nowrap !important; font-size: clamp(0.78rem, 3.6vw, 0.95rem) !important; }
+}
+@media (max-width: 600px) {
+  html:has(.site-header--gift) body .site-footer .site-footer__contact--inline { display: inline-flex !important; flex-wrap: nowrap !important; align-items: center !important; gap: 5px !important; white-space: nowrap !important; justify-content: flex-end !important; }
+  html:has(.site-header--gift) body .site-footer .site-footer__contact--inline a { white-space: nowrap !important; }
+}
+/* Narrow phones: menu banner buttons a touch tighter so the full
+   "MILESTONE AWARDS" title still fits. */
+@media (max-width: 400px) {
+  html:has(.site-header--gift) .nav-drawer__gift-banner { gap: 6px !important; padding-right: 10px !important; padding-left: 12px !important; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-home { margin-right: 0; gap: 7px !important; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-title { font-size: 0.95em !important; letter-spacing: 0.04em !important; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-btn { padding: 0 9px !important; height: 34px !important; }
+  html:has(.site-header--gift) .nav-drawer__gift-banner-form .nav-drawer__gift-banner-btn { width: 36px; }
+}
+@media (max-width: 380px) {
+  html:has(.site-header--gift) body .site-footer .site-footer__inner { gap: 8px !important; padding-left: 10px !important; padding-right: 12px !important; }
+  html:has(.site-header--gift) body .site-footer .site-footer__contact-block { font-size: 0.74rem !important; }
+  html:has(.site-header--gift) body .site-footer .site-footer__contact-icon { width: 13px !important; height: 13px !important; }
+}
+@media (max-width: 600px) {
+  html:has(.site-header--gift) body:not(#cm) .site-footer .site-footer__contact-block,
+  html:has(.site-header--gift) body:not(#cm) .site-footer .site-footer__contact--inline,
+  html:has(.site-header--gift) body:not(#cm) .site-footer .site-footer__contact--inline a { width: auto !important; min-width: 0 !important; }
+}
+@media (max-width: 400px) {
+  html:has(.site-header--gift) body:not(#cm) .site-footer .site-footer__contact--inline a { font-size: 0.8rem !important; }
+}
+@media (max-width: 340px) {
+  html:has(.site-header--gift) body:not(#cm) .site-footer .site-footer__contact--inline a { font-size: 0.72rem !important; }
+  html:has(.site-header--gift) body:not(#cm) .site-footer .site-footer__contact-icon { display: none !important; }
+}

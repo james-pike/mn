@@ -1718,7 +1718,11 @@ export default component$(() => {
                 // header settle via the scroll listener), THEN open the search once
                 // it's pinned. In every other state nothing repositions, so we open
                 // synchronously (keeps the mobile keyboard opening on the first tap).
-                const needsReposition = !!catalog && loc.url.pathname === "/" && window.scrollY < stickyPos - 1;
+                // Only for a MEANINGFUL gap (a hero above the catalog): stickyPos
+                // carries a +2 fudge, so with a 1px threshold opening search at the
+                // very top of a page whose catalog already sits under the header
+                // (phones) scrolled the page 2px — a small header shift.
+                const needsReposition = !!catalog && loc.url.pathname === "/" && window.scrollY < stickyPos - 8;
                 const open = () => {
                   searchOpen.value = true;
                   header?.classList.add("site-header--search-open");
