@@ -36899,9 +36899,9 @@ html body .site-header .cart-btn__dot {
   filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
 }
 
-/* Milestone Awards header a little shorter on desktop + tablets: everything in
-   it scaled to 88% (73 -> ~64px desktop, 70 -> ~62px tablet). */
-@media (min-width: 601px) {
+/* Milestone Awards header a little shorter on desktop: everything in it scaled
+   to 88% (73 -> ~64px). Phones and tablets keep their full-height header. */
+@media (min-width: 1025px) {
   /* Only the contents scale (logo, search, cart, logout) — the header box keeps
      the site's max width and simply gets shorter around them. */
   html:has(.site-header--gift) body .site-header.site-header--gift .site-header__inner > * { zoom: 0.88; }
@@ -36910,12 +36910,7 @@ html body .site-header .cart-btn__dot {
 @media (min-width: 1025px) {
   html:has(.site-header--gift) body .site-header.site-header--gift .site-header__inner { height: 64px !important; min-height: 0 !important; }
 }
-@media (min-width: 1000px) and (max-width: 1024px) {
-  html:has(.site-header--gift) body .site-header.site-header--gift .site-header__inner { height: 57px !important; min-height: 0 !important; }
-}
-@media (min-width: 601px) and (max-width: 999px) {
-  html:has(.site-header--gift) body .site-header.site-header--gift .site-header__inner { height: 62px !important; min-height: 0 !important; }
-}
+
 /* ...and the pieces pinned under the header move up by the same amount (keeping
    their small overlap with it): desktop -9px, tablets -8px. */
 @media (min-width: 1025px) {
@@ -36923,30 +36918,9 @@ html body .site-header .cart-btn__dot {
   html:has(.site-header--gift) body .checkout-page { top: 66px !important; }
   html:has(.site-header--gift) body .checkout-page .drawer.cart-drawer { top: 61px !important; }
 }
-/* Tablets: the bars that pin under the header use --wt-header-pin (where the
-   header ends) — point it at the new, shorter header. */
-@media (min-width: 601px) and (max-width: 999px) {
-  html:has(.site-header--gift) { --wt-header-pin: 63px !important; }
-  html:has(.site-header--gift) body .site-header.site-header--gift { height: auto !important; min-height: 0 !important; }
-  html:has(.site-header--gift) body .checkout-page { top: 62.5px !important; }
-}
-@media (min-width: 1000px) and (max-width: 1024px) {
-  html:has(.site-header--gift) { --wt-header-pin: 57px !important; }
-  html:has(.site-header--gift) body .home-catalog__filters { top: 56px !important; }
-  html:has(.site-header--gift) body .checkout-page .drawer.cart-drawer { top: 54px !important; }
-}
 /* Cart button: its label stays on one line (it wrapped at the smaller size). */
 html:has(.site-header--gift) body .site-header .cart-btn { white-space: nowrap !important; }
 html:has(.site-header--gift) body .site-header .cart-btn .cart-btn__label { white-space: nowrap !important; }
-
-/* Milestone Awards, phones: shorter header (55 -> ~46px) — the empty space
-   above and below the logo trimmed; the logo and icons keep their size. The
-   bars pinned under it follow via --wt-header-pin. */
-@media (max-width: 600px) {
-  html:has(.site-header--gift) { --wt-header-pin: 46px !important; }
-  html:has(.site-header--gift) body .site-header.site-header--gift { height: auto !important; min-height: 0 !important; }
-  html:has(.site-header--gift) body .site-header.site-header--gift .site-header__inner { height: 44px !important; min-height: 0 !important; }
-}
 
 /* Phone menu: Check Balance blends in with the menu — white, like the
    category rows, with a light grey field. */
@@ -37008,9 +36982,9 @@ html:has(.site-header--gift) body .site-header .cart-btn .cart-btn__label { whit
   html:has(.site-header--mn) body:not(#cm) .home-catalog__tabs .apparel-titlebar__tab.active::before { background: #d4d8dd !important; }
 }
 
-/* Milestone Awards header a little shorter on desktop + tablets: everything in
-   it scaled to 88% (73 -> ~64px desktop, 70 -> ~62px tablet). */
-@media (min-width: 601px) {
+/* Milestone Awards header a little shorter on desktop: everything in it scaled
+   to 88% (73 -> ~64px). Phones and tablets keep their full-height header. */
+@media (min-width: 1025px) {
   /* Only the contents scale (logo, search, cart, logout) — the header box keeps
      the site's max width and simply gets shorter around them. */
   html:has(.site-header--mn) body .site-header.site-header--mn .site-header__inner > * { zoom: 0.88; }
@@ -37019,12 +36993,7 @@ html:has(.site-header--gift) body .site-header .cart-btn .cart-btn__label { whit
 @media (min-width: 1025px) {
   html:has(.site-header--mn) body .site-header.site-header--mn .site-header__inner { height: 64px !important; min-height: 0 !important; }
 }
-@media (min-width: 1000px) and (max-width: 1024px) {
-  html:has(.site-header--mn) body .site-header.site-header--mn .site-header__inner { height: 57px !important; min-height: 0 !important; }
-}
-@media (min-width: 601px) and (max-width: 999px) {
-  html:has(.site-header--mn) body .site-header.site-header--mn .site-header__inner { height: 62px !important; min-height: 0 !important; }
-}
+
 /* ...and the pieces pinned under the header move up by the same amount (keeping
    their small overlap with it): desktop -9px, tablets -8px. */
 @media (min-width: 1025px) {
@@ -37032,27 +37001,6 @@ html:has(.site-header--gift) body .site-header .cart-btn .cart-btn__label { whit
   html:has(.site-header--mn) body .checkout-page { top: 66px !important; }
   html:has(.site-header--mn) body .checkout-page .drawer.cart-drawer { top: 61px !important; }
 }
-/* Tablets: the bars that pin under the header use --wt-header-pin (where the
-   header ends) — point it at the new, shorter header. */
-@media (min-width: 601px) and (max-width: 999px) {
-  html:has(.site-header--mn) { --wt-header-pin: 63px !important; }
-  html:has(.site-header--mn) body .site-header.site-header--mn { height: auto !important; min-height: 0 !important; }
-  html:has(.site-header--mn) body .checkout-page { top: 62.5px !important; }
-}
-@media (min-width: 1000px) and (max-width: 1024px) {
-  html:has(.site-header--mn) { --wt-header-pin: 57px !important; }
-  html:has(.site-header--mn) body .home-catalog__filters { top: 56px !important; }
-  html:has(.site-header--mn) body .checkout-page .drawer.cart-drawer { top: 54px !important; }
-}
-/* Milestone Awards, phones: shorter header (55 -> ~46px) — the empty space
-   above and below the logo trimmed; the logo and icons keep their size. The
-   bars pinned under it follow via --wt-header-pin. */
-@media (max-width: 600px) {
-  html:has(.site-header--mn) { --wt-header-pin: 46px !important; }
-  html:has(.site-header--mn) body .site-header.site-header--mn { height: auto !important; min-height: 0 !important; }
-  html:has(.site-header--mn) body .site-header.site-header--mn .site-header__inner { height: 44px !important; min-height: 0 !important; }
-}
-
 /* Milestone Awards header: the logout button the header's own colour (it had a
    5% grey tint, matching the bar below), and on hover / press / keyboard focus
    it lights up in the MN logo's two reds, split diagonally, white icon — as on

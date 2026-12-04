@@ -94,7 +94,7 @@ export function badgeClass(badge: string) {
   return badge === "New" ? "product-card__badge product-card__badge--new" : "product-card__badge product-card__badge--popular";
 }
 
-const colorNames: Record<string, Record<string, string>> = {
+export const colorNames: Record<string, Record<string, string>> = {
   "#00703c": { en: "Green", fr: "Vert" },
   "#1a1a18": { en: "Black", fr: "Noir" },
   "#ffffff": { en: "White", fr: "Blanc" },

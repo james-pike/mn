@@ -9,7 +9,7 @@
  * privacy policy.
  */
 import { Resend } from "resend";
-import { colorName as colorLabel } from "../routes/apparel/products";
+import { colorName as colorLabel, colorNames } from "../routes/apparel/products";
 
 export type PaymentMethod = "po" | "giftcard" | "giftcard_card" | "card";
 
@@ -47,8 +47,8 @@ export interface OrderEmailData {
     po?: string;
   };
   items: OrderItem[];
-  /** Milestone Awards (gift portal) order: "MILESTONE AWARDS" in the banner
-   *  (like the site footer) and a "Milestone Awards Order" subject. */
+  /** Milestone Awards (gift portal) order: "MNBS / APPAREL" in the banner and a
+   *  "Milestone Awards Order" subject. */
   milestone?: boolean;
   /** Price-free email (Electrical portal): no per-line totals, subtotal, tax or total. */
   hidePrices?: boolean;
@@ -67,7 +67,22 @@ export interface OrderEmailData {
 // Use the app's authoritative colour map (the same one the storefront/cart use)
 // so every hex resolves to its label — e.g. "#ab8f66" -> "Khaki" — instead
 // of leaking a raw hex code into the email. English labels for the email.
-const colorName = (hex: string) => colorLabel(hex, "en");
+// Robust: case-insensitive, and an unknown hex (a colour added without a name)
+// falls back to the NEAREST named colour — the email never shows a raw "#4689b3".
+const NAMED = Object.keys(colorNames).filter((k) => /^#[0-9a-f]{6}$/i.test(k)).map((k) => ({ k, rgb: [1, 3, 5].map((i) => parseInt(k.slice(i, i + 2), 16)) }));
+const colorName = (hex: string) => {
+  const h = String(hex || "").trim().toLowerCase();
+  const direct = colorLabel(h, "en");
+  if (!direct.startsWith("#")) return direct;
+  if (!/^#[0-9a-f]{6}$/.test(h) || !NAMED.length) return direct;
+  const rgb = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  let best = NAMED[0], bestD = Infinity;
+  for (const c of NAMED) {
+    const d = (c.rgb[0] - rgb[0]) ** 2 * 0.3 + (c.rgb[1] - rgb[1]) ** 2 * 0.59 + (c.rgb[2] - rgb[2]) ** 2 * 0.11;
+    if (d < bestD) { bestD = d; best = c; }
+  }
+  return colorLabel(best.k, "en");
+};
 
 export function esc(s: string | undefined | null): string {
   if (s == null) return "";
@@ -103,7 +118,7 @@ export function buildOrderEmailHtml(o: OrderEmailData): string {
   const payRows: string[] = [];
   if (o.payment.giftAmount > 0) {
     payRows.push(`<tr>
-      <td colspan="3" style="padding:6px 12px;text-align:right">Gift card${o.payment.giftCardCode ? ` (${esc(o.payment.giftCardCode)})` : ""}</td>
+      <td colspan="3" style="padding:6px 12px;text-align:right">Gift card</td>
       <td style="padding:6px 12px;text-align:right">-$${o.payment.giftAmount.toFixed(2)}</td>
     </tr>`);
   }
@@ -128,14 +143,13 @@ export function buildOrderEmailHtml(o: OrderEmailData): string {
                       <td style="vertical-align:middle;padding-right:12px"><img src="${o.logoUrl}" width="46" height="46" alt="Modern Niagara" style="display:block;width:46px;height:46px;border:0" /></td>
                       <td style="vertical-align:middle;font-family:sans-serif">
                         ${o.milestone
-                          ? `<div style="color:#fff;font-size:18px;font-weight:600;letter-spacing:0.04em;line-height:1.15">MILESTONE</div>
-                        <div style="color:#fff;font-size:18px;font-weight:600;letter-spacing:0.04em;line-height:1.15">AWARDS<img src="${(() => { try { return new URL(o.logoUrl || "").origin; } catch { return ""; } })()}/email/trophy-white.png" width="17" height="17" alt="" style="display:inline-block;width:17px;height:17px;border:0;margin-left:6px;vertical-align:-2px" /></div>`
+                          ? `<div style="color:#fff;font-size:22px;font-weight:700;letter-spacing:0.06em;line-height:1.1">MNBS</div>`
                           : `<div style="color:#fff;font-size:15px;font-weight:700;letter-spacing:0.02em;line-height:1.15">MODERN NIAGARA</div>
-                        <div style="color:#fff;font-size:15px;font-weight:600;letter-spacing:0.02em;line-height:1.15">BUILDING SERVICES</div>
-                        <div style="color:#cfe0ec;font-size:15px;font-weight:500;letter-spacing:0.16em;line-height:1.15">APPAREL</div>`}
+                        <div style="color:#fff;font-size:15px;font-weight:600;letter-spacing:0.02em;line-height:1.15">BUILDING SERVICES</div>`}
+                        <div style="color:#cfe0ec;font-size:15px;font-weight:500;letter-spacing:0.16em;line-height:1.15">APPAREL</div>
                       </td>
                     </tr></table>`
-                  : `<h1 style="color:#fff;margin:0;font-size:20px">${o.milestone ? "Milestone Awards" : "Modern Niagara Building Services Apparel"}</h1>`}
+                  : `<h1 style="color:#fff;margin:0;font-size:20px">${o.milestone ? "MNBS Apparel" : "Modern Niagara Building Services Apparel"}</h1>`}
               </td>
               ${o.orderNumber ? `<td align="right" style="vertical-align:middle;text-align:right;white-space:nowrap;padding-left:12px">
                 <p style="color:#ffffff;margin:0;font-size:19px;font-weight:700;letter-spacing:0.03em">Order #${esc(o.orderNumber)}</p>
