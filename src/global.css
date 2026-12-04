@@ -37262,3 +37262,16 @@ html body:not(#cm) .site-header .logout-btn:focus-visible {
   html body .login-modal .login-modal__stack { display: grid !important; grid-template-columns: 1fr 1fr !important; }
   html body .login-modal .login-card__cover { display: flex !important; }
 }
+
+/* Phone/tablet menu: no thin white strips — the category list sits flush
+   under the MILESTONE AWARDS bar and runs edge to edge (it was 1px down and
+   1px in from each side, so the white menu background showed through), and an
+   open category's bar has square corners. */
+@media (max-width: 999px) {
+  html:has(.site-header--gift) body .nav-drawer .nav-drawer__links { margin: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+  html:has(.site-header--gift) body .nav-drawer .nav-drawer__cat-trigger { border-radius: 0 !important; }
+}
+@media (max-width: 999px) {
+  html:has(.site-header--gift) body .nav-drawer .nav-drawer__cat-trigger,
+  html:has(.site-header--gift) body .nav-drawer .nav-drawer__cat a { box-shadow: none !important; border-left: 0 !important; border-right: 0 !important; }
+}
