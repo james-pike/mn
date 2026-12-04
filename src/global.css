@@ -37275,3 +37275,32 @@ html body:not(#cm) .site-header .logout-btn:focus-visible {
   html:has(.site-header--gift) body .nav-drawer .nav-drawer__cat-trigger,
   html:has(.site-header--gift) body .nav-drawer .nav-drawer__cat a { box-shadow: none !important; border-left: 0 !important; border-right: 0 !important; }
 }
+
+/* Milestone Awards product page, desktop: the brand tab (logo + name) on the
+   photo's bottom-left corner too, like the product cards. The title keeps the
+   full name on desktop. */
+@media (min-width: 1000px) {
+  html:has(.site-header--gift) .pdp-brand-chip {
+    position: absolute; left: 0; bottom: 0; z-index: 3; pointer-events: none;
+    display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: 30px;
+    padding: 5px 13px 4px 13px; border-radius: 0 3px 0 0;
+    background: #f2f2f2;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+    color: #4b5057; line-height: 1.3;
+  }
+  html:has(.site-header--gift) .pdp-brand-chip__logo { display: block; flex: none; object-fit: contain; }
+  html:has(.site-header--gift) .pdp-brand-chip--columbia, html:has(.site-header--gift) .pdp-brand-chip--adidas,
+  html:has(.site-header--gift) .pdp-brand-chip--tnf, html:has(.site-header--gift) .pdp-brand-chip--herschel { padding-left: 12px; padding-right: 11px; }
+  /* Reach down through the 5px white strip between the photo and the
+     thumbnail row, so no white line shows under the tab. */
+  html:has(.site-header--gift) .product-image-row .product-carousel { overflow: visible !important; }
+  html:has(.site-header--gift) .pdp-brand-chip { bottom: -5px !important; padding-bottom: 9px !important; min-height: 35px !important; }
+  /* Same grey as the thumbnail row it rises out of (as on phones). */
+  html:has(.site-header--gift) body:not(#cm) .pdp-brand-chip { background: #e9e9e8 !important; }
+}
+
+/* Product page, desktop: no white strip between the photo and the thumbnail
+   row — the 5px gap now shows the thumbnail row's grey. */
+@media (min-width: 1000px) {
+  html:has(.site-header--mn) body:not(#cm) .product-image-row { background: #e9e9e8 !important; }
+}

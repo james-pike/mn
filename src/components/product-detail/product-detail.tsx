@@ -195,10 +195,10 @@ interface ProductDetailPanelProps {
 const PDP_BRAND_LOGOS: Record<string, { src: string; slug: string; withName: boolean; w: number; h: number }> = {
   Nike: { src: "/brand-logos/nike.svg", slug: "nike", withName: true, w: 28, h: 10 },
   Carhartt: { src: "/brand-logos/carhartt.svg", slug: "carhartt", withName: true, w: 20, h: 21 },
-  Adidas: { src: "/brand-logos/adidas.svg", slug: "adidas", withName: false, w: 32, h: 22 },
-  Columbia: { src: "/brand-logos/columbia.svg", slug: "columbia", withName: false, w: 88, h: 16 },
-  "The North Face": { src: "/brand-logos/tnf.svg", slug: "tnf", withName: false, w: 42, h: 19 },
-  Herschel: { src: "/brand-logos/herschel.svg", slug: "herschel", withName: false, w: 42, h: 37 },
+  Adidas: { src: "/brand-logos/adidas.svg", slug: "adidas", withName: false, w: 38, h: 26 },
+  Columbia: { src: "/brand-logos/columbia.svg", slug: "columbia", withName: false, w: 104, h: 19 },
+  "The North Face": { src: "/brand-logos/tnf.svg", slug: "tnf", withName: false, w: 50, h: 23 },
+  Herschel: { src: "/brand-logos/herschel.svg", slug: "herschel", withName: false, w: 49, h: 43 },
 };
 
 const RelatedCard = component$<{
