@@ -129,7 +129,16 @@ export function buildOrderEmailHtml(o: OrderEmailData): string {
     </tr>`);
   }
 
+  // Inbox preview line (Gmail's grey snippet after the subject): a short line
+  // of its own, then invisible spacers so the inbox doesn't pull in the banner
+  // and order details (which just repeated the subject).
+  const preview = o.milestone
+    ? "Thank you! Your Milestone Award is processing."
+    : "Thank you for your order. Your items and shipping details are inside.";
+  const preheader = `<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all">${esc(preview)}${"&#847;&zwnj;&nbsp;".repeat(90)}</div>`;
+
   return `
+    ${preheader}
     <div style="font-family:sans-serif;max-width:600px;margin:0 auto">
       <!-- Banner follows Tamarack's format: an Outlook-safe bgcolor <table> with
            the logo lockup on the left and the Order # inline on the right. -->

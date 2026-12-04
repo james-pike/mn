@@ -37067,8 +37067,56 @@ html body .checkout-result--gift .order-confirm__title { font-size: 1.6rem !impo
 html body .checkout-result__test { font-size: 0.85rem !important; color: #6b7280 !important; margin-top: 0.25rem !important; }
 /* The button: a solid site-blue button (it rendered washed out / grey). */
 html body .checkout-result .order-confirm__btn.btn.btn--primary {
-  background: #2e698e !important; color: #ffffff !important; border: 0 !important; opacity: 1 !important; filter: none !important;
+  background: #2e698e !important; color: #ffffff !important; border: 0 !important;
   border-radius: 2px !important; padding: 12px 34px !important; margin-top: 0.75rem !important; text-shadow: none !important;
   box-shadow: 0 4px 14px -6px rgba(46, 105, 142, 0.5) !important;
 }
 html body .checkout-result .order-confirm__btn.btn.btn--primary:hover { background: #375f79 !important; }
+html body .checkout-result:not(.checkout-result--gift) .order-confirm__btn.btn.btn--primary { opacity: 1 !important; filter: none !important; }
+
+/* Success title: "Order #MN-42" with a green check beside it. */
+html body .order-confirm__title.order-confirm__title--check { display: inline-flex !important; align-items: center; justify-content: center; gap: 8px; }
+html body .order-confirm__title--check .order-confirm__ok { flex-shrink: 0; width: 0.95em; height: 0.95em; }
+
+/* Milestone Awards success card: subtle finishing touches during the animation.
+   - the card eases in (fade, small rise and scale)
+   - a soft halo in the MN colours blooms behind the diamond as the trophy lands
+   - one light sweep crosses the diamond
+   - the title, the green check (with a small pop and ring) and the text ease
+     in one after another, then the button. */
+html body .order-confirm--gift { animation: oc-card-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+html body .order-confirm--gift .mo-anim { isolation: isolate; }
+html body .order-confirm--gift .mo-anim::before {
+  content: ""; position: absolute; inset: -34%; z-index: -1; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 45deg, rgba(70, 137, 179, 0.38), rgba(255, 210, 80, 0.36), rgba(212, 57, 80, 0.32), rgba(132, 176, 72, 0.36), rgba(70, 137, 179, 0.38));
+  filter: blur(18px); opacity: 0; transform: scale(0.55);
+  animation: oc-halo 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s both;
+}
+html body .order-confirm--gift .mo-anim::after {
+  content: ""; position: absolute; top: 8%; bottom: 8%; left: -30%; width: 34%; z-index: 3; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-18deg); opacity: 0; mix-blend-mode: soft-light;
+  animation: oc-sweep 0.7s ease-in-out 0.75s both;
+}
+html body .order-confirm--gift .order-confirm__title { animation: oc-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both; }
+html body .order-confirm--gift .order-confirm__ok { position: relative; overflow: visible; animation: oc-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.8s both; border-radius: 50%; }
+html body .order-confirm--gift .order-confirm__title--check { position: relative; }
+html body .order-confirm--gift .order-confirm__ok circle { transform-origin: 12px 12px; }
+html body .order-confirm--gift .order-confirm__ok path { stroke-dasharray: 16; stroke-dashoffset: 16; animation: oc-tick 0.32s ease-out 0.95s forwards; }
+html body .order-confirm--gift .order-confirm__ok { box-shadow: 0 0 0 0 rgba(31, 157, 85, 0.45); }
+html body .order-confirm--gift .order-confirm__title--check { --oc-ring: 0; }
+html body .order-confirm--gift .order-confirm__ok { animation: oc-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.8s both, oc-ring 0.9s ease-out 1.05s 1; }
+html body .order-confirm--gift .order-confirm__text { animation: oc-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.68s both; }
+html body .order-confirm--gift .checkout-result__test { animation: oc-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.78s both; }
+html body .order-confirm.order-confirm--gift .order-confirm__btn.btn { animation: oc-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.86s both !important; }
+@keyframes oc-card-in { from { opacity: 0; transform: translateY(10px) scale(0.975); } to { opacity: 1; transform: none; } }
+@keyframes oc-halo { 0% { opacity: 0; transform: scale(0.55) rotate(0deg); } 45% { opacity: 1; } 100% { opacity: 0.55; transform: scale(1) rotate(25deg); } }
+@keyframes oc-sweep { 0% { opacity: 0; left: -30%; } 25% { opacity: 1; } 100% { opacity: 0; left: 100%; } }
+@keyframes oc-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes oc-pop { 0% { opacity: 0; transform: scale(0.3); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes oc-tick { to { stroke-dashoffset: 0; } }
+@keyframes oc-ring { 0% { box-shadow: 0 0 0 0 rgba(31, 157, 85, 0.45); } 100% { box-shadow: 0 0 0 9px rgba(31, 157, 85, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  html body .order-confirm--gift, html body .order-confirm--gift *, html body .order-confirm--gift .mo-anim::before, html body .order-confirm--gift .mo-anim::after { animation-duration: 0.01s !important; animation-delay: 0s !important; }
+  html body .order-confirm--gift .mo-anim::after { display: none; }
+}
