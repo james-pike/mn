@@ -47,8 +47,8 @@ export interface OrderEmailData {
     po?: string;
   };
   items: OrderItem[];
-  /** Milestone Awards (gift portal) order: "MNBS / APPAREL" in the banner and a
-   *  "Milestone Awards Order" subject. */
+  /** Milestone Awards (gift portal) order: Milestone Awards subject and inbox
+   *  preview line (the banner is the same as the other portals). */
   milestone?: boolean;
   /** Price-free email (Electrical portal): no per-line totals, subtotal, tax or total. */
   hidePrices?: boolean;
@@ -151,14 +151,12 @@ export function buildOrderEmailHtml(o: OrderEmailData): string {
                   ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
                       <td style="vertical-align:middle;padding-right:12px"><img src="${o.logoUrl}" width="46" height="46" alt="Modern Niagara" style="display:block;width:46px;height:46px;border:0" /></td>
                       <td style="vertical-align:middle;font-family:sans-serif">
-                        ${o.milestone
-                          ? `<div style="color:#fff;font-size:22px;font-weight:700;letter-spacing:0.06em;line-height:1.1">MNBS</div>`
-                          : `<div style="color:#fff;font-size:15px;font-weight:700;letter-spacing:0.02em;line-height:1.15">MODERN NIAGARA</div>
-                        <div style="color:#fff;font-size:15px;font-weight:600;letter-spacing:0.02em;line-height:1.15">BUILDING SERVICES</div>`}
+                        <div style="color:#fff;font-size:15px;font-weight:700;letter-spacing:0.02em;line-height:1.15">MODERN NIAGARA</div>
+                        <div style="color:#fff;font-size:15px;font-weight:600;letter-spacing:0.02em;line-height:1.15">BUILDING SERVICES</div>
                         <div style="color:#cfe0ec;font-size:15px;font-weight:500;letter-spacing:0.16em;line-height:1.15">APPAREL</div>
                       </td>
                     </tr></table>`
-                  : `<h1 style="color:#fff;margin:0;font-size:20px">${o.milestone ? "MNBS Apparel" : "Modern Niagara Building Services Apparel"}</h1>`}
+                  : `<h1 style="color:#fff;margin:0;font-size:20px">Modern Niagara Building Services Apparel</h1>`}
               </td>
               ${o.orderNumber ? `<td align="right" style="vertical-align:middle;text-align:right;white-space:nowrap;padding-left:12px">
                 <p style="color:#ffffff;margin:0;font-size:19px;font-weight:700;letter-spacing:0.03em">Order #${esc(o.orderNumber)}</p>

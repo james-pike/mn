@@ -35888,12 +35888,6 @@ html body .product-card .product-card__brand { padding-left: 9.5px !important; }
   html body .product-card .product-card__brand { padding-left: 10px !important; }
 }
 
-/* Mobile narrow: an open search box gets more room — the wordmark text steps
-   aside while it's open (the logo mark stays), and the box fills from there. */
-@media (max-width: 400px) {
-  html body .site-header.site-header--search-open .site-header__logo .brand-cluster__words { display: none !important; }
-  html body .site-header.site-header--search-open .site-header__search { flex: 1 1 auto !important; margin-left: 8px !important; }
-}
 /* Product card prices a touch smaller on phones: mobile wide 16.1 -> 15.3px,
    mobile narrow 12.75 -> 12.2px (still level with the title's first line). */
 @media (min-width: 401px) and (max-width: 600px) {
@@ -37156,14 +37150,14 @@ html body .order-confirm.order-confirm--gift .order-confirm__btn.btn { animation
   html body:not(#cm) .site-header .cart-btn:hover:not(:active) { background: #2e698e !important; box-shadow: none !important; }
 }
 
-/* Phone/tablet menu banner: FR and Logout a size bigger, as outlined buttons
-   with more room between them (they were crammed into the right corner). */
+/* Phone/tablet menu banner: FR and Logout a size bigger (plain, no button
+   outline) with more room between them (they were crammed into the corner). */
 @media (max-width: 999px) {
   html:has(.site-header--gift) .nav-drawer__gift-banner { gap: 8px !important; padding-right: 12px !important; }
   html:has(.site-header--gift) .nav-drawer__gift-banner-home { margin-right: 4px; }
   html:has(.site-header--gift) .nav-drawer__gift-banner-btn {
     height: 36px !important; padding: 0 12px !important; gap: 6px !important; font-size: 1rem !important;
-    border: 1px solid rgba(43, 47, 52, 0.18) !important; border-radius: 4px !important; background: rgba(255, 255, 255, 0.45) !important;
+    border: 0 !important; border-radius: 4px !important; background: none !important;
   }
   html:has(.site-header--gift) .nav-drawer__gift-banner-btn svg { width: 18px !important; height: 18px !important; }
   html:has(.site-header--gift) .nav-drawer__gift-banner-form .nav-drawer__gift-banner-btn { width: 40px; padding: 0 !important; justify-content: center; }
@@ -37210,4 +37204,24 @@ html body .order-confirm.order-confirm--gift .order-confirm__btn.btn { animation
 @media (max-width: 340px) {
   html:has(.site-header--gift) body:not(#cm) .site-footer .site-footer__contact--inline a { font-size: 0.72rem !important; }
   html:has(.site-header--gift) body:not(#cm) .site-footer .site-footer__contact-icon { display: none !important; }
+}
+
+/* Logout button hover / press / keyboard focus, every portal: four triangles
+   meeting in the centre (an X split), the MN logo's two reds twice each —
+   light red top and bottom, dark red left and right. */
+html body .site-header.site-header--gift .logout-btn:hover,
+html body .site-header.site-header--gift .logout-btn:active,
+html body .site-header.site-header--gift .logout-btn:focus-visible,
+html body .site-header.site-header--mn .logout-btn:hover,
+html body .site-header.site-header--mn .logout-btn:active,
+html body .site-header.site-header--mn .logout-btn:focus-visible,
+html body .site-header.site-header--electrical .logout-btn:hover,
+html body .site-header.site-header--electrical .logout-btn:active,
+html body .site-header.site-header--electrical .logout-btn:focus-visible,
+html body:not(#cm) .site-header .logout-btn:hover,
+html body:not(#cm) .site-header .logout-btn:active,
+html body:not(#cm) .site-header .logout-btn:focus-visible {
+  background: conic-gradient(from -45deg at 50% 50%, #d43950 0deg 90deg, #ae1f2a 90deg 180deg, #d43950 180deg 270deg, #ae1f2a 270deg 360deg) !important;
+  background-color: #ae1f2a !important;
+  color: #ffffff !important;
 }
