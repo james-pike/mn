@@ -875,7 +875,6 @@ export const allProducts = [
     "img": "/gift/NKDC1963/valor-blue-model.webp?v=2",
     "imgs": [
       "/gift/NKDC1963/valor-blue-model.webp?v=2",
-      "/gift/NKDC1963/valor-blue-front.webp?v=2",
       "/gift/NKDC1963/valor-blue-back.webp?v=2",
       "/gift/NKDC1963/anthracite-front.webp?v=2",
       "/gift/NKDC1963/anthracite-back.webp?v=2",
