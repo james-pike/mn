@@ -1040,7 +1040,6 @@ export const allProducts = [
     "imgs": [
       "/gift/NKFN4106/black-front.webp?v=2",
       "/gift/NKFN4106/black-back.webp?v=2",
-      "/gift/NKFN4106/black-left.webp?v=2",
       "/gift/NKFN4106/black-right.webp?v=2",
       "/gift/NKFN4106/black-interior.webp?v=2"
     ],
@@ -1405,18 +1404,18 @@ export const allProducts = [
     "sizes": "S - 2XL",
     "badge": "",
     "colors": [
-      "#1a1a18",
-      "#9d7951"
+      "#9d7951",
+      "#1a1a18"
     ],
     "price": 200,
-    "img": "/gift/208855/black-front.webp?v=2",
+    "img": "/gift/208855/delta-front.webp?v=2",
     "imgs": [
-      "/gift/208855/black-front.webp?v=2",
-      "/gift/208855/black-side.webp?v=2",
-      "/gift/208855/black-back.webp?v=2",
       "/gift/208855/delta-front.webp?v=2",
       "/gift/208855/delta-side.webp?v=2",
-      "/gift/208855/delta-back.webp?v=2"
+      "/gift/208855/delta-back.webp?v=2",
+      "/gift/208855/black-front.webp?v=2",
+      "/gift/208855/black-side.webp?v=2",
+      "/gift/208855/black-back.webp?v=2"
     ],
     "material": "60/40 cotton/polyester",
     "details": "Lining is 100% polyester MTR filament fleece 250g, Insulation is 100g Microtemp XF II 85/15 recycled polyester/polyester, Omni-Shields™ water and stain repellent, Regular fit, Chest pocket, interior security pocket, and zippered hand pockets, Adjustable cuffs, Columbia logo above chest pocket, Woven label, #208855",

@@ -81,6 +81,10 @@ export const useLocaleLoader = routeLoader$(({ cookie }) => {
   return (saved === "fr" ? "fr" : "en") as Locale;
 });
 
+/** UTC time (orders.created_at format) from which Milestone Awards orders stop
+ *  counting toward the MN order sequence. Keep in step with cm-admin. */
+const MS_SPLIT_AT = "2026-12-07 14:16:20";
+
 export type LoginType = "service" | "electrical" | "hvac" | "gift" | null;
 
 export function getLoginType(cookie: Cookie): LoginType {
@@ -437,11 +441,13 @@ export const useSubmitOrder = routeAction$(
           console.error("Could not flag unapproved Electrical name on order", orderId, err);
         }
       }
-      // Milestone Awards orders have their own sequence (MS-1, MS-2, …); the
-      // other portals keep the shared MN sequence unchanged.
+      // Milestone Awards orders have their own sequence (MS-1, MS-2, …) and
+      // don't take a number from the MN sequence. Milestone orders placed
+      // before MS_SPLIT_AT were counted in it (that's why MN-31 was skipped);
+      // they still are, so MN numbers already issued never change.
       const seq = lt === "gift"
         ? await db.execute({ sql: "SELECT COUNT(*) AS n FROM orders WHERE vendor = 'modernniagara-gift' AND id <= ?", args: [orderId as any] })
-        : await db.execute({ sql: "SELECT COUNT(*) AS n FROM orders WHERE vendor LIKE 'modernniagara%' AND id <= ?", args: [orderId as any] });
+        : await db.execute({ sql: "SELECT COUNT(*) AS n FROM orders WHERE vendor LIKE 'modernniagara%' AND (vendor <> 'modernniagara-gift' OR created_at < ?) AND id <= ?", args: [MS_SPLIT_AT, orderId as any] });
       const n = Number((seq.rows[0] as any)?.n) || Number(orderId);
       orderNumber = `${lt === "gift" ? "MS" : "MN"}-${n}`;
     } catch (err) {

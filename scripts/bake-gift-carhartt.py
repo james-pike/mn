@@ -16,12 +16,16 @@ ITEMS=[ # code, placement key, [(src file, out slug)]
  ('104277','104277',[('104277-black.png','black'),('104277-grey.png','grey')]),
  ('106673','106673',[('106673-black.png','black')]),
 ]
+NO_LOGO={('104277','grey')}  # Washed Duck vest, grey: no logo (2026-12-07)
 def compose(src,pl,crop,dark=False):
     base=Image.open(src).convert('RGBA'); W,H=base.size; logo=INV if dark else BOLD
+    if pl is None: return _finish(base,W,H,crop)
     bx,by,bw,bh=pl['x']*W,pl['y']*H,pl['w']*W,pl['h']*H; s=min(bw/logo.width,bh/logo.height)
     lg=logo.resize((max(1,round(logo.width*s)),max(1,round(logo.height*s))),Image.LANCZOS)
     if pl.get('rotation'): lg=lg.rotate(-pl['rotation'],expand=True,resample=Image.BICUBIC)
     base.alpha_composite(lg,(round(bx+(bw-lg.width)/2),round(by+(bh-lg.height)/2)))
+    return _finish(base,W,H,crop)
+def _finish(base,W,H,crop):
     flat=Image.new('RGBA',base.size,(255,255,255,255)); flat.alpha_composite(base); im=flat.convert('RGB')
     if crop: im=im.crop((round(crop['x']*W),round(crop['y']*H),round((crop['x']+crop['w'])*W),round((crop['y']+crop['h'])*H)))
     im.thumbnail((880,1100)); return im
@@ -30,7 +34,7 @@ for code,key,cols in ITEMS:
     # The SM Gift view saves "<code>::modernniagara-gift" — use it when set.
     pl=P.get(f'{code}::modernniagara-gift') or P[key]
     for f,slug in cols:
-        im=compose(SM+'/public/skus/'+f,pl,CROPS.get('/skus/'+f))
+        im=compose(SM+'/public/skus/'+f,None if (code,slug) in NO_LOGO else pl,CROPS.get('/skus/'+f))
         outp=f'{MN2}/public/gift/{code}/{slug}-front.webp'
         diff=True
         if os.path.exists(outp):
