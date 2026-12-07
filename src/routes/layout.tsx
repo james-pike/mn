@@ -22,7 +22,7 @@ import { getGiftCard, giftContribution, deductGiftCard, isDemoGiftCode } from ".
 import { sortColorsWhiteLast } from "./apparel/utils";
 import { CATEGORY_ICONS } from "../lib/categories";
 import { isSkuInLineup, portalCatKey, hidesPrices, poOptional, fixedQtyFor, kitMissing, ELECTRICAL_SHIP_TO, ELECTRICAL_SKUS, ELECTRICAL_SUMMARY_ORDER } from "../lib/lineup";
-import { sendConfirmationEmail } from "../lib/orders";
+import { sendConfirmationEmail, assignMilestoneOrderNumber } from "../lib/orders";
 import { isApprovedElectricalName, ELECTRICAL_ROSTER_NOTE } from "../lib/electrical-roster";
 import type { OrderEmailData, PaymentMethod } from "../lib/orders";
 import { createCheckoutSession } from "../lib/stripe";
@@ -442,14 +442,18 @@ export const useSubmitOrder = routeAction$(
         }
       }
       // Milestone Awards orders have their own sequence (MS-1, MS-2, …) and
-      // don't take a number from the MN sequence. Milestone orders placed
-      // before MS_SPLIT_AT were counted in it (that's why MN-31 was skipped);
-      // they still are, so MN numbers already issued never change.
-      const seq = lt === "gift"
-        ? await db.execute({ sql: "SELECT COUNT(*) AS n FROM orders WHERE vendor = 'modernniagara-gift' AND id <= ?", args: [orderId as any] })
-        : await db.execute({ sql: "SELECT COUNT(*) AS n FROM orders WHERE vendor LIKE 'modernniagara%' AND (vendor <> 'modernniagara-gift' OR created_at < ?) AND id <= ?", args: [MS_SPLIT_AT, orderId as any] });
-      const n = Number((seq.rows[0] as any)?.n) || Number(orderId);
-      orderNumber = `${lt === "gift" ? "MS" : "MN"}-${n}`;
+      // don't take a number from the MN sequence. Their number is assigned
+      // only once the order is PAID (assignMilestoneOrderNumber, below and in
+      // the Stripe webhook), so an abandoned card checkout never uses one up;
+      // until then orderNumber stays "".
+      // MN: Milestone orders placed before MS_SPLIT_AT were counted in the MN
+      // sequence (that's why MN-31 was skipped); they still are, so MN numbers
+      // already issued never change.
+      if (lt !== "gift") {
+        const seq = await db.execute({ sql: "SELECT COUNT(*) AS n FROM orders WHERE vendor LIKE 'modernniagara%' AND (vendor <> 'modernniagara-gift' OR created_at < ?) AND id <= ?", args: [MS_SPLIT_AT, orderId as any] });
+        const n = Number((seq.rows[0] as any)?.n) || Number(orderId);
+        orderNumber = `MN-${n}`;
+      }
     } catch (err) {
       console.error("Failed to save order to database:", err);
       return fail(500, { message: "Order could not be saved. Please try again." });
@@ -501,6 +505,7 @@ export const useSubmitOrder = routeAction$(
     // Finalize exactly like the webhook would after a real charge, then land on
     // the success page. Dev-only (see `simulateCard`).
     if (cardAmount > 0 && simulateCard) {
+      if (lt === "gift") orderNumber = await assignMilestoneOrderNumber(db, orderId as any);
       if (giftAmount > 0) {
         const ok = await deductGiftCard(db, giftCode, giftAmount);
         if (ok) {
@@ -596,12 +601,15 @@ export const useSubmitOrder = routeAction$(
         await db.execute({ sql: "UPDATE orders SET status = 'gift_failed' WHERE id = ?", args: [orderId as any] });
         return fail(409, { message: "Gift card balance is no longer sufficient. Please re-check your balance." });
       }
+      if (lt === "gift") orderNumber = await assignMilestoneOrderNumber(db, orderId as any);
       await db.execute({
         sql: "INSERT INTO gift_card_transactions (code, amount, order_ref) VALUES (?, ?, ?)",
         args: [giftCode, giftAmount, orderNumber],
       });
       await db.execute({ sql: "UPDATE orders SET paid_at = datetime('now') WHERE id = ?", args: [orderId as any] });
     }
+    // Milestone order with nothing to pay by card: it's final now, so number it.
+    if (lt === "gift" && !orderNumber) orderNumber = await assignMilestoneOrderNumber(db, orderId as any);
 
     if (apiKey) {
       await sendConfirmationEmail({ apiKey, from: fromAddress, staffAddresses: selfOnly ? [] : staffAddresses, dedupeKey: emailDedupeKey }, buildEmailData());

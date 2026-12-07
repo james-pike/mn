@@ -6,7 +6,9 @@
 import { component$, useVisibleTask$, useContext } from "@builder.io/qwik";
 import { routeLoader$, Link } from "@builder.io/qwik-city";
 import type { DocumentHead } from "@builder.io/qwik-city";
+import { createClient } from "@libsql/client";
 import { retrieveCheckoutSession } from "../../../lib/stripe";
+import { assignMilestoneOrderNumber } from "../../../lib/orders";
 import { LoginTypeContext } from "../../layout";
 import { LocaleContext } from "../../../i18n";
 import { MilestoneBadge } from "../../../components/milestone-badge/milestone-badge";
@@ -23,11 +25,23 @@ export const useSession = routeLoader$(async ({ query, env }) => {
   if (!sessionId || !stripeKey) return { ok: false as const, orderNumber: "", paid: false };
   try {
     const s = await retrieveCheckoutSession(stripeKey, sessionId);
-    return {
-      ok: true as const,
-      orderNumber: s.metadata?.order_number || "",
-      paid: s.payment_status === "paid",
-    };
+    const paid = s.payment_status === "paid";
+    let orderNumber = s.metadata?.order_number || "";
+    // Milestone Awards orders are numbered at payment, so the number isn't in
+    // the session metadata. Stripe has confirmed payment here, so assign it
+    // (once — the webhook's own call then just reads it back). Best-effort:
+    // a DB hiccup must never break the confirmation page.
+    if (paid && !orderNumber && s.metadata?.order_id) {
+      try {
+        const tursoUrl = env.get("TURSO_URL") || env.get("VITE_TURSO_URL");
+        const tursoToken = env.get("TURSO_AUTH_TOKEN") || env.get("VITE_TURSO_AUTH_TOKEN");
+        if (tursoUrl) {
+          const db = createClient({ url: tursoUrl, authToken: tursoToken || undefined });
+          orderNumber = await assignMilestoneOrderNumber(db, s.metadata.order_id);
+        }
+      } catch { /* shown without a number; the email carries it */ }
+    }
+    return { ok: true as const, orderNumber, paid };
   } catch {
     return { ok: false as const, orderNumber: "", paid: false };
   }

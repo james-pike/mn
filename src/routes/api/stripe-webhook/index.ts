@@ -13,7 +13,7 @@
 import type { RequestHandler } from "@builder.io/qwik-city";
 import { createClient } from "@libsql/client";
 import { verifyAndParseWebhook } from "../../../lib/stripe";
-import { sendConfirmationEmail } from "../../../lib/orders";
+import { sendConfirmationEmail, assignMilestoneOrderNumber } from "../../../lib/orders";
 import type { OrderEmailData, OrderItem, PaymentMethod } from "../../../lib/orders";
 import { deductGiftCard } from "../../../lib/giftcards";
 
@@ -75,6 +75,14 @@ export const onPost: RequestHandler = async ({ request, env, json, url }) => {
     return;
   }
 
+  // The card has paid, so the order is real: a Milestone Awards order gets its
+  // MS number now (idempotent — the success page may already have assigned it).
+  // Other portals' numbers were set at checkout and travel in the metadata.
+  let orderNumber = m.order_number || "";
+  if (orderVendor === "modernniagara-gift") {
+    orderNumber = (await assignMilestoneOrderNumber(db, orderId as any)) || orderNumber;
+  }
+
   // Deduct the gift-card portion now that the card has paid.
   const giftAmount = Number(m.gift_amount || "0") || 0;
   const giftCode = m.gift_code || "";
@@ -83,11 +91,11 @@ export const onPost: RequestHandler = async ({ request, env, json, url }) => {
     if (ok) {
       await db.execute({
         sql: "INSERT INTO gift_card_transactions (code, amount, order_ref) VALUES (?, ?, ?)",
-        args: [giftCode, giftAmount, m.order_number || ""],
+        args: [giftCode, giftAmount, orderNumber],
       });
     } else {
       // Card already charged but the gift balance is short — flag for review.
-      console.error(`Gift card ${giftCode} could not be deducted for order ${m.order_number} after card payment.`);
+      console.error(`Gift card ${giftCode} could not be deducted for order ${orderNumber} after card payment.`);
       await db.execute({ sql: "UPDATE orders SET status = 'review_gift' WHERE id = ?", args: [orderId as any] });
     }
   }
@@ -117,7 +125,7 @@ export const onPost: RequestHandler = async ({ request, env, json, url }) => {
     const emailData: OrderEmailData = {
       milestone: orderVendor === "modernniagara-gift",
       logoUrl,
-      orderNumber: m.order_number || "",
+      orderNumber,
       date: m.date || "",
       employee: {
         name: m.employee_name || "",

@@ -244,3 +244,26 @@ export async function sendConfirmationEmail(cfg: SendEmailConfig, o: OrderEmailD
     console.error("Failed to send order email:", err);
   }
 }
+
+/**
+ * Assign a Milestone Awards order its number (MS-<n>) — ONCE, when the order is
+ * actually paid: at checkout when the gift card covers it, otherwise when the
+ * card payment lands (Stripe webhook / success page). Guarded by
+ * `order_no IS NULL` so retries never reassign, and MAX(order_no)+1 (not a row
+ * count) so an abandoned card checkout never uses up a number. Same scheme as
+ * the Synergy store. Returns "" if the order has no number.
+ */
+export async function assignMilestoneOrderNumber(
+  db: { execute: (q: { sql: string; args: any[] }) => Promise<{ rows: any[] }> },
+  orderId: number | bigint | string,
+): Promise<string> {
+  await db.execute({
+    sql: `UPDATE orders
+          SET order_no = (SELECT COALESCE(MAX(order_no), 0) + 1 FROM orders WHERE vendor = 'modernniagara-gift')
+          WHERE id = ? AND vendor = 'modernniagara-gift' AND order_no IS NULL`,
+    args: [orderId as any],
+  });
+  const r = await db.execute({ sql: "SELECT order_no FROM orders WHERE id = ? AND vendor = 'modernniagara-gift'", args: [orderId as any] });
+  const n = Number((r.rows[0] as any)?.order_no) || 0;
+  return n ? `MS-${n}` : "";
+}
