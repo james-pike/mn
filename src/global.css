@@ -36646,12 +36646,8 @@ html body .mo-spark { left: 50%; top: 50%; animation-delay: 2s !important; }
 html body .mo-sketch__main { stroke-width: 3.1px; }
 html body .mo-sketch__ghost { stroke-width: 1.5px; }
 
-/* Milestone Awards, phones + tablets: the First / Last Name fields are hidden
-   when the gift card filled them in (read-only) — the name already shows by the
-   card balance. A card without a name still shows the fields to type into. */
-@media (max-width: 999px) {
-  html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(> input.checkout-modal__input--locked) { display: none !important; }
-}
+/* Milestone Awards: the First / Last Name fields stay visible when the gift
+   card filled them in: greyed out and read-only (they used to be hidden). */
 
 /* Sketched trophy v2: gold ink (with a soft dark edge so it reads on every
    triangle colour), larger + heavier, and it draws in right after the diamond
@@ -36797,10 +36793,6 @@ html body .mo-spark { animation-delay: 0.65s !important; }
   html body .checkout-page .drawer.cart-drawer { overflow-y: auto !important; overscroll-behavior: contain; scrollbar-width: thin; }
 }
 
-/* Milestone Awards: the First / Last Name fields hidden on desktop too when the
-   gift card filled them in (read-only) — the name shows by the card balance. */
-html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(> input.checkout-modal__input--locked) { display: none !important; }
-html body .checkout-page--gift .checkout-modal__form .checkout-modal__row:not(:has(.checkout-modal__field:not(:has(> input.checkout-modal__input--locked)))) { display: none !important; }
 
 /* Milestone Awards, desktop: one consistent, light 1px edge — the header has the
    same thin outline as the product column it lines up with (the header had no
