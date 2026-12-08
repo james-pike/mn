@@ -17,7 +17,7 @@ import { LocaleContext, t } from "../../i18n";
 import { colorName } from "../apparel/products";
 import { LoginTypeContext, useSubmitOrder, checkGiftCardBalance, useAuthCheck } from "../layout";
 import { MilestoneBadge } from "../../components/milestone-badge/milestone-badge";
-import { hidesPrices, poOptional, kitMissing, fixedQtyFor, ELECTRICAL_SHIP_TO, ELECTRICAL_SUMMARY_ORDER } from "../../lib/lineup";
+import { hidesPrices, poOptional, kitMissing, fixedQtyFor, fixedShipFor, ELECTRICAL_SUMMARY_ORDER } from "../../lib/lineup";
 import { ElectricalBrandPanel } from "../../components/kit-panel/kit-panel";
 
 // Provincial tax rates — mirrors the layout's table so the checkout total can
@@ -93,8 +93,8 @@ export default component$(() => {
   const empEmail = useSignal("");
   const empPhone = useSignal("");
   const empDept = useSignal("");
-  // Electrical ships every order to one fixed address (lib/lineup.ts).
-  const fixedShip = loginType.value === "electrical" ? ELECTRICAL_SHIP_TO : null;
+  // Electrical and Milestone Awards ship every order to one fixed address (lib/lineup.ts).
+  const fixedShip = fixedShipFor(loginType.value);
   const empProvince = useSignal(fixedShip?.province ?? "");
   const empAddress1 = useSignal(fixedShip?.address1 ?? "");
   const empCity = useSignal(fixedShip?.city ?? "");
@@ -697,8 +697,8 @@ export default component$(() => {
                 </div>
                 )}
                 {fixedShip ? (
-                  /* Electrical: email + phone first, then the one fixed ship-to
-                     address (not editable). */
+                  /* Electrical / Milestone Awards: email + phone first, then the
+                     one fixed ship-to address (not editable). */
                   <>
                 {/* Email + Phone share a row. */}
                 <div class="checkout-modal__row">
@@ -722,7 +722,7 @@ export default component$(() => {
                     <label>{locale.value === "fr" ? "Livrer à" : "Ship to"}</label>
                     <div class="checkout-modal__shipto">
                       <span class="checkout-modal__shipto-name">{fixedShip.label}</span>
-                      <span>{fixedShip.attn}</span>
+                      {fixedShip.attn && <span>{fixedShip.attn}</span>}
                       <span>{fixedShip.street}</span>
                       <span>{fixedShip.city}, {fixedShip.province} {fixedShip.postal}</span>
                     </div>

@@ -21,7 +21,7 @@ import { allProducts, colorName, categoryLabel } from "./apparel/products";
 import { getGiftCard, giftContribution, deductGiftCard, isDemoGiftCode } from "../lib/giftcards";
 import { sortColorsWhiteLast } from "./apparel/utils";
 import { CATEGORY_ICONS } from "../lib/categories";
-import { isSkuInLineup, portalCatKey, hidesPrices, poOptional, fixedQtyFor, kitMissing, ELECTRICAL_SHIP_TO, ELECTRICAL_SKUS, ELECTRICAL_SUMMARY_ORDER } from "../lib/lineup";
+import { isSkuInLineup, portalCatKey, hidesPrices, poOptional, fixedQtyFor, kitMissing, fixedShipFor, ELECTRICAL_SKUS, ELECTRICAL_SUMMARY_ORDER } from "../lib/lineup";
 import { sendConfirmationEmail, assignMilestoneOrderNumber } from "../lib/orders";
 import { isApprovedElectricalName, ELECTRICAL_ROSTER_NOTE } from "../lib/electrical-roster";
 import type { OrderEmailData, PaymentMethod } from "../lib/orders";
@@ -216,12 +216,14 @@ export const useSubmitOrder = routeAction$(
       const fq = fixedQtyFor(lt, it.sku);
       if (fq) it.quantity = fq;
     }
-    // Electrical always ships to its one fixed address, whatever was sent.
-    if (lt === "electrical") {
-      employee.province = ELECTRICAL_SHIP_TO.province;
-      employee.address1 = ELECTRICAL_SHIP_TO.address1;
-      employee.city = ELECTRICAL_SHIP_TO.city;
-      employee.postal = ELECTRICAL_SHIP_TO.postal;
+    // Electrical and Milestone Awards always ship to their one fixed address,
+    // whatever was sent.
+    const fixedShip = fixedShipFor(lt);
+    if (fixedShip) {
+      employee.province = fixedShip.province;
+      employee.address1 = fixedShip.address1;
+      employee.city = fixedShip.city;
+      employee.postal = fixedShip.postal;
     }
     // ...and it must be the whole kit: all four items.
     const missingKit = kitMissing(lt, (items as { sku?: string }[]).map((i) => i.sku));

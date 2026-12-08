@@ -36257,10 +36257,15 @@ html body .checkout-page--gift .gift-line__meta { font-size: 0.92rem; }
   html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(input[autocomplete="address-level2"]) { order: 3; }
   html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(select) { order: 4; }
   html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(input[autocomplete="postal-code"]) { grid-column: span 2 !important; order: 5; }
-  html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(input[type="tel"]) { grid-column: span 3 !important; order: 6; }
-  html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(input[type="email"]) { grid-column: 1 / span 5 !important; order: 7; }
+  /* Email | Phone share one row (the address fields that used to sit above
+     them are gone: the ship-to is fixed). */
+  html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(input[type="email"]) { grid-column: span 3 !important; order: 6; }
+  html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:has(input[type="tel"]) { grid-column: span 3 !important; order: 7; }
   html body .checkout-page--gift .checkout-modal__form .checkout-modal__field:not(:has(input[autocomplete], select, input[type="tel"], input[type="email"])) { order: 1; }
   html body .checkout-page--gift .checkout-modal__form > .checkout-modal__req-msg { grid-column: 1 / -1 !important; order: 8; margin: -6px 0 0 !important; }
+  /* Fixed Ship To block: its own full-width row, after Phone / Email (it was
+     landing half-width beside Phone, ahead of them). */
+  html body .checkout-page--gift .cart-drawer__details-step > .checkout-modal__form .checkout-modal__field.checkout-modal__field--shipto { grid-column: 1 / -1 !important; order: 9; }
 
   /* The short fields: the red "Required" note would collide with the label —
      the red outline + the line under the form say it already. */

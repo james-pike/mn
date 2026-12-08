@@ -93,5 +93,19 @@ export const ELECTRICAL_SHIP_TO = {
   province: "ON",
   postal: "L4H 4S6",
 };
+// Milestone Awards (gift portal) orders all ship to Modern Niagara in Kanata,
+// the same way: shown read-only at checkout and enforced by the order action.
+export const GIFT_SHIP_TO = {
+  label: "Modern Niagara Building Services",
+  attn: "",
+  street: "85 Denzil Doyle Court",
+  address1: "85 Denzil Doyle Court",
+  city: "Kanata",
+  province: "ON",
+  postal: "K2M 2G8",
+};
+/** The one fixed ship-to address for a portal, or null when the customer types it. */
+export const fixedShipFor = (loginType: string | null | undefined) =>
+  loginType === "electrical" ? ELECTRICAL_SHIP_TO : loginType === "gift" ? GIFT_SHIP_TO : null;
 /** Electrical order-summary order: shirts, pants, hoodie, cap. */
 export const ELECTRICAL_SUMMARY_ORDER = ["MN-38", "MN-36", "MN-40", "MN-39"];
