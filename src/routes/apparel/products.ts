@@ -1006,27 +1006,6 @@ export const allProducts = [
     ]
   },
   {
-    "sku": "MN-45",
-    "name": "Nike Therma-FIT 1/4 Zip Fleece Hoodie",
-    "category": "Fleece",
-    "sizes": "S - 4XL",
-    "badge": "",
-    "colors": [
-      "#9ea2a2"
-    ],
-    "price": 100,
-    "img": "/gift/NKFD9742/dark-grey-heather-front.webp?v=4",
-    "imgs": [
-      "/gift/NKFD9742/dark-grey-heather-front.webp?v=4",
-      "/gift/NKFD9742/dark-grey-heather-back.webp?v=4"
-    ],
-    "material": "12.3 oz/ly (CA), 7.4 oz/sq yd (US), 250 gsm (EU)",
-    "details": "100% Therma-FIT polyester with moisture management technology, 3-panel hood with flat contrast drawstrings, Front pouch pocket, Self-fabric cuffs and bottom hem, Contrast embroidered Swoosh logo on left sleeve zipper pocket, Contains at least 50% recycled content, Breathable, Scuba hood, Classic fit, #NKFD9742",
-    "portals": [
-      "gift"
-    ]
-  },
-  {
     "sku": "MN-60",
     "name": "Nike Utility Speed Backpack 2.0",
     "category": "Bags",
