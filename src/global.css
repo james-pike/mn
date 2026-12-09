@@ -33587,7 +33587,7 @@ html:has(.site-header--gift) .related-carousel__slide .product-card__name {
   html:has(.site-header) .product-card .product-card__sizes,
   html:has(.site-header) .product-card .product-card__sizes-line,
   html:has(.site-header) .product-card .product-card__gender { font-size: 0.86rem; letter-spacing: -0.25px; }
-  html:has(.site-header) .product-card .product-card__color-name { font-size: 0.92rem; letter-spacing: -0.25px; }
+  html:has(.site-header) .product-card .product-card__color-name { font-size: 0.86rem; letter-spacing: -0.25px; }
 }
 /* Gift portal, desktop: the card title fills its row (no space reserved for the
    price, which moved below). Short titles keep the normal left edge; a long one
@@ -34339,7 +34339,7 @@ html:has(.site-header--gift) .checkout-page .gift-line__name { white-space: norm
    fits on the swatch line. */
 @media (max-width: 400px) {
   html body .product-card .product-card__colors { gap: 2.5px !important; column-gap: 2.5px !important; }
-  html body .product-card .product-card__color-dot { width: 12px !important; height: 12px !important; }
+  html body .product-card .product-card__color-dot { width: 11px !important; height: 11px !important; }
 }
 /* Mobile narrow: "Men's / Women's" the same size as the size range beside it. */
 @media (max-width: 400px) {
@@ -37316,3 +37316,13 @@ html:has(.site-header) body .product-card .product-card__info { padding-bottom: 
 
 /* Product cards: a hair more space above the title (3 -> 4.5px). */
 html:has(.site-header) body .product-card .product-card__info { padding-top: 4.5px !important; }
+
+/* Product cards (same adjustment as Wills): colour swatches very slightly
+   smaller (18 -> 16.5px on desktop / tablets; scaled the same on phones). The
+   colour name shown on swatch hover is sized to match the size line above. */
+@media (min-width: 1025px) {
+  html:has(.site-header) body .product-card .product-card__colors .product-card__color-dot { width: 16.5px !important; height: 16.5px !important; min-width: 0 !important; min-height: 0 !important; }
+}
+@media (min-width: 401px) and (max-width: 1024px) {
+  html:has(.site-header) body .product-card .product-card__colors .product-card__color-dot { width: clamp(13px, 4.1vw, 16.5px) !important; height: clamp(13px, 4.1vw, 16.5px) !important; min-width: 0 !important; min-height: 0 !important; }
+}
