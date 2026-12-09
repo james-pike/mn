@@ -23489,7 +23489,7 @@
        hide it in the phone gallery (the swatch alone is enough there). */
     .product-card__colors .product-card__color-name:not(.product-card__color-name--overlay) { display: none; }
     /* Size-variant text shrinks on narrower phones (it was a touch big at 320). */
-    .product-card__color-size-row .product-card__sizes { font-size: clamp(0.66rem, 3vw, 0.8rem); }
+    .product-card__color-size-row .product-card__sizes { font-size: clamp(0.63rem, 2.85vw, 0.76rem); }
     /* Colour swatches shrink on narrower phones too. */
     .product-card__colors .product-card__color-dot { width: clamp(14px, 4.4vw, 18px); height: clamp(14px, 4.4vw, 18px); }
     /* Reserve two lines for every card title so a short (one-line) name still
@@ -33552,7 +33552,7 @@
   html:has(.site-header) .product-card .product-card__color-more { font-size: 0.88rem; }
   /* Titles start larger (0.94 -> 1.08rem); the card's fit-to-one-line script
      still shrinks a long title until it fits, so only short ones grow. */
-  html:has(.site-header) .product-card .product-card__name { font-size: 1.02rem; }
+  html:has(.site-header) .product-card .product-card__name { font-size: 0.97rem; }
 }
 
 /* Gift portal, desktop: slightly narrower sidebar (1/6 of the row = 273px at
@@ -33586,7 +33586,7 @@ html:has(.site-header--gift) .related-carousel__slide .product-card__name {
 @media (min-width: 1025px) {
   html:has(.site-header) .product-card .product-card__sizes,
   html:has(.site-header) .product-card .product-card__sizes-line,
-  html:has(.site-header) .product-card .product-card__gender { font-size: 0.92rem; letter-spacing: -0.25px; }
+  html:has(.site-header) .product-card .product-card__gender { font-size: 0.86rem; letter-spacing: -0.25px; }
   html:has(.site-header) .product-card .product-card__color-name { font-size: 0.92rem; letter-spacing: -0.25px; }
 }
 /* Gift portal, desktop: the card title fills its row (no space reserved for the
@@ -34299,7 +34299,7 @@ html:has(.site-header--gift) .checkout-page .gift-line__name { white-space: norm
 
 /* Narrow phones (<=400px): product card titles a little smaller (15.3 -> 13.8px). */
 @media (max-width: 400px) {
-  html:has(.site-header) body .product-card .product-card__name { font-size: 0.81rem; }
+  html:has(.site-header) body .product-card .product-card__name { font-size: 0.78rem; }
 }
 
 /* Phones: "Quarter-Zip" -> "1/4 Zip" in product card titles. */
@@ -34311,7 +34311,7 @@ html:has(.site-header--gift) .checkout-page .gift-line__name { white-space: norm
 /* Tablet narrow (601–999px, e.g. iPad 768): product card titles slightly
    smaller (17 -> 16px). */
 @media (min-width: 601px) and (max-width: 999px) {
-  html:has(.site-header) body .product-card .product-card__name { font-size: 0.94rem; }
+  html:has(.site-header) body .product-card .product-card__name { font-size: 0.9rem; }
 }
 /* Mobile narrow (<=400px): card price slightly smaller (15.3 -> 13.8px); the
    cents scale with it. */
@@ -34396,7 +34396,7 @@ html:has(.site-header--gift) .checkout-page .gift-line__name { white-space: norm
 }
 /* Tablet narrow: product card titles very slightly larger (16 -> 16.5px). */
 @media (min-width: 601px) and (max-width: 999px) {
-  html:has(.site-header) body .product-card .product-card__name { font-size: 0.97rem; }
+  html:has(.site-header) body .product-card .product-card__name { font-size: 0.93rem; }
 }
 /* Breadcrumb product code: one line (shrinks to fit via the detail page). */
 .pdp-breadcrumb__sku { white-space: nowrap; }
@@ -37301,3 +37301,18 @@ html body:not(#cm) .site-header .logout-btn:focus-visible {
 @media (min-width: 1000px) {
   html:has(.site-header--mn) body:not(#cm) .product-image-row { background: #e9e9e8 !important; }
 }
+
+/* Card titles: a touch smaller (the four per-device sizes above taken down ~5%)
+   and slightly lighter (650, between semibold and bold), so they take less
+   width. Same adjustment as the Wills store. */
+html:has(.site-header) body .product-card .product-card__name { font-weight: 650 !important; }
+
+/* Product cards: a little less space under the swatch / size line
+   (desktop 5.5 -> 3.5px, phones + tablets 7.1 -> 5px). */
+html:has(.site-header) body .product-card .product-card__info { padding-bottom: 5px !important; }
+@media (min-width: 1025px) {
+  html:has(.site-header) body .product-card .product-card__info { padding-bottom: 3.5px !important; }
+}
+
+/* Product cards: a hair more space above the title (3 -> 4.5px). */
+html:has(.site-header) body .product-card .product-card__info { padding-top: 4.5px !important; }
